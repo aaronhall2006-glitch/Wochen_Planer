@@ -9,27 +9,21 @@
   <meta name="apple-mobile-web-app-title" content="Geregelte Woche" />
   <title>Geregelte Woche • Pixel OS</title>
   <style>
-    /* ========================================================================
-       1. BASE RESET & MATERIAL YOU DESIGN TOKENS
-       ======================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg-app);
       color: var(--text-main);
       min-height: 100vh;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      padding-bottom: 94px;
     }
 
     button, input, select, textarea {
@@ -41,22 +35,14 @@
       padding: 0;
     }
 
-    button {
-      cursor: pointer;
-    }
-
-    h1, h2, h3, h4, p {
-      margin: 0;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    button { cursor: pointer; }
+    h1, h2, h3, h4, p { margin: 0; }
+    .hidden { display: none !important; }
 
     :root {
       --radius-sm: 12px;
       --radius-md: 18px;
-      --radius-lg: 26px;
+      --radius-lg: 24px;
       --radius-pill: 9999px;
       --transition-fast: 0.16s cubic-bezier(0.2, 0, 0, 1);
       --transition-spring: 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -242,13 +228,12 @@
       background-color: var(--bg-app);
     }
 
-    /* ========================================================================
-       2. HEADER & FULL-WIDTH SEGMENTED PHASE SWITCH
-       ======================================================================== */
+    /* HEADER */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
+      width: 100%;
       background-color: var(--bg-nav);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -256,9 +241,10 @@
     }
 
     .header-inner {
-      max-width: 1120px;
+      width: 100%;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 10px 14px 12px 14px;
+      padding: 10px 12px 12px 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -268,7 +254,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
     }
 
     .brand-group {
@@ -276,12 +263,13 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex: 1;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
       background-color: var(--md-primary-container);
       color: var(--md-on-primary-container);
       display: flex;
@@ -291,22 +279,28 @@
     }
 
     .brand-title {
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.70rem;
       color: var(--text-muted);
       font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -314,17 +308,17 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: var(--radius-pill);
       background-color: rgba(245, 158, 11, 0.16);
       color: #F59E0B;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: var(--radius-pill);
       background-color: var(--bg-surface-high);
       color: var(--text-main);
@@ -335,9 +329,7 @@
       transition: transform var(--transition-fast), background-color 0.15s ease;
     }
 
-    .icon-btn:active {
-      transform: scale(0.92);
-    }
+    .icon-btn:active { transform: scale(0.92); }
 
     .full-segmented-pill {
       position: relative;
@@ -380,32 +372,30 @@
       transition: color 0.2s ease;
     }
 
-    .full-segmented-btn.active {
-      color: var(--md-on-primary);
-    }
+    .full-segmented-btn.active { color: var(--md-on-primary); }
 
-    /* ========================================================================
-       3. MAIN CONTAINER & CARDS
-       ======================================================================== */
+    /* MAIN CONTAINER */
     .main-wrap {
-      max-width: 1120px;
+      width: 100%;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 12px 12px 96px 12px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .card {
+      width: 100%;
+      min-width: 0;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 15px;
       box-shadow: var(--shadow-card);
       color: var(--text-main);
     }
 
-    /* PROGRESS CARD */
     .progress-card {
       background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-high) 100%);
       display: flex;
@@ -417,18 +407,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .progress-label {
-      font-size: 0.72rem;
+      font-size: 0.70rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--md-primary);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -437,19 +428,20 @@
       border-radius: var(--radius-pill);
       background-color: rgba(16, 185, 129, 0.18);
       color: #10B981;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
     }
 
     .progress-numbers {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 8px;
       margin-top: 2px;
+      flex-wrap: wrap;
     }
 
     .progress-pct {
-      font-size: 2.2rem;
+      font-size: 2.05rem;
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1;
@@ -457,15 +449,15 @@
     }
 
     .progress-sub {
-      font-size: 0.80rem;
+      font-size: 0.78rem;
       color: var(--text-soft);
       font-weight: 600;
     }
 
     .ring-box {
       position: relative;
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -474,13 +466,13 @@
 
     .ring-box svg {
       transform: rotate(-90deg);
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
     }
 
     .ring-level {
       position: absolute;
-      font-size: 0.70rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: var(--md-primary);
     }
@@ -488,7 +480,7 @@
     .linear-track {
       position: relative;
       width: 100%;
-      height: 9px;
+      height: 8px;
       background-color: var(--bg-surface-highest);
       border-radius: var(--radius-pill);
       overflow: hidden;
@@ -513,7 +505,7 @@
       background-color: var(--bg-surface-high);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 11px 13px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -522,7 +514,7 @@
 
     .quote-text {
       display: block;
-      font-size: 0.81rem;
+      font-size: 0.80rem;
       font-weight: 600;
       line-height: 1.44;
       color: var(--text-soft);
@@ -530,54 +522,49 @@
 
     .quote-author {
       display: block;
-      font-size: 0.70rem;
+      font-size: 0.69rem;
       color: var(--text-muted);
       margin-top: 3px;
     }
 
-    /* ========================================================================
-       4. AUTO PLANNER ACCORDION
-       ======================================================================== */
-    .auto-card {
-      padding: 0;
-      overflow: hidden;
-    }
+    /* AUTO PLANNER */
+    .auto-card { padding: 0; overflow: hidden; }
 
     .auto-header-btn {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       text-align: left;
       background-color: var(--bg-surface);
       color: var(--text-main);
     }
 
-    .auto-header-btn:hover {
-      background-color: var(--bg-surface-high);
-    }
+    .auto-header-btn:hover { background-color: var(--bg-surface-high); }
 
     .auto-title-wrap {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .auto-badge-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       background-color: var(--md-secondary-container);
       color: var(--md-on-secondary-container);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .auto-title {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -585,58 +572,58 @@
     .chevron-icon {
       transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1);
       color: var(--text-muted);
+      flex-shrink: 0;
     }
 
-    .chevron-icon.open {
-      transform: rotate(180deg);
-    }
+    .chevron-icon.open { transform: rotate(180deg); }
 
     .auto-body {
-      padding: 0 16px 16px 16px;
+      padding: 0 15px 15px 15px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .auto-desc {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--text-soft);
-      padding-top: 12px;
-      line-height: 1.48;
+      padding-top: 11px;
+      line-height: 1.46;
     }
 
     .auto-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .mini-link-btn {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--md-primary);
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 10px;
       background-color: var(--bg-surface-high);
       border: 1px solid var(--border-subtle);
+      white-space: nowrap;
     }
 
     .cat-chips-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
     }
 
     .cat-select-chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: var(--radius-pill);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-surface-high);
@@ -650,45 +637,44 @@
     }
 
     .btn-primary-full {
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-radius: var(--radius-pill);
       background-color: var(--md-primary);
       color: var(--md-on-primary);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       transition: transform var(--transition-fast);
+      white-space: nowrap;
     }
 
-    .btn-primary-full:active {
-      transform: scale(0.97);
-    }
+    .btn-primary-full:active { transform: scale(0.97); }
 
     .btn-secondary-pill {
-      padding: 11px 14px;
+      padding: 10px 13px;
       border-radius: var(--radius-pill);
       background-color: var(--bg-surface-high);
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
     }
 
-    /* ========================================================================
-       5. DAY TABS & WEEK GRID
-       ======================================================================== */
+    /* DAY TABS & WEEK GRID */
     .planner-action-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      min-width: 0;
     }
 
     .day-tabs {
@@ -697,15 +683,16 @@
       overflow-x: auto;
       padding-bottom: 2px;
       scrollbar-width: none;
+      min-width: 0;
     }
     .day-tabs::-webkit-scrollbar { display: none; }
 
     .day-tab {
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: var(--radius-pill);
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
@@ -731,22 +718,13 @@
     .week-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 768px) {
-      .week-grid.full-week {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 1080px) {
-      .week-grid.full-week {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
+      gap: 11px;
+      width: 100%;
     }
 
     .day-col {
+      width: 100%;
+      min-width: 0;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -810,11 +788,10 @@
       background-color: var(--bg-surface-high);
       border: 1px solid transparent;
       transition: opacity 0.2s ease, border-color 0.15s ease;
+      min-width: 0;
     }
 
-    .task-item:hover {
-      border-color: var(--md-primary);
-    }
+    .task-item:hover { border-color: var(--md-primary); }
 
     .task-item.completed .task-title {
       text-decoration: line-through;
@@ -860,7 +837,7 @@
     }
 
     .cat-tag {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 7px;
@@ -870,7 +847,7 @@
     }
 
     .method-tag {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 7px;
@@ -880,7 +857,7 @@
     }
 
     .duration-tag {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 600;
       color: var(--text-subtle);
     }
@@ -911,14 +888,14 @@
       color: var(--md-on-secondary-container);
     }
 
-    /* ========================================================================
-       6. GEWOHNHEITEN (CLEAN COUNTER)
-       ======================================================================== */
+    /* HABITS / CLEAN */
     .habit-card {
+      width: 100%;
+      min-width: 0;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -929,28 +906,29 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
     }
 
     .habit-timer-box {
       background-color: var(--bg-surface-high);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 12px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
       text-align: center;
     }
 
     .habit-unit-val {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 900;
       color: var(--md-primary);
       line-height: 1.1;
     }
 
     .habit-unit-lbl {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -963,16 +941,14 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-soft);
     }
 
-    /* ========================================================================
-       7. NEMS / SUPPLEMENTS TRACKER
-       ======================================================================== */
+    /* NEMS */
     .nem-filter-row {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
       padding-bottom: 2px;
       scrollbar-width: none;
@@ -980,6 +956,8 @@
     .nem-filter-row::-webkit-scrollbar { display: none; }
 
     .nem-card {
+      width: 100%;
+      min-width: 0;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -988,11 +966,12 @@
     }
 
     .nem-head {
-      padding: 14px 16px;
+      padding: 13px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .nem-info-click {
@@ -1002,32 +981,31 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .nem-title-wrap {
-      min-width: 0;
-    }
+    .nem-title-wrap { min-width: 0; flex: 1; }
 
     .nem-name {
-      font-size: 0.94rem;
+      font-size: 0.90rem;
       font-weight: 800;
       color: var(--text-main);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .nem-dose-badge {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       color: var(--md-primary);
       margin-top: 3px;
+      line-height: 1.35;
     }
 
     .nem-body {
-      padding: 12px 16px 16px 16px;
+      padding: 12px 14px 15px 14px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
@@ -1040,16 +1018,11 @@
       gap: 8px;
     }
 
-    @media (min-width: 640px) {
-      .nem-grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
     .nem-box {
+      min-width: 0;
       background-color: var(--bg-surface-high);
       border-radius: 14px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 1px solid var(--border-subtle);
     }
 
@@ -1064,7 +1037,7 @@
     }
 
     .nem-box-title {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -1072,46 +1045,198 @@
       margin-bottom: 4px;
     }
 
-    .nem-box.warn .nem-box-title {
-      color: #F87171;
-    }
-
-    .nem-box.good .nem-box-title {
-      color: #34D399;
-    }
+    .nem-box.warn .nem-box-title { color: #F87171; }
+    .nem-box.good .nem-box-title { color: #34D399; }
 
     .nem-box-text {
-      font-size: 0.80rem;
-      line-height: 1.54;
+      font-size: 0.79rem;
+      line-height: 1.52;
       color: var(--text-soft);
     }
 
-    /* ========================================================================
-       8. GUIDE GRID & SETTINGS
-       ======================================================================== */
+    .nem-ring-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nem-ring-wrap svg {
+      width: 44px;
+      height: 44px;
+      transform: rotate(-90deg);
+    }
+
+    .nem-ring-label {
+      position: absolute;
+      font-size: 0.61rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .nem-week-panel {
+      background-color: var(--bg-surface-high);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .nem-week-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nem-week-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* BUDGET */
+    .budget-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .budget-ring-box {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .budget-ring-box svg {
+      width: 108px;
+      height: 108px;
+      transform: rotate(-90deg);
+    }
+
+    .budget-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      pointer-events: none;
+    }
+
+    .budget-ring-amount {
+      font-size: 0.90rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .budget-ring-pct {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--md-primary);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .budget-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+
+    .budget-kpi-card {
+      min-width: 0;
+      background-color: var(--bg-surface-high);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 9px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow: hidden;
+    }
+
+    .budget-kpi-card.good {
+      border-color: rgba(16, 185, 129, 0.32);
+      background-color: rgba(16, 185, 129, 0.08);
+    }
+
+    .budget-kpi-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--md-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .budget-kpi-card.good .budget-kpi-lbl { color: #34D399; }
+
+    .budget-kpi-val {
+      font-size: clamp(11.5px, 3.3vw, 14px);
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .expense-form-grid {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr) 92px;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .expense-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface-high);
+      border: 1px solid var(--border-subtle);
+      min-width: 0;
+    }
+
+    .expense-row-item.inactive { opacity: 0.48; }
+
+    /* GUIDE & SETTINGS */
     .guide-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .guide-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .guide-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      gap: 11px;
+      width: 100%;
     }
 
     .guide-card {
+      width: 100%;
+      min-width: 0;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1119,28 +1244,28 @@
       cursor: pointer;
     }
 
-    .guide-card:hover {
-      border-color: var(--md-primary);
-    }
+    .guide-card:hover { border-color: var(--md-primary); }
 
     .cat-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 1.20rem;
+      flex-shrink: 0;
     }
 
     .settings-group {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      width: 100%;
     }
 
     .settings-group-title {
-      font-size: 0.72rem;
+      font-size: 0.70rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -1149,6 +1274,7 @@
     }
 
     .settings-card {
+      width: 100%;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -1156,42 +1282,41 @@
     }
 
     .setting-row {
-      padding: 14px 16px;
+      padding: 13px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .setting-row:last-child {
-      border-bottom: none;
-    }
+    .setting-row:last-child { border-bottom: none; }
 
     .setting-title {
-      font-size: 0.90rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .setting-desc {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--text-soft);
       margin-top: 2px;
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
     .palette-dots {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: flex-end;
-      max-width: 210px;
+      max-width: 164px;
+      flex-shrink: 0;
     }
 
     .palette-dot {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: 2px solid transparent;
     }
@@ -1203,7 +1328,7 @@
 
     .stealth-build-footer {
       text-align: center;
-      padding: 10px 0 4px 0;
+      padding: 8px 0 4px 0;
     }
 
     .stealth-build-btn {
@@ -1214,15 +1339,14 @@
       border-radius: var(--radius-pill);
     }
 
-    /* ========================================================================
-       9. BOTTOM NAVIGATION BAR (PIXEL OS 5 REITER)
-       ======================================================================== */
+    /* BOTTOM NAVIGATION */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 40;
+      width: 100%;
       background-color: var(--bg-nav);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -1231,30 +1355,34 @@
     }
 
     .bottom-nav-inner {
-      max-width: 720px;
+      width: 100%;
+      max-width: 540px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2px;
     }
 
     .nav-item {
+      min-width: 0;
       background-color: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 3px;
-      padding: 2px 0;
+      padding: 2px 1px;
       color: var(--text-muted);
     }
 
     .nav-pill {
-      width: 50px;
-      height: 28px;
+      width: 40px;
+      height: 26px;
       border-radius: var(--radius-pill);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 0.96rem;
       transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
@@ -1264,10 +1392,15 @@
     }
 
     .nav-label {
-      font-size: 0.66rem;
+      width: 100%;
+      text-align: center;
+      font-size: 10.5px;
       font-weight: 700;
-      white-space: nowrap;
+      line-height: 1.15;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-item.active .nav-label {
@@ -1275,9 +1408,7 @@
       font-weight: 800;
     }
 
-    /* ========================================================================
-       10. MODALS, FOKUS-IMPULS CALLOUT & REFRESH BUTTONS
-       ======================================================================== */
+    /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1292,11 +1423,8 @@
       transition: opacity 0.2s ease;
     }
 
-    @media (min-width: 640px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 16px;
-      }
+    @media (min-width: 560px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
     }
 
     .modal-backdrop.open {
@@ -1306,41 +1434,37 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 640px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
       background-color: var(--bg-surface);
       color: var(--text-main);
-      border-radius: 28px 28px 0 0;
+      border-radius: 26px 26px 0 0;
       border: 1px solid var(--border-subtle);
-      padding: 22px 18px 28px 18px;
+      padding: 20px 15px 26px 15px;
       box-shadow: var(--shadow-elevated);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 15px;
       transform: translateY(24px);
       transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
     }
 
-    @media (min-width: 640px) {
-      .modal-sheet {
-        border-radius: 28px;
-      }
+    @media (min-width: 560px) {
+      .modal-sheet { border-radius: 26px; }
     }
 
-    .modal-backdrop.open .modal-sheet {
-      transform: translateY(0);
-    }
+    .modal-backdrop.open .modal-sheet { transform: translateY(0); }
 
     .modal-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .modal-title {
-      font-size: 1.15rem;
+      font-size: 1.10rem;
       font-weight: 800;
       line-height: 1.25;
       color: var(--text-main);
@@ -1360,26 +1484,14 @@
     }
 
     .rec-section-title {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--md-primary);
     }
 
-    .refresh-spin-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background-color: var(--md-secondary-container);
-      color: var(--md-on-secondary-container);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .mini-field-refresh {
+    .refresh-spin-btn, .mini-field-refresh {
       width: 30px;
       height: 30px;
       border-radius: 50%;
@@ -1389,32 +1501,28 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
-    .mini-field-refresh:active {
-      transform: scale(0.9);
-    }
+    .mini-field-refresh:active { transform: scale(0.9); }
 
     @keyframes spinOnce {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    .spinning svg {
-      animation: spinOnce 0.45s cubic-bezier(0.2, 0, 0, 1);
-    }
+    .spinning svg { animation: spinOnce 0.45s cubic-bezier(0.2, 0, 0, 1); }
 
     .three-fields-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 11px;
+      gap: 10px;
     }
 
     .info-field-box {
       background-color: var(--bg-surface-high);
       border-radius: 16px;
-      padding: 13px 14px;
+      padding: 12px 13px;
       border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
@@ -1429,7 +1537,7 @@
     }
 
     .info-field-label {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -1437,15 +1545,13 @@
     }
 
     .info-base-text {
-      font-size: 0.82rem;
-      line-height: 1.56;
+      font-size: 0.81rem;
+      line-height: 1.54;
       color: var(--text-soft);
-      font-weight: 400;
     }
 
-    /* FARBLICH ABGEHOBENER FOKUS-IMPULS BLOCK IN BOX 2 & BOX 3 */
     .focus-impulse-callout {
-      margin-top: 8px;
+      margin-top: 7px;
       padding: 10px 12px;
       border-radius: 12px;
       background-color: var(--bg-surface);
@@ -1457,7 +1563,7 @@
     }
 
     .focus-impulse-badge {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -1465,33 +1571,33 @@
     }
 
     .focus-impulse-text {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      line-height: 1.52;
+      line-height: 1.50;
       color: var(--text-main);
     }
 
     .tips-grid {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .tip-card {
       background-color: var(--bg-surface-high);
       border-left: 3px solid var(--md-primary);
       border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 0.82rem;
-      line-height: 1.56;
+      padding: 11px 13px;
+      font-size: 0.81rem;
+      line-height: 1.54;
       color: var(--text-soft);
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 9px;
     }
 
     .tip-num {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 800;
       padding: 3px 7px;
       border-radius: 7px;
@@ -1504,37 +1610,40 @@
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
+      min-width: 0;
     }
 
     .form-row-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
     }
 
     .form-label {
-      font-size: 0.70rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .form-control {
       width: 100%;
-      padding: 10px 12px;
+      min-width: 0;
+      padding: 10px 11px;
       border-radius: var(--radius-md);
       background-color: var(--bg-surface);
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       outline: none;
     }
 
-    .form-control:focus {
-      border-color: var(--md-primary);
-    }
+    .form-control:focus { border-color: var(--md-primary); }
 
     .taper-stage {
       display: flex;
@@ -1547,20 +1656,18 @@
       border: 1px solid var(--border-subtle);
     }
 
-    .taper-stage.done {
-      opacity: 0.58;
-    }
+    .taper-stage.done { opacity: 0.58; }
 
     .toast {
       position: fixed;
-      bottom: 86px;
+      bottom: 84px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background-color: var(--text-main);
       color: var(--bg-app);
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: var(--radius-pill);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 700;
       box-shadow: var(--shadow-elevated);
       opacity: 0;
@@ -1568,6 +1675,9 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
       z-index: 90;
       white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -1578,18 +1688,18 @@
 </head>
 <body data-palette="blue">
 
-  <!-- HEADER MIT VOLLEM SEMESTER / FERIEN REGLER -->
+  <!-- HEADER -->
   <header class="app-header">
     <div class="header-inner">
       <div class="header-top-row">
         <div class="brand-group">
-          <div class="brand-icon" id="headerAppIcon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <div class="brand-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="18" rx="4"></rect>
               <path d="M8 13l3 3 5-6"></path>
             </svg>
           </div>
-          <div>
+          <div style="min-width:0;">
             <div class="brand-title">Geregelte Woche</div>
             <div class="brand-sub">Student (25, 90 kg) • Evidenzbasierter Planer</div>
           </div>
@@ -1600,7 +1710,7 @@
             <span id="streakBadge">1W</span>
           </div>
           <button type="button" class="icon-btn" data-action="toggle-theme" title="Hell / Dunkel wechseln" aria-label="Theme wechseln">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
               <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -1615,8 +1725,8 @@
         </div>
       </div>
 
-      <!-- REGLER ÜBER DIE GESAMTE BILDSCHIRMBREITE -->
-      <div class="full-segmented-pill" role="group" aria-label="Semester oder Ferien">
+      <!-- FULL-WIDTH SEMESTER / FERIEN REGLER (NUR IM REITER SETUP / EINSTELLUNGEN SICHTBAR) -->
+      <div class="full-segmented-pill hidden" id="headerPhaseBar" role="group" aria-label="Semester oder Ferien">
         <div class="full-segmented-thumb" id="phaseThumb"></div>
         <button type="button" class="full-segmented-btn active" id="btnModeSemester" data-action="set-mode" data-mode="semester">🎓 Semester</button>
         <button type="button" class="full-segmented-btn" id="btnModeFerien" data-action="set-mode" data-mode="ferien">☀️ Ferien</button>
@@ -1629,12 +1739,11 @@
     <!-- ======================================================================
          REITER 1: PLANER
          ====================================================================== -->
-    <section id="view-planer" style="display:flex; flex-direction:column; gap:14px;">
+    <section id="view-planer" style="display:flex; flex-direction:column; gap:12px;">
 
-      <!-- WOCHENFORTSCHRITT & MOTIVATIONSSPRÜCHE -->
       <div class="card progress-card" id="motivationBannerCard">
         <div class="progress-top">
-          <div>
+          <div style="min-width:0;">
             <div class="progress-label">
               <span>Wochenfortschritt</span>
               <span class="goal-badge hidden" id="goalBadge">✓ Wochenziel erreicht</span>
@@ -1664,7 +1773,7 @@
             <span class="quote-author" id="quoteAuthor"></span>
           </div>
           <button type="button" class="icon-btn" id="btnNextQuote" data-action="next-quote" title="Nächster Motivationsspruch">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"></polyline>
               <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
             </svg>
@@ -1677,13 +1786,13 @@
         <button type="button" class="auto-header-btn" data-action="toggle-auto-planner" aria-expanded="false" id="autoHeaderBtn">
           <div class="auto-title-wrap">
             <div class="auto-badge-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
               </svg>
             </div>
             <span class="auto-title">Plane automatisch!</span>
           </div>
-          <svg class="chevron-icon" id="autoChevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="chevron-icon" id="autoChevron" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </button>
@@ -1695,7 +1804,7 @@
 
           <div class="auto-toolbar">
             <span class="form-label" style="margin:0;">Kategorien (<span id="selectedAutoCount">0</span>/18):</span>
-            <div style="display:flex; gap:6px;">
+            <div style="display:flex; gap:5px;">
               <button type="button" class="mini-link-btn" data-action="auto-select-core">Kern-8</button>
               <button type="button" class="mini-link-btn" data-action="auto-select-all">Alle 18</button>
               <button type="button" class="mini-link-btn" data-action="auto-select-none">Keine</button>
@@ -1713,46 +1822,44 @@
         </div>
       </div>
 
-      <!-- TAGESFILTER & NEUE AUFGABE BUTTON -->
       <div class="planner-action-row">
         <div class="day-tabs" id="dayTabs" style="flex:1;"></div>
-        <button type="button" class="btn-primary-full" style="padding:8px 14px; font-size:0.78rem; flex-shrink:0;" data-action="open-add-task" data-day="today">+ Aufgabe</button>
+        <button type="button" class="btn-primary-full" style="padding:8px 13px; font-size:0.76rem; flex-shrink:0;" data-action="open-add-task" data-day="today">+ Aufgabe</button>
       </div>
 
-      <!-- WOCHENPLAN GRID -->
-      <div class="week-grid full-week" id="weekGrid"></div>
+      <div class="week-grid" id="weekGrid"></div>
 
     </section>
 
     <!-- ======================================================================
-         REITER 2: GEWOHNHEITEN (CLEAN-COUNTER)
+         REITER 2: CLEAN (GEWOHNHEITEN-TRACKER)
          ====================================================================== -->
-    <section id="view-habits" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
-      <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+    <section id="view-habits" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card" style="display:flex; flex-direction:column; gap:10px;">
         <div>
-          <h2 style="font-size:1.08rem; font-weight:800;">Clean-Counter &amp; Gewohnheiten</h2>
-          <p style="font-size:0.78rem; color:var(--text-soft); margin-top:2px;">Jeder rauch- und suchtfreie Tag regeneriert Lunge, Dopamin-Rezeptoren und Fokus.</p>
+          <h2 style="font-size:1.05rem; font-weight:800;">Clean-Counter &amp; Gewohnheiten</h2>
+          <p style="font-size:0.76rem; color:var(--text-soft); margin-top:2px;">Jeder rauch- und suchtfreie Tag regeneriert Lunge, Dopamin-Rezeptoren und Fokus.</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-secondary-pill" style="padding:9px 14px; font-size:0.80rem;" data-action="open-preset-habits">+ Vorlage</button>
-          <button type="button" class="btn-primary-full" style="padding:9px 14px; font-size:0.80rem;" data-action="open-new-habit">+ Eigene Gewohnheit</button>
+          <button type="button" class="btn-secondary-pill" style="padding:8px 13px; font-size:0.78rem;" data-action="open-preset-habits">+ Vorlage</button>
+          <button type="button" class="btn-primary-full" style="padding:8px 13px; font-size:0.78rem;" data-action="open-new-habit">+ Eigene Gewohnheit</button>
         </div>
       </div>
 
-      <div id="habitsList" style="display:grid; grid-template-columns:1fr; gap:12px;"></div>
+      <div id="habitsList" style="display:flex; flex-direction:column; gap:11px;"></div>
     </section>
 
     <!-- ======================================================================
-         REITER 3: NEMS & VITAMINE (90 KG, 25 JAHRE, MÄNNLICH)
+         REITER 3: NEMS & VITAMINE (90 KG, 25 JAHRE, MÄNNLICH + WOCHENRING)
          ====================================================================== -->
-    <section id="view-nems" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+    <section id="view-nems" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card" style="display:flex; flex-direction:column; gap:10px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <div>
-            <h2 style="font-size:1.08rem; font-weight:800;">Mikronährstoffe &amp; Trend-NEMs</h2>
-            <p style="font-size:0.77rem; color:var(--text-soft); margin-top:2px;">Richtwerte für <strong>Mann, 25 Jahre, 90 kg</strong> (DGE, EFSA, NIH &amp; ISSN). Tippe auf ein NEM für Vorteile, Ernährungs-Abzug &amp; Überdosierungs-Risiken.</p>
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+          <div style="min-width:0; flex:1;">
+            <h2 style="font-size:1.05rem; font-weight:800;">Mikronährstoffe &amp; Trend-NEMs</h2>
+            <p style="font-size:0.75rem; color:var(--text-soft); margin-top:2px; line-height:1.4;">Richtwerte für <strong>Mann, 25 Jahre, 90 kg</strong> (DGE, EFSA, NIH &amp; ISSN). Wochenring setzt sich jeden <strong>Montag um 00:00 Uhr</strong> zurück.</p>
           </div>
-          <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);" id="nemTakenCounter">0 / 28 heute</span>
+          <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container); flex-shrink:0;" id="nemTakenCounter">0 / 28 heute</span>
         </div>
 
         <div class="linear-track">
@@ -1761,7 +1868,7 @@
 
         <div class="nem-filter-row">
           <button type="button" class="day-tab active" data-action="set-nem-filter" data-filter="all">Alle (28)</button>
-          <button type="button" class="day-tab" data-action="set-nem-filter" data-filter="essential">Basis-Mikronährstoffe (13)</button>
+          <button type="button" class="day-tab" data-action="set-nem-filter" data-filter="essential">Basis-Vitamine (13)</button>
           <button type="button" class="day-tab" data-action="set-nem-filter" data-filter="trend">Trend-NEMs (15)</button>
         </div>
       </div>
@@ -1770,66 +1877,141 @@
     </section>
 
     <!-- ======================================================================
-         REITER 4: GUIDE (OHNE SEMESTER/FERIEN-REGLER)
+         REITER 4: BUDGET & AUSGABENPLANUNG (PASSGENAU AUF HANDY-SCREEN)
          ====================================================================== -->
-    <section id="view-guide" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <input type="search" id="guideSearchInput" class="form-control" style="flex:1; min-width:200px; border-radius:9999px; background-color:var(--bg-surface);" placeholder="Kategorie, Durchführung oder Studien-Tipp suchen..." />
-        <button type="button" class="btn-primary-full" style="padding:10px 15px; font-size:0.80rem;" data-action="open-new-category">+ Kategorie</button>
+    <section id="view-budget" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="budget-hero-top">
+          <div class="budget-ring-box">
+            <svg viewBox="0 0 118 118">
+              <circle cx="59" cy="59" r="49" fill="none" stroke="var(--bg-surface-highest)" stroke-width="10"></circle>
+              <circle id="budgetRingCircle" cx="59" cy="59" r="49" fill="none" stroke="var(--md-primary)" stroke-width="10" stroke-linecap="round" stroke-dasharray="307.88" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="budget-ring-center">
+              <span class="budget-ring-amount" id="budgetRemainingCenter">0 €</span>
+              <span class="budget-ring-pct" id="budgetRemainingSub">von 0 €</span>
+            </div>
+          </div>
+
+          <div style="flex:1; min-width:0;">
+            <h2 style="font-size:1.04rem; font-weight:800; line-height:1.25;">Monatliche Ausgabenplanung</h2>
+            <p style="font-size:0.75rem; color:var(--text-soft); margin-top:4px; line-height:1.42;">Der Ring zeigt dein verbleibendes Monatsbudget nach Abzug aller aktiven Ausgaben.</p>
+          </div>
+        </div>
+
+        <div class="budget-kpi-grid">
+          <div class="budget-kpi-card">
+            <div class="budget-kpi-lbl">Einkommen</div>
+            <div class="budget-kpi-val" id="budgetIncomeDisplay">0 €</div>
+          </div>
+          <div class="budget-kpi-card">
+            <div class="budget-kpi-lbl">Abzüge</div>
+            <div class="budget-kpi-val" style="color:#F87171;" id="budgetExpensesDisplay">0 €</div>
+          </div>
+          <div class="budget-kpi-card good" id="budgetRemainingCard">
+            <div class="budget-kpi-lbl" id="budgetRemainingCardLbl">Übrig</div>
+            <div class="budget-kpi-val" style="color:#34D399;" id="budgetAvailablePctDisplay">100 %</div>
+          </div>
+        </div>
+
+        <form id="budgetIncomeForm" style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; background-color:var(--bg-surface-high); padding:11px; border-radius:16px;">
+          <div class="form-group" style="flex:1; min-width:140px;">
+            <label class="form-label" for="monthlyIncomeInput">Monatliches Gehalt / Budget (€)</label>
+            <input type="number" id="monthlyIncomeInput" class="form-control" step="0.01" min="0" placeholder="z. B. 1200" required />
+          </div>
+          <button type="submit" class="btn-primary-full" style="padding:10px 14px; font-size:0.78rem;">Speichern</button>
+        </form>
+      </div>
+
+      <div class="card" style="display:flex; flex-direction:column; gap:11px;">
+        <div>
+          <h3 style="font-size:0.95rem; font-weight:800;">Geplante Ausgaben</h3>
+          <p style="font-size:0.74rem; color:var(--text-soft); margin-top:2px;">Hake Posten an oder ab, um verschiedene Monats-Szenarien durchzuspielen.</p>
+        </div>
+
+        <form id="addExpenseForm" style="display:flex; flex-direction:column; gap:9px; background-color:var(--bg-surface-high); padding:11px; border-radius:16px;">
+          <div class="expense-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="expenseEmojiInput">Icon</label>
+              <input type="text" id="expenseEmojiInput" class="form-control" value="🏠" maxlength="4" style="text-align:center;" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="expenseTitleInput">Bezeichnung</label>
+              <input type="text" id="expenseTitleInput" class="form-control" placeholder="z. B. Miete, Strom" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="expenseAmountInput">Betrag (€)</label>
+              <input type="number" id="expenseAmountInput" class="form-control" step="0.01" min="0.01" placeholder="450" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary-full" style="padding:10px 14px; font-size:0.79rem;">+ Ausgabe eintragen</button>
+        </form>
+
+        <div id="expensesList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         REITER 5: GUIDE
+         ====================================================================== -->
+    <section id="view-guide" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; gap:8px;">
+        <input type="search" id="guideSearchInput" class="form-control" style="flex:1; min-width:0; border-radius:9999px; background-color:var(--bg-surface);" placeholder="Kategorie oder Tipp suchen..." />
+        <button type="button" class="btn-primary-full" style="padding:10px 14px; font-size:0.78rem; flex-shrink:0;" data-action="open-new-category">+ Kategorie</button>
       </div>
       <div class="guide-grid" id="guideGrid"></div>
     </section>
 
     <!-- ======================================================================
-         REITER 5: EINSTELLUNGEN
+         REITER 6: SETUP (EINSTELLUNGEN)
          ====================================================================== -->
-    <section id="view-settings" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+    <section id="view-settings" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
 
       <div class="settings-group">
         <div class="settings-group-title">Wochenplanung &amp; Rhythmus</div>
         <div class="settings-card">
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title">Aktuelle Phase</div>
-              <div class="setting-desc">Steuert Richtwerte &amp; den automatischen Wochen-Generator.</div>
+              <div class="setting-desc">Steuert Richtwerte &amp; den automatischen Wochen-Generator (auch oben in der Kopfzeile umschaltbar).</div>
             </div>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="mini-link-btn" id="setBtnSem" data-action="set-mode" data-mode="semester">Semester</button>
-              <button type="button" class="mini-link-btn" id="setBtnFer" data-action="set-mode" data-mode="ferien">Ferien</button>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button type="button" class="mini-link-btn" data-action="set-mode" data-mode="semester">Semester</button>
+              <button type="button" class="mini-link-btn" data-action="set-mode" data-mode="ferien">Ferien</button>
             </div>
           </div>
 
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title">Wochenstart</div>
               <div class="setting-desc">Erster Wochentag im Planer (Montag oder Sonntag).</div>
             </div>
-            <select id="settingWeekStart" class="form-control" style="width:auto; background-color:var(--bg-surface-high);">
+            <select id="settingWeekStart" class="form-control" style="width:auto; flex-shrink:0; background-color:var(--bg-surface-high);">
               <option value="monday">Montag</option>
               <option value="sunday">Sonntag</option>
             </select>
           </div>
 
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title">Wochenziel-Schwelle</div>
               <div class="setting-desc">Ab wie viel Prozent gilt deine Woche als gemeistert?</div>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <input type="range" id="settingGoalRange" min="50" max="100" step="5" value="80" style="width:90px;" />
-              <strong id="settingGoalLabel" style="font-size:0.84rem; min-width:36px; text-align:right;">80%</strong>
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <input type="range" id="settingGoalRange" min="50" max="100" step="5" value="80" style="width:76px;" />
+              <strong id="settingGoalLabel" style="font-size:0.82rem; min-width:34px; text-align:right;">80%</strong>
             </div>
           </div>
 
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title">Standard-Fastenfenster</div>
               <div class="setting-desc">Wird beim automatischen Planen verwendet.</div>
             </div>
-            <select id="settingFastingSelect" class="form-control" style="width:auto; background-color:var(--bg-surface-high);">
-              <option value="16:8 Intervallfasten">16:8 (12–20 Uhr)</option>
-              <option value="18:6 Fokus-Fasten">18:6 (13–19 Uhr)</option>
-              <option value="14:10 Einstieg / Regeneration">14:10 (Sanft)</option>
+            <select id="settingFastingSelect" class="form-control" style="width:auto; max-width:140px; flex-shrink:0; background-color:var(--bg-surface-high);">
+              <option value="16:8 Intervallfasten">16:8 (12–20h)</option>
+              <option value="18:6 Fokus-Fasten">18:6 (13–19h)</option>
+              <option value="14:10 Einstieg / Regeneration">14:10 Sanft</option>
               <option value="12h Zirkadianes Essfenster">12h Zirkadian</option>
             </select>
           </div>
@@ -1840,9 +2022,9 @@
         <div class="settings-group-title">Material You Design</div>
         <div class="settings-card">
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title">Pixel Farbpalette (8 Themen)</div>
-              <div class="setting-desc">Ozeanblau, Salbeigrün, Lavendel, Terrakotta, Bernstein, Rubin, Türkis &amp; Monochrom.</div>
+              <div class="setting-desc">Ozean, Salbei, Lavendel, Terrakotta, Bernstein, Rubin, Türkis &amp; Mono.</div>
             </div>
             <div class="palette-dots">
               <button type="button" class="palette-dot" data-action="set-palette" data-palette="blue" style="background-color:#A8C7FA;" title="Ozeanblau"></button>
@@ -1857,7 +2039,7 @@
           </div>
 
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title">Dunkles Design (Dark Mode)</div>
               <div class="setting-desc">Augenschonendes dunkles Farbschema.</div>
             </div>
@@ -1865,7 +2047,7 @@
           </div>
 
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title">AMOLED-Schwarz (#000000)</div>
               <div class="setting-desc">Reines Tiefschwarz im Dark Mode für OLED-Displays.</div>
             </div>
@@ -1873,7 +2055,7 @@
           </div>
 
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title">Erledigte Aufgaben abblenden</div>
               <div class="setting-desc">Hebt offene Aufgaben im Planer visuell hervor.</div>
             </div>
@@ -1881,7 +2063,7 @@
           </div>
 
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title">Motivationssprüche anzeigen</div>
               <div class="setting-desc">Zeigt Level, Fortschrittsring und Sprüche im Planer.</div>
             </div>
@@ -1894,27 +2076,27 @@
         <div class="settings-group-title">Daten &amp; Verwaltung</div>
         <div class="settings-card">
           <div class="setting-row">
-            <div>
-              <div class="setting-title">Rekorde der Gewohnheiten zurücksetzen</div>
-              <div class="setting-desc">Setzt alle bisherigen Rekordtage im Clean-Counter auf 0 Tage zurück.</div>
+            <div style="min-width:0;">
+              <div class="setting-title">Rekorde der Gewohnheiten auf 0 setzen</div>
+              <div class="setting-desc">Setzt alle bisherigen Rekordtage im Clean-Counter zurück.</div>
             </div>
             <button type="button" class="btn-secondary-pill" data-action="reset-all-habit-records">Rekorde auf 0</button>
           </div>
 
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title">Wochen-Häkchen zurücksetzen</div>
               <div class="setting-desc">Startet eine neue Woche und erhöht bei Zielerreichung deine Streak.</div>
             </div>
-            <button type="button" class="btn-primary-full" style="padding:9px 14px; font-size:0.78rem;" data-action="start-new-week">Neue Woche</button>
+            <button type="button" class="btn-primary-full" style="padding:9px 13px; font-size:0.76rem;" data-action="start-new-week">Neue Woche</button>
           </div>
 
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title">JSON-Backup Export / Import</div>
-              <div class="setting-desc">Sichere alle Pläne, Gewohnheiten, NEMs und Fortschritte.</div>
+              <div class="setting-desc">Sichere alle Pläne, Gewohnheiten, NEMs, Budget und Fortschritte.</div>
             </div>
-            <div style="display:flex; gap:6px;">
+            <div style="display:flex; gap:5px; flex-shrink:0;">
               <button type="button" class="btn-secondary-pill" data-action="export-json">Export</button>
               <label class="btn-secondary-pill" style="cursor:pointer;">
                 Import
@@ -1924,7 +2106,7 @@
           </div>
 
           <div class="setting-row">
-            <div>
+            <div style="min-width:0;">
               <div class="setting-title" style="color:#EF4444;">Werksreset</div>
               <div class="setting-desc">Setzt alle lokalen Daten auf Standard zurück.</div>
             </div>
@@ -1933,17 +2115,17 @@
         </div>
       </div>
 
-      <!-- DISKRET VERSTECKTER KNOPF GANZ UNTEN IN DEN EINSTELLUNGEN -->
+      <!-- DISKRET VERSTECKTER BUILD-KNOPF -->
       <div class="stealth-build-footer">
         <button type="button" class="stealth-build-btn" data-action="open-taper-modal" aria-label="Build Info">
-          Build v4.8 • Pixel OS Local Engine
+          Build 2026.12 • Pixel OS Offline
         </button>
       </div>
-
     </section>
+
   </main>
 
-  <!-- PIXEL OS 5-REITER BOTTOM NAVIGATION -->
+  <!-- PIXEL OS 6-REITER BOTTOM NAVIGATION -->
   <nav class="bottom-nav" aria-label="Hauptnavigation">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-item active" id="nav-planer" data-action="switch-tab" data-tab="planer">
@@ -1953,12 +2135,17 @@
 
       <button type="button" class="nav-item" id="nav-habits" data-action="switch-tab" data-tab="habits">
         <div class="nav-pill">🛡️</div>
-        <span class="nav-label">Gewohnheiten</span>
+        <span class="nav-label">Clean</span>
       </button>
 
       <button type="button" class="nav-item" id="nav-nems" data-action="switch-tab" data-tab="nems">
         <div class="nav-pill">💊</div>
         <span class="nav-label">NEMs</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav-budget" data-action="switch-tab" data-tab="budget">
+        <div class="nav-pill">💳</div>
+        <span class="nav-label">Budget</span>
       </button>
 
       <button type="button" class="nav-item" id="nav-guide" data-action="switch-tab" data-tab="guide">
@@ -1968,14 +2155,12 @@
 
       <button type="button" class="nav-item" id="nav-settings" data-action="switch-tab" data-tab="settings">
         <div class="nav-pill">⚙️</div>
-        <span class="nav-label">Einstellungen</span>
+        <span class="nav-label">Setup</span>
       </button>
     </div>
   </nav>
 
-  <!-- ========================================================================
-       MODAL 1: AUFGABEN-DETAIL (MIT EIGENEN REFRESH-BUTTONS AN BOX 2 & 3)
-       ======================================================================== -->
+  <!-- MODAL 1: AUFGABEN-DETAIL -->
   <div class="modal-backdrop" id="taskDetailModal" data-backdrop="taskDetailModal">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1986,7 +2171,7 @@
         <button type="button" class="icon-btn" data-action="close-modal" data-modal="taskDetailModal">✕</button>
       </div>
 
-      <form id="editTaskForm" style="display:flex; flex-direction:column; gap:12px; background-color:var(--bg-surface-high); padding:16px; border-radius:20px; border:1px solid var(--border-subtle);">
+      <form id="editTaskForm" style="display:flex; flex-direction:column; gap:11px; background-color:var(--bg-surface-high); padding:14px; border-radius:20px; border:1px solid var(--border-subtle);">
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label">Kategorie</label>
@@ -2014,22 +2199,20 @@
           <input type="text" id="editTaskTitle" class="form-control" required />
         </div>
 
-        <div style="display:flex; gap:10px; margin-top:4px;">
+        <div style="display:flex; gap:9px; margin-top:4px;">
           <button type="submit" class="btn-primary-full" style="flex:1; padding:11px;">Speichern</button>
-          <button type="button" class="btn-secondary-pill" style="color:#EF4444; background-color:var(--bg-surface); padding:11px 16px;" data-action="delete-editing-task">Löschen</button>
+          <button type="button" class="btn-secondary-pill" style="color:#EF4444; background-color:var(--bg-surface); padding:11px 15px;" data-action="delete-editing-task">Löschen</button>
         </div>
       </form>
 
       <div class="modal-section-divider"></div>
 
-      <!-- WISSENSCHAFTLICHE RICHTWERTE & DURCHFÜHRUNG -->
-      <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; flex-direction:column; gap:11px;">
         <div class="rec-section-header">
           <span class="rec-section-title">Wissenschaftliche Richtwerte &amp; Durchführung</span>
         </div>
 
         <div class="three-fields-grid">
-          <!-- BOX 1: UMFANG & FREQUENZ -->
           <div class="info-field-box">
             <div class="info-field-head">
               <span class="info-field-label">1. Umfang &amp; Frequenz</span>
@@ -2037,11 +2220,10 @@
             <div id="tdFieldDuration"></div>
           </div>
 
-          <!-- BOX 2: OPTIMALE UMSTÄNDE -->
           <div class="info-field-box">
             <div class="info-field-head">
               <span class="info-field-label">2. Optimale Umstände</span>
-              <button type="button" class="mini-field-refresh" id="btnRefreshCircumstances" data-action="rotate-circumstances" title="Neuen Fokus-Impuls für optimale Umstände laden" aria-label="Optimale Umstände aktualisieren">
+              <button type="button" class="mini-field-refresh" id="btnRefreshCircumstances" data-action="rotate-circumstances" title="Neuen Fokus-Impuls laden" aria-label="Optimale Umstände aktualisieren">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="23 4 23 10 17 10"></polyline>
                   <polyline points="1 20 1 14 7 14"></polyline>
@@ -2052,11 +2234,10 @@
             <div id="tdFieldCircumstances"></div>
           </div>
 
-          <!-- BOX 3: BESTE DURCHFÜHRUNG -->
           <div class="info-field-box">
             <div class="info-field-head">
               <span class="info-field-label">3. Beste Durchführung</span>
-              <button type="button" class="mini-field-refresh" id="btnRefreshExecution" data-action="rotate-execution" title="Neuen Fokus-Impuls für beste Durchführung laden" aria-label="Beste Durchführung aktualisieren">
+              <button type="button" class="mini-field-refresh" id="btnRefreshExecution" data-action="rotate-execution" title="Neuen Fokus-Impuls laden" aria-label="Beste Durchführung aktualisieren">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="23 4 23 10 17 10"></polyline>
                   <polyline points="1 20 1 14 7 14"></polyline>
@@ -2071,8 +2252,7 @@
 
       <div class="modal-section-divider"></div>
 
-      <!-- 20 GESPEICHERTE STUDIEN-TIPPS -->
-      <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; flex-direction:column; gap:11px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <span class="rec-section-title">20 Gespeicherte Studien-Tipps</span>
           <button type="button" class="mini-link-btn" data-action="toggle-all-20-tips" id="btnToggleAll20Tips">Alle 20 anzeigen</button>
@@ -2082,9 +2262,7 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 2: NEUE AUFGABE HINZUFÜGEN
-       ======================================================================== -->
+  <!-- MODAL 2: NEUE AUFGABE -->
   <div class="modal-backdrop" id="addTaskModal" data-backdrop="addTaskModal">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -2092,7 +2270,7 @@
         <button type="button" class="icon-btn" data-action="close-modal" data-modal="addTaskModal">✕</button>
       </div>
 
-      <form id="addTaskForm" style="display:flex; flex-direction:column; gap:11px; background-color:var(--bg-surface-high); padding:16px; border-radius:20px;">
+      <form id="addTaskForm" style="display:flex; flex-direction:column; gap:11px; background-color:var(--bg-surface-high); padding:15px; border-radius:20px;">
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label">Wochentag</label>
@@ -2130,17 +2308,15 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 3: GUIDE DETAIL-ANSICHT
-       ======================================================================== -->
+  <!-- MODAL 3: GUIDE DETAIL -->
   <div class="modal-backdrop" id="guideDetailModal" data-backdrop="guideDetailModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div style="display:flex; align-items:center; gap:12px;">
+        <div style="display:flex; align-items:center; gap:11px; min-width:0;">
           <div class="cat-avatar" id="gdAvatar">🏋️</div>
-          <div>
+          <div style="min-width:0;">
             <h3 class="modal-title" id="gdTitle">Kategorie</h3>
-            <span style="font-size:0.73rem; color:var(--text-muted);" id="gdStudyRef">Studienbasis</span>
+            <span style="font-size:0.72rem; color:var(--text-muted);" id="gdStudyRef">Studienbasis</span>
           </div>
         </div>
         <button type="button" class="icon-btn" data-action="close-modal" data-modal="guideDetailModal">✕</button>
@@ -2175,7 +2351,7 @@
         <div class="rec-section-header">
           <span class="rec-section-title">Alle 20 wissenschaftlichen Praxis-Tipps</span>
           <button type="button" class="refresh-spin-btn" id="btnRefreshGuideTips" data-action="shuffle-guide-tips" title="Tipps neu mischen">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"></polyline>
               <polyline points="1 20 1 14 7 14"></polyline>
               <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
@@ -2189,9 +2365,7 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 4: NEUE EIGENE KATEGORIE
-       ======================================================================== -->
+  <!-- MODAL 4: NEUE KATEGORIE -->
   <div class="modal-backdrop" id="newCategoryModal" data-backdrop="newCategoryModal">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -2199,7 +2373,7 @@
         <button type="button" class="icon-btn" data-action="close-modal" data-modal="newCategoryModal">✕</button>
       </div>
 
-      <form id="newCategoryForm" style="display:flex; flex-direction:column; gap:10px; background-color:var(--bg-surface-high); padding:16px; border-radius:20px;">
+      <form id="newCategoryForm" style="display:flex; flex-direction:column; gap:10px; background-color:var(--bg-surface-high); padding:15px; border-radius:20px;">
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label">Name</label>
@@ -2237,9 +2411,7 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 5: NEUE SCHLECHTE GEWOHNHEIT HINZUFÜGEN
-       ======================================================================== -->
+  <!-- MODAL 5: NEUE GEWOHNHEIT -->
   <div class="modal-backdrop" id="newHabitModal" data-backdrop="newHabitModal">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -2247,7 +2419,7 @@
         <button type="button" class="icon-btn" data-action="close-modal" data-modal="newHabitModal">✕</button>
       </div>
 
-      <form id="newHabitForm" style="display:flex; flex-direction:column; gap:10px; background-color:var(--bg-surface-high); padding:16px; border-radius:20px;">
+      <form id="newHabitForm" style="display:flex; flex-direction:column; gap:10px; background-color:var(--bg-surface-high); padding:15px; border-radius:20px;">
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label">Gewohnheit (Ohne...)</label>
@@ -2274,23 +2446,21 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 5B: VORPROGRAMMIERTE GEWOHNHEITEN WIEDERHERSTELLEN
-       ======================================================================== -->
+  <!-- MODAL 5B: VORPROGRAMMIERTE GEWOHNHEITEN -->
   <div class="modal-backdrop" id="presetHabitsModal" data-backdrop="presetHabitsModal">
     <div class="modal-sheet">
       <div class="modal-head">
         <div>
           <h3 class="modal-title">Vorprogrammierte Gewohnheiten</h3>
-          <p style="font-size:0.76rem; color:var(--text-soft); margin-top:2px;">Wähle Startzeitpunkt und füge gelöschte Standard-Tracker wieder hinzu.</p>
+          <p style="font-size:0.75rem; color:var(--text-soft); margin-top:2px;">Wähle Startzeitpunkt und füge gelöschte Standard-Tracker wieder hinzu.</p>
         </div>
         <button type="button" class="icon-btn" data-action="close-modal" data-modal="presetHabitsModal">✕</button>
       </div>
 
-      <div class="form-group" style="background-color:var(--bg-surface-high); padding:12px; border-radius:16px;">
+      <div class="form-group" style="background-color:var(--bg-surface-high); padding:11px; border-radius:16px;">
         <label class="form-label">Startzeitpunkt beim Hinzufügen („Aufgehört seit…“)</label>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <input type="datetime-local" id="presetHabitStartInput" class="form-control" style="flex:1; min-width:180px;" />
+          <input type="datetime-local" id="presetHabitStartInput" class="form-control" style="flex:1; min-width:160px;" />
           <button type="button" class="mini-link-btn" style="background-color:var(--bg-surface);" data-action="set-preset-habit-now">Jetzt setzen</button>
         </div>
       </div>
@@ -2299,9 +2469,7 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 6: DISKRETER STUFENWEISER REDUKTIONSPLAN (CLONAZEPAM)
-       ======================================================================== -->
+  <!-- MODAL 6: DISKRETER STUFENWEISER REDUKTIONSPLAN -->
   <div class="modal-backdrop" id="taperPlanModal" data-backdrop="taperPlanModal">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -2322,7 +2490,7 @@
       <div class="nem-box">
         <div class="nem-box-title">Methodik &amp; Praktische Umsetzung (2. Dez – 31. Jan)</div>
         <div class="nem-box-text">
-          Reduziere nur, wenn die aktuelle Stufe mindestens 5–7 Tage stabil war. Bei stärkeren Schlafstörungen oder Unruhe halte die aktuelle Stufe einfach 3–5 Tage länger, bevor du weiter reduzierst. Tablettenteiler nutzen; unter 0,125 mg ggf. Wasser-Titrationsmethode oder ärztlich verordnete Tropfen verwenden.
+          Reduziere nur, wenn die aktuelle Stufe mindestens 5–7 Tage stabil war. Bei stärkeren Schlafstörungen oder Unruhe halte die aktuelle Stufe einfach 3–5 Tage länger, bevor du weiter reduzierst.
         </div>
       </div>
 
@@ -2330,7 +2498,6 @@
     </div>
   </div>
 
-  <!-- TOAST FEEDBACK -->
   <div class="toast" id="toast">Gespeichert</div>
 
   <script>
@@ -2366,7 +2533,7 @@
       };
 
       // ========================================================================
-      // 2. 64 MOTIVATIONSSPRÜCHE FÜR STUDENTEN (25, MÄNNLICH)
+      // 2. 64 MOTIVATIONSSPRÜCHE
       // ========================================================================
       const MOTIVATION_QUOTES = [
         { q: "Mit 25 legst du das Fundament, auf dem dein 35-jähriges Ich steht.", a: "Langfristiger Fokus" },
@@ -2445,7 +2612,7 @@
           icon: '🏋️',
           colorBg: 'rgba(59, 130, 246, 0.18)',
           colorText: '#60A5FA',
-          studyRef: 'ACSM Resistance Training Guidelines & Schoenfeld et al. (Hypertrophie-Metaanalyse)',
+          studyRef: 'ACSM Resistance Training Guidelines & Schoenfeld et al. (Hypertrophie)',
           methods: ['Oberkörper', 'Unterkörper', 'Ganzkörper', 'Push/Pull/Legs'],
           semesterRec: '3–4x / Woche • 45–60 Min. (10–16 Sätze/Muskelgruppe)',
           ferienRec: '4–5x / Woche • 60–75 Min. (14–20 Sätze/Muskelgruppe)',
@@ -2482,7 +2649,7 @@
           icon: '🏃',
           colorBg: 'rgba(244, 63, 94, 0.18)',
           colorText: '#FB7185',
-          studyRef: 'WHO Physical Activity Guidelines & Seiler Polarized Training Model (80/20)',
+          studyRef: 'WHO Physical Activity Guidelines & Seiler Polarized Training (80/20)',
           methods: ['Zone-2-Ausdauer', 'HIIT-Intervalle', 'Tempo-/Laufblock', 'Schwimmen/Rad'],
           semesterRec: '2–3x / Woche • 30–40 Min. (Zone 2 + 1x kurzes HIIT)',
           ferienRec: '3–4x / Woche • 45–60 Min. (80 % Zone 2, 20 % hochintensiv)',
@@ -3112,11 +3279,13 @@
       //    13 Basis-Mikronährstoffe + 15 Trend-NEMs = 28 NEMs
       // ========================================================================
       const NEMS_DATA = [
-        // --- 13 BASIS-MIKRONÄHRSTOFFE ---
         {
           id: 'vit_d3_k2',
           group: 'essential',
           name: '1. Vitamin D3 + K2 (MK-7)',
+          dailyDose: 3000,
+          weeklyTarget: 21000,
+          unit: 'IE',
           dose90kg: '2.500–4.000 IE D3 + 100–200 µg K2 / Tag (Okt–Apr)',
           foodAdjust: 'Im Sommer (Mai–Sep) reichen oft 20–30 Min. Mittagssonne auf Arme/Beine ohne Supplement. Fettreicher Seefisch (Lachs, Hering) liefert ca. 500–800 IE D3; Hartkäse & Sauerkraut liefern K2.',
           benefits: 'Steuert Kalziumaufnahme, Knochendichte, Immunabwehr, Muskelkraft und unterstützt normale Testosteronwerte bei Ausgangsmangel (Pilz et al.). K2 lenkt Kalzium in die Knochen statt in Arterien.',
@@ -3127,6 +3296,9 @@
           id: 'magnesium',
           group: 'essential',
           name: '2. Magnesium (Bisglycinat / Citrat)',
+          dailyDose: 380,
+          weeklyTarget: 2660,
+          unit: 'mg',
           dose90kg: '350–400 mg elementares Magnesium / Tag (abends)',
           foodAdjust: 'DGE-Referenz für 25-jährige Männer: 350 mg/Tag (bei 90 kg & viel Schweiß beim Sport ~400 mg). Bei viel Haferflocken, Kürbiskernen, Nüssen, Hülsenfrüchten und Mg-reichem Mineralwasser reichen 150–200 mg extra.',
           benefits: 'Beteiligt an über 600 Enzymreaktionen: ATP-Energieproduktion, Muskelentspannung, Reizleitung, Schlafqualität (abends Bisglycinat) und Stressresilienz.',
@@ -3137,6 +3309,9 @@
           id: 'zink',
           group: 'essential',
           name: '3. Zink (Bisglycinat / Picolinat)',
+          dailyDose: 12.5,
+          weeklyTarget: 87.5,
+          unit: 'mg',
           dose90kg: '10–15 mg / Tag (Gesamtbedarf ~14–16 mg)',
           foodAdjust: 'DGE empfiehlt für Männer 11–16 mg/Tag (abhängig von Phytatzufuhr). Wenn du viel Rindfleisch, Eier, Hartkäse und Kürbiskerne isst, brauchst du kaum oder nur 5–10 mg extra.',
           benefits: 'Essenziell für Testosteronsynthese (Prasad et al.), Immunfunktion, Wundheilung, Hautbild, Proteinsynthese und antioxidativen Zellschutz.',
@@ -3146,7 +3321,10 @@
         {
           id: 'vit_b12',
           group: 'essential',
-          name: '4. Vitamin B12 (Methyl- / Adenosylcobalamin)',
+          name: '4. Vitamin B12 (Methylcobalamin)',
+          dailyDose: 4,
+          weeklyTarget: 28,
+          unit: 'µg',
           dose90kg: '4,0 µg / Tag (Supplement bei wenig Tierischem: 50–250 µg)',
           foodAdjust: 'DGE-Schätzwert: 4,0 µg/Tag. Bei regelmäßigem Verzehr von Fleisch, Fisch, Eiern und Milchprodukten ist der Bedarf meist gedeckt; bei vegetarischer/veganer Kost ist Supplementierung Pflicht.',
           benefits: 'Unverzichtbar für Blutbildung (Erythrozyten), DNA-Synthese, Myelinscheiden der Nervenbahnen, Energiestoffwechsel und Homocystein-Abbau.',
@@ -3157,7 +3335,10 @@
           id: 'vit_b_complex',
           group: 'essential',
           name: '5. Vitamin B-Komplex (B1–B9)',
-          dose90kg: '1x moderat dosierter Komplex (100–200 % NRV)',
+          dailyDose: 1,
+          weeklyTarget: 7,
+          unit: 'Kapseln',
+          dose90kg: '1x moderat dosierter Komplex / Tag (100–200 % NRV)',
           foodAdjust: 'Bei ausgewogener Ernährung mit Vollkorn, Eiern, Fleisch, Fisch und grünem Blattgemüse oft nicht täglich nötig – besonders sinnvoll in intensiven Prüfungs- und Sportphasen.',
           benefits: 'Coenzyme im gesamten Kohlenhydrat-, Fett- und Proteinstoffwechsel; unterstützt Neurotransmitter-Synthese (Dopamin, Serotonin) und reduziert Müdigkeit.',
           upperLimit: 'Wichtig bei B6: EFSA UL liegt seit 2023 bei max. 12 mg Vitamin B6/Tag! Bei Niacin (B3 Nicotinsäure): UL 10 mg/Tag (Nicotinamid: 900 mg/Tag).',
@@ -3167,6 +3348,9 @@
           id: 'vit_c',
           group: 'essential',
           name: '6. Vitamin C (Ascorbinsäure)',
+          dailyDose: 175,
+          weeklyTarget: 1225,
+          unit: 'mg',
           dose90kg: '110–250 mg / Tag (Gesamtbedarf)',
           foodAdjust: 'DGE-Referenz für Männer: 110 mg/Tag. Wenn du täglich Paprika, Brokkoli, Beeren, Kiwi oder Zitrusfrüchte isst, nimmst du problemlos 150–250 mg auf und brauchst 0 mg als Pulver.',
           benefits: 'Kollagensynthese für Sehnen, Bänder und Haut, verbessert Eisenaufnahme aus pflanzlichen Quellen, regeneriert Vitamin E und schützt Immunzellen vor oxidativem Stress.',
@@ -3177,6 +3361,9 @@
           id: 'eisen',
           group: 'essential',
           name: '7. Eisen (nur bei nachgewiesenem Mangel)',
+          dailyDose: 11,
+          weeklyTarget: 77,
+          unit: 'mg',
           dose90kg: '11 mg / Tag über Nahrung (Supplement 0 mg ohne Blutbild)',
           foodAdjust: 'DGE-Referenz für 25-jährige Männer: 11 mg/Tag. Als Mann verlierst du kaum Eisen – über rotes Fleisch, Haferflocken, Linsen und Kürbiskerne ist der Bedarf fast immer gedeckt.',
           benefits: 'Zentraler Bestandteil von Hämoglobin (Sauerstofftransport im Blut) und Myoglobin (Sauerstoffspeicher im Muskel) sowie Cytochromen der Energiegewinnung.',
@@ -3187,6 +3374,9 @@
           id: 'jod',
           group: 'essential',
           name: '8. Jod (Kaliumjodid)',
+          dailyDose: 175,
+          weeklyTarget: 1225,
+          unit: 'µg',
           dose90kg: '150–200 µg / Tag',
           foodAdjust: 'DGE-Referenz für 25-jährige Männer: 200 µg/Tag. Wenn du konsequent jodiertes Speisesalz nutzt und 1–2x/Woche Seefisch oder Algen isst, benötigst du nur 0–100 µg extra.',
           benefits: 'Unverzichtbar für die Bildung der Schilddrüsenhormone T3 und T4, die Grundumsatz, Körpertemperatur, Wachheit und geistige Leistungsfähigkeit steuern.',
@@ -3197,6 +3387,9 @@
           id: 'selen',
           group: 'essential',
           name: '9. Selen (Natriumselenit / Selenomethionin)',
+          dailyDose: 70,
+          weeklyTarget: 490,
+          unit: 'µg',
           dose90kg: '70 µg / Tag',
           foodAdjust: 'DGE-Schätzwert für Männer: 70 µg/Tag. Bereits 1–2 Paranüsse pro Tag oder regelmäßiger Verzehr von Fisch, Eiern und Fleisch decken den Tagesbedarf vollständig.',
           benefits: 'Bestandteil von Selenoproteinen (Glutathionperoxidase): schützt Zellen vor oxidativem Stress, unterstützt Schilddrüsenhormon-Aktivierung (T4 -> T3) und Spermienqualität.',
@@ -3207,6 +3400,9 @@
           id: 'kalium',
           group: 'essential',
           name: '10. Kalium (über Nahrung / Citrat)',
+          dailyDose: 4000,
+          weeklyTarget: 28000,
+          unit: 'mg',
           dose90kg: '4.000 mg / Tag (primär über Lebensmittel)',
           foodAdjust: 'DGE-Schätzwert: 4.000 mg/Tag. Wenn du viel Kartoffeln, Bananen, Spinat, Avocado, Hülsenfrüchte und Tomaten isst, erreichst du den Wert natürlich – Supplemente sind meist auf 200–400 mg begrenzt.',
           benefits: 'Gegenspieler zu Natrium: reguliert Blutdruck, Flüssigkeitshaushalt, Herzrhythmus und elektrische Reizweiterleitung in Muskel- und Nervenzellen.',
@@ -3217,6 +3413,9 @@
           id: 'calcium',
           group: 'essential',
           name: '11. Calcium (Citrat / Carbonat)',
+          dailyDose: 1000,
+          weeklyTarget: 7000,
+          unit: 'mg',
           dose90kg: '1.000 mg / Tag (Gesamtbedarf)',
           foodAdjust: 'DGE-Referenz: 1.000 mg/Tag. Wenn du täglich Skyr, Quark, Käse, Milch oder calciumreiches Mineralwasser (>300 mg Ca/L) konsumierst, brauchst du 0 mg als Supplement.',
           benefits: 'Hauptbaustein für Knochen und Zähne, notwendig für Muskelkontraktion, Blutgerinnung und intrazelluläre Signalübertragung.',
@@ -3227,6 +3426,9 @@
           id: 'vit_a',
           group: 'essential',
           name: '12. Vitamin A (Retinol / Beta-Carotin)',
+          dailyDose: 850,
+          weeklyTarget: 5950,
+          unit: 'µg',
           dose90kg: '850 µg Retinol-Äquivalent (RAE) / Tag',
           foodAdjust: 'DGE-Referenz für Männer: 850 µg RAE/Tag. Durch Eier, Milchprodukte, Karotten, Süßkartoffeln und Spinat (Beta-Carotin) fast immer vollständig über die Nahrung gedeckt.',
           benefits: 'Wichtig für Sehkraft (Dämmerungssehen), Schleimhautbarriere in Atemwegen und Darm, Immunfunktion und Zellwachstum.',
@@ -3237,6 +3439,9 @@
           id: 'vit_e',
           group: 'essential',
           name: '13. Vitamin E (Tocopherole)',
+          dailyDose: 14,
+          weeklyTarget: 98,
+          unit: 'mg',
           dose90kg: '14 mg alpha-Tocopherol-Äquivalent / Tag',
           foodAdjust: 'DGE-Schätzwert für Männer: 14 mg/Tag. Bereits 1 EL Weizenkeim-/Sonnenblumenöl, 30 g Mandeln/Haselnüsse oder Avocados decken den Tagesbedarf komplett.',
           benefits: 'Wichtigstes fettlösliches Antioxidans in Zellmembranen: schützt ungesättigte Fettsäuren (wie Omega-3) vor Lipidperoxidation.',
@@ -3249,6 +3454,9 @@
           id: 'kreatin',
           group: 'trend',
           name: '1. Kreatin Monohydrat (Creapure)',
+          dailyDose: 9,
+          weeklyTarget: 63,
+          unit: 'g',
           dose90kg: '9 g / Tag (0,1 g/kg Körpergewicht bei 90 kg; Basis 5–9 g)',
           foodAdjust: '1 kg rohes Rindfleisch oder Lachs enthält ca. 4–5 g Kreatin. Da beim Braten ein Teil zerfällt und kaum jemand täglich 1–2 kg Fleisch isst, ist eine Supplementierung selbst für Fleischesser sinnvoll.',
           benefits: 'Das am besten untersuchte Sport-Supplement (ISSN Position Stand): füllt Phosphokreatin-Speicher in Muskel & Gehirn auf, steigert Maximalkraft, Sprintleistung, Zellhydratation und kognitive Leistung bei Schlafmangel (Rae et al.).',
@@ -3259,6 +3467,9 @@
           id: 'omega3_trend',
           group: 'trend',
           name: '2. Omega-3 (EPA / DHA Fisch- oder Algenöl)',
+          dailyDose: 1750,
+          weeklyTarget: 12250,
+          unit: 'mg',
           dose90kg: '1.500–2.000 mg kombiniertes EPA + DHA / Tag (zu Mahlzeit)',
           foodAdjust: 'Wenn du 2–3x pro Woche fetten Kaltwasserfisch (Lachs, Makrele, Hering, Sardinen – je 150 g) isst, deckst du den Bedarf natürlich und brauchst kein Supplement.',
           benefits: 'Senkt Triglyceride, wirkt entzündungshemmend, unterstützt Herz-Kreislauf-Gesundheit, Gehirnstruktur (DHA) und Regeneration nach hartem Kraft- und Ausdauertraining.',
@@ -3269,6 +3480,9 @@
           id: 'ashwagandha',
           group: 'trend',
           name: '3. Ashwagandha (KSM-66 Wurzelextrakt)',
+          dailyDose: 450,
+          weeklyTarget: 3150,
+          unit: 'mg',
           dose90kg: '300–600 mg / Tag (standardisiert auf 5 % Withanolide)',
           foodAdjust: 'Kommt in der normalen Ernährung nicht vor. Zyklische Einnahme empfohlen (z. B. 8 Wochen Einnahme, 2–4 Wochen Pause, besonders in Prüfungsphasen).',
           benefits: 'Adaptogen: senkt nachweislich den Serum-Cortisolspiegel um 15–27 % (Chandrasekhar et al.), reduziert wahrgenommenen Stress, verbessert Schlafqualität und leicht die Kraftregeneration.',
@@ -3279,6 +3493,9 @@
           id: 'theanin',
           group: 'trend',
           name: '4. L-Theanin (Grüntee-Aminosäure)',
+          dailyDose: 150,
+          weeklyTarget: 1050,
+          unit: 'mg',
           dose90kg: '100–200 mg / Tag (oft 2:1 kombiniert mit Koffein)',
           foodAdjust: '1 Tasse hochwertiger grüner Tee (Matcha/Sencha) enthält ca. 20–40 mg L-Theanin. Wenn du 3–4 Tassen Grüntee trinkst, brauchst du entsprechend weniger Kapseln.',
           benefits: 'Fördert Alpha-Gehirnwellen (entspannte Wachheit ohne Müdigkeit), glättet Koffein-Nervosität und verbessert die fokussierte Aufmerksamkeit beim Lernen (Owen et al.).',
@@ -3289,6 +3506,9 @@
           id: 'coq10',
           group: 'trend',
           name: '5. Coenzym Q10 (Ubiquinol)',
+          dailyDose: 150,
+          weeklyTarget: 1050,
+          unit: 'mg',
           dose90kg: '100–200 mg / Tag (zu einer fetthaltigen Mahlzeit)',
           foodAdjust: 'Mit 25 Jahren produziert dein Körper noch viel eigenes Q10; Innereien (Herz), Rindfleisch und fetter Fisch liefern kleine Mengen. Sinnvoll bei intensivem Ausdauersport oder hoher Belastung.',
           benefits: 'Zentraler Elektronenüberträger in der mitochondrialen Atmungskette (ATP-Energieproduktion) und starkes fettlösliches Antioxidans für Herz und Gefäße.',
@@ -3299,6 +3519,9 @@
           id: 'berberin',
           group: 'trend',
           name: '6. Berberin HCl',
+          dailyDose: 1000,
+          weeklyTarget: 7000,
+          unit: 'mg',
           dose90kg: '500 mg, 1–2x täglich (direkt vor kohlenhydratreichen Mahlzeiten)',
           foodAdjust: 'Pflanzenalkaloid, das nicht in normalen Lebensmitteln vorkommt. Wenn du bereits durch Sport, 16:8-Fasten und Vollwertkost exzellente Blutzuckerwerte hast, ist es meist unnötig.',
           benefits: 'Aktiviert AMPK („metabolischer Hauptschalter“), verbessert Insulinsensitivität, senkt Nüchternblutzucker und LDL-Cholesterin vergleichbar mit milden Stoffwechsel-Interventionen (Yin et al.).',
@@ -3309,6 +3532,9 @@
           id: 'nac',
           group: 'trend',
           name: '7. N-Acetyl-Cystein (NAC)',
+          dailyDose: 900,
+          weeklyTarget: 6300,
+          unit: 'mg',
           dose90kg: '600–1.200 mg / Tag',
           foodAdjust: 'Cystein steckt in proteinreichen Lebensmitteln (Eier, Geflügel, Quark, Hafer). Bei 160+ g Protein pro Tag ist die Basisversorgung gut; NAC liefert gezielt hochbioverfügbares Cystein.',
           benefits: 'Vorstufe von Glutathion (dem wichtigsten körpereigenen Antioxidans), schützt Leber und Atemwege (schleimlösend) und unterstützt die Regeneration nach Tabak-/Nikotin-Ausstieg.',
@@ -3319,6 +3545,9 @@
           id: 'tongkat',
           group: 'trend',
           name: '8. Tongkat Ali (Eurycoma longifolia)',
+          dailyDose: 300,
+          weeklyTarget: 2100,
+          unit: 'mg',
           dose90kg: '200–400 mg / Tag (standardisierter 100:1 / 200:1 Extrakt)',
           foodAdjust: 'Kein Nahrungsbestandteil. Sollte nur zyklisch (z. B. 5 Tage an / 2 Tage frei oder 8 Wochen an / 2 Wochen Pause) und erst nach Optimierung von Schlaf, Zink und Vitamin D genutzt werden.',
           benefits: 'Kann bei stressbedingtem Tiefstand durch Senkung von SHBG und Cortisol das freie Testosteron und das subjektive Wohlbefinden moderat unterstützen (Talbott et al.).',
@@ -3329,6 +3558,9 @@
           id: 'fadogia',
           group: 'trend',
           name: '9. Fadogia Agrestis',
+          dailyDose: 450,
+          weeklyTarget: 3150,
+          unit: 'mg',
           dose90kg: '300–600 mg / Tag (streng zyklisch, max. 4–6 Wochen)',
           foodAdjust: 'Kein Nahrungsbestandteil. Wissenschaftliche Humanstudien sind bisher sehr begrenzt – nur mit großer Vorsicht und Pausen verwenden.',
           benefits: 'Wird im Fitness-Trend zur Stimulierung des luteinisierenden Hormons (LH) diskutiert; bisher überwiegend Tierdaten (Yakubu et al.) und anekdotische Berichte.',
@@ -3339,6 +3571,9 @@
           id: 'lionsmane',
           group: 'trend',
           name: '10. Lion’s Mane (Igelstachelbart-Pilz)',
+          dailyDose: 750,
+          weeklyTarget: 5250,
+          unit: 'mg',
           dose90kg: '500–1.000 mg Fruchtkörper-Extrakt / Tag',
           foodAdjust: 'Speise- und Vitalpilz, der in normaler Kost selten vorkommt. Achte auf Extrakte aus dem Fruchtkörper (mit Beta-Glucanen) statt reinem Myzel auf Getreide.',
           benefits: 'Enthält Hericenone und Erinacine, die den Nervenwachstumsfaktor (NGF) stimulieren können; kleine Humanstudien zeigen Verbesserungen bei leichter kognitiver Ermüdung und Fokus (Mori et al.).',
@@ -3349,6 +3584,9 @@
           id: 'rhodiola',
           group: 'trend',
           name: '11. Rhodiola Rosea (Rosenwurz)',
+          dailyDose: 300,
+          weeklyTarget: 2100,
+          unit: 'mg',
           dose90kg: '200–400 mg / Tag (3 % Rosavine / 1 % Salidrosid, morgens)',
           foodAdjust: 'Kein Nahrungsbestandteil. Ideal akut in Klausurenphasen oder bei mentaler Erschöpfung (morgens oder mittags einnehmen, nicht abends).',
           benefits: 'Adaptogen gegen geistige Ermüdung: verbessert Stressresistenz, Konzentration und Ausdauergefühl bei hoher mentaler Last (Olsson et al.).',
@@ -3359,6 +3597,9 @@
           id: 'kollagen',
           group: 'trend',
           name: '12. Kollagen-Hydrolysat (Peptide)',
+          dailyDose: 12.5,
+          weeklyTarget: 87.5,
+          unit: 'g',
           dose90kg: '10–15 g / Tag (plus 50–100 mg Vitamin C, 45 Min. vor Sport)',
           foodAdjust: 'Wenn du regelmäßig Knochenbrühe, Gelatine oder Haut/Sehnen von Fleisch isst, nimmst du natürliches Kollagen auf. Bei reinem Muskelfleisch/Whey fehlt oft Glycin und Prolin.',
           benefits: 'Fördert die Kollagensynthese in Sehnen, Bändern, Knorpeln und Haut (Shaw et al.); schützt Gelenke bei schwerem Kraft- und Lauftraining.',
@@ -3369,6 +3610,9 @@
           id: 'citrullin',
           group: 'trend',
           name: '13. L-Citrullin Malat (2:1)',
+          dailyDose: 7,
+          weeklyTarget: 49,
+          unit: 'g',
           dose90kg: '6–8 g L-Citrullin Malat (bzw. 4–6 g reines L-Citrullin) 30 Min. vor Training',
           foodAdjust: 'Wassermelone enthält natürliches Citrullin, allerdings bräuchtest du über 1,5 kg Melone für eine wirksame Trainingsdosis.',
           benefits: 'Steigert den Stickstoffmonoxid-Spiegel (NO) effektiver als L-Arginin, verbessert Durchblutung („Pump“), Nährstofftransport und reduziert Muskelkater (Pérez-Guisado et al.).',
@@ -3379,6 +3623,9 @@
           id: 'alphagpc',
           group: 'trend',
           name: '14. Alpha-GPC (Cholin-Quelle)',
+          dailyDose: 450,
+          weeklyTarget: 3150,
+          unit: 'mg',
           dose90kg: '300–600 mg vor Deep Work oder intensivem Training',
           foodAdjust: 'Hühnereier sind die beste natürliche Cholin-Quelle (1 Eigelb ≈ 145 mg Cholin). Wenn du täglich 3–4 ganze Eier isst, ist dein Cholin-Bedarf (550 mg/Tag) bereits gedeckt!',
           benefits: 'Überwindet leicht die Blut-Hirn-Schranke und erhöht den Neurotransmitter Acetylcholin – unterstützt Fokus, Gedächtnisabruf und neuromuskuläre Explosivkraft.',
@@ -3389,6 +3636,9 @@
           id: 'taurin',
           group: 'trend',
           name: '15. Taurin',
+          dailyDose: 2250,
+          weeklyTarget: 15750,
+          unit: 'mg',
           dose90kg: '1.500–3.000 mg (1,5–3 g) / Tag',
           foodAdjust: 'Kommt natürlich in Fleisch, Fisch und Meeresfrüchten vor (ca. 100–400 mg/Tag). Bei viel Fleisch-/Fischkonsum reicht 1 g extra oder 0 g.',
           benefits: 'Osmoregulator und Antioxidans: unterstützt Ausdauerleistung, Herzfunktion, Zellhydratation, Gallensäurebildung und beruhigt übererregte Nervenzellen (GABA-Modulation).',
@@ -3398,7 +3648,7 @@
       ];
 
       // ========================================================================
-      // 5. CLONAZEPAM STUFENPLAN (2. DEZEMBER – 31. JANUAR, MAX. 0,5 MG -> 0 MG)
+      // 5. CLONAZEPAM STUFENPLAN (2. DEZEMBER – 31. JANUAR)
       // ========================================================================
       const TAPER_STAGES = [
         { id: 'st1', dates: '02. Dez – 09. Dez (Woche 1)', dose: '0,40 mg / Tag (-20 %)', note: 'Stabilisierungsstart: Konstante Uhrzeit (z. B. abends), kein Nachdosieren.' },
@@ -3414,20 +3664,35 @@
       // ========================================================================
       // 6. STATE & INITIALISIERUNG
       // ========================================================================
-      const STORAGE_KEY = 'geregelte_woche_v7_clean';
+      const STORAGE_KEY = 'geregelte_woche_v9_mobile_fit';
       const DEFAULT_AUTO_CATS = ['sport', 'cardio', 'diaet_fasten', 'lernen', 'supplements', 'meditieren', 'lesen', 'sparen', 'schlaf', 'digital_detox'];
 
-      function createDefaultHabits(nowTs = Date.now()) {
+      function getCurrentMondayWeekKey(dateObj) {
+        const now = dateObj || new Date();
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const dayOffset = (d.getDay() + 6) % 7;
+        d.setDate(d.getDate() - dayOffset);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function createDefaultHabits(nowTs) {
+        const ts = nowTs || Date.now();
         return [
-          { id: 'hab_cig', name: 'Zigaretten', icon: '🚭', startTs: nowTs, bestDays: 0, reason: 'Volle VO2max beim Cardio, saubere Lunge & 250+ €/Monat gespart' },
-          { id: 'hab_vape', name: 'Nikotin-Vapes', icon: '💨', startTs: nowTs, bestDays: 0, reason: 'Stabiles Dopamin-System ohne ständige Nikotin-Spitzen' },
-          { id: 'hab_alc', name: 'Alkohol', icon: '🍺', startTs: nowTs, bestDays: 0, reason: 'Ungestörter REM-Schlaf, höhere Testosteron- & Proteinsynthese' },
-          { id: 'hab_energy', name: 'Energy Drinks', icon: '⚡', startTs: nowTs, bestDays: 0, reason: 'Kein Nachmittags-Crash, ruhiger Puls & gesunder Zahnschmelz' },
-          { id: 'hab_scroll', name: 'Doomscrolling', icon: '📵', startTs: nowTs, bestDays: 0, reason: 'Tiefe Aufmerksamkeitsspanne für 90-Minuten Deep Work' }
+          { id: 'hab_cig', name: 'Zigaretten', icon: '🚭', startTs: ts, bestDays: 0, reason: 'Volle VO2max beim Cardio, saubere Lunge & 250+ €/Monat gespart' },
+          { id: 'hab_vape', name: 'Nikotin-Vapes', icon: '💨', startTs: ts, bestDays: 0, reason: 'Stabiles Dopamin-System ohne ständige Nikotin-Spitzen' },
+          { id: 'hab_alc', name: 'Alkohol', icon: '🍺', startTs: ts, bestDays: 0, reason: 'Ungestörter REM-Schlaf, höhere Testosteron- & Proteinsynthese' },
+          { id: 'hab_energy', name: 'Energy Drinks', icon: '⚡', startTs: ts, bestDays: 0, reason: 'Kein Nachmittags-Crash, ruhiger Puls & gesunder Zahnschmelz' },
+          { id: 'hab_scroll', name: 'Doomscrolling', icon: '📵', startTs: ts, bestDays: 0, reason: 'Tiefe Aufmerksamkeitsspanne für 90-Minuten Deep Work' }
         ];
       }
 
       const DEFAULT_HABITS = createDefaultHabits();
+
+      let currentEditingTaskId = null;
+      let currentGuideCatId = 'sport';
 
       let state = {
         activeTab: 'planer',
@@ -3451,7 +3716,16 @@
         nemFilter: 'all',
         nemsTakenToday: [],
         nemsDate: new Date().toISOString().slice(0, 10),
+        nemWeekKey: getCurrentMondayWeekKey(),
+        nemWeeklyAmounts: {},
         expandedNems: [],
+        monthlyIncome: 1200,
+        expenses: [
+          { id: 'exp_1', emoji: '🏠', title: 'Miete / WG-Zimmer', amount: 460, active: true },
+          { id: 'exp_2', emoji: '🥗', title: 'Lebensmittel & Meal-Prep', amount: 280, active: true },
+          { id: 'exp_3', emoji: '🏋️', title: 'Fitnessstudio & Mobilität', amount: 35, active: true },
+          { id: 'exp_4', emoji: '📈', title: 'ETF-Sparplan', amount: 150, active: true }
+        ],
         taperDoneIds: [],
         circumstancesOffset: 0,
         executionOffset: 0,
@@ -3489,29 +3763,58 @@
         store.set(STORAGE_KEY, JSON.stringify(state));
       }
 
+      function checkAndResetWeeklyNems() {
+        const currentWeekKey = getCurrentMondayWeekKey();
+        if (state.nemWeekKey !== currentWeekKey) {
+          state.nemWeekKey = currentWeekKey;
+          state.nemWeeklyAmounts = {};
+          saveState();
+          return true;
+        }
+        return false;
+      }
+
       function loadState() {
         const raw = store.get(STORAGE_KEY);
         const todayStr = new Date().toISOString().slice(0, 10);
+        const mondayKey = getCurrentMondayWeekKey();
+
         if (raw) {
           try {
             const parsed = JSON.parse(raw);
             state = {
               ...state,
               ...parsed,
-              selectedAutoCats: Array.isArray(parsed.selectedAutoCats) ? parsed.selectedAutoCats : [...DEFAULT_AUTO_CATS],
+              selectedAutoCats: (Array.isArray(parsed.selectedAutoCats) && parsed.selectedAutoCats.length > 0)
+                ? parsed.selectedAutoCats
+                : [...DEFAULT_AUTO_CATS],
               customCategories: Array.isArray(parsed.customCategories) ? parsed.customCategories : [],
               tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
               habits: Array.isArray(parsed.habits) ? parsed.habits : createDefaultHabits(),
               expandedNems: Array.isArray(parsed.expandedNems) ? parsed.expandedNems : [],
+              nemWeeklyAmounts: (parsed.nemWeeklyAmounts && typeof parsed.nemWeeklyAmounts === 'object') ? parsed.nemWeeklyAmounts : {},
+              nemWeekKey: parsed.nemWeekKey || mondayKey,
+              monthlyIncome: Number.isFinite(Number(parsed.monthlyIncome)) ? Number(parsed.monthlyIncome) : 1200,
+              expenses: Array.isArray(parsed.expenses) ? parsed.expenses : state.expenses,
               taperDoneIds: Array.isArray(parsed.taperDoneIds) ? parsed.taperDoneIds : []
             };
+
             if (state.nemsDate !== todayStr) {
               state.nemsDate = todayStr;
               state.nemsTakenToday = [];
             }
+
+            if (!state.tasks || state.tasks.length === 0) {
+              state.tasks = buildScientificWeek(state.mode || 'semester', state.selectedAutoCats);
+              saveState();
+            }
+
+            checkAndResetWeeklyNems();
             return;
           } catch (e) {}
         }
+
+        state.nemWeekKey = mondayKey;
         state.habits = createDefaultHabits(Date.now());
         state.tasks = buildScientificWeek(state.mode, state.selectedAutoCats);
         saveState();
@@ -3616,7 +3919,7 @@
       }
 
       // ========================================================================
-      // 8. RENDERING ALLER 5 REITER
+      // 8. RENDERING ALLER 6 REITER & MODALS
       // ========================================================================
       function escapeHtml(s) {
         return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -3663,6 +3966,7 @@
         renderWeekGrid();
         renderHabits();
         renderNems();
+        renderBudget();
         renderGuideGrid();
         syncSettingsUI();
       }
@@ -3752,8 +4056,6 @@
           ? orderedDays
           : orderedDays.filter(d => String(d.id) === String(state.dayFilter));
 
-        grid.className = state.dayFilter === 'all' ? 'week-grid full-week' : 'week-grid';
-
         visibleDays.forEach(day => {
           const dayTasks = state.tasks.filter(t => t.day === day.id);
           const doneCount = dayTasks.filter(t => t.completed).length;
@@ -3807,7 +4109,120 @@
         });
       }
 
-      // --- REITER 2: GEWOHNHEITEN ---
+      // --- AUFGABEN DETAIL MODAL ---
+      function populateEditMethodSelect(cat, currentMethod) {
+        const methodSel = document.getElementById('editTaskMethodSelect');
+        const methods = [...(cat.methods || ['Standard'])];
+        if (currentMethod && !methods.includes(currentMethod)) {
+          methods.unshift(currentMethod);
+        }
+        methodSel.innerHTML = methods.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+        methodSel.value = currentMethod || methods[0];
+      }
+
+      function renderThreeFieldsAndTips(cat, activeMethod) {
+        const isSem = state.mode === 'semester';
+        const primaryRec = isSem ? cat.semesterRec : cat.ferienRec;
+        const altRec = isSem ? cat.ferienRec : cat.semesterRec;
+        document.getElementById('tdFieldDuration').innerHTML = `
+          <div class="info-base-text">${escapeHtml(primaryRec)} • Alternative: ${escapeHtml(altRec)}</div>
+        `;
+
+        const tips = cat.tips || [];
+        const circImp = tips.length > 0 ? tips[state.circumstancesOffset % tips.length] : '';
+        document.getElementById('tdFieldCircumstances').innerHTML = `
+          <div class="info-base-text">${escapeHtml(cat.circumstances)}</div>
+          ${state.circumstancesOffset > 0 && circImp ? `
+            <div class="focus-impulse-callout">
+              <span class="focus-impulse-badge">Fokus-Impuls</span>
+              <span class="focus-impulse-text">${escapeHtml(circImp)}</span>
+            </div>
+          ` : ''}
+        `;
+
+        const execImp = tips.length > 0 ? tips[(state.executionOffset + 4) % tips.length] : '';
+        const methodPrefix = activeMethod ? `[${activeMethod}] ` : '';
+        document.getElementById('tdFieldExecution').innerHTML = `
+          <div class="info-base-text">${escapeHtml(methodPrefix + cat.execution)}</div>
+          ${state.executionOffset > 0 && execImp ? `
+            <div class="focus-impulse-callout">
+              <span class="focus-impulse-badge">Fokus-Impuls</span>
+              <span class="focus-impulse-text">${escapeHtml(execImp)}</span>
+            </div>
+          ` : ''}
+        `;
+
+        const visibleTips = state.showAll20Tips ? tips : tips.slice(0, 3);
+        const tipsContainer = document.getElementById('tdTipsList');
+        tipsContainer.innerHTML = visibleTips.map((tip, idx) => `
+          <div class="tip-card">
+            <span class="tip-num">#${idx + 1}</span>
+            <span>${escapeHtml(tip)}</span>
+          </div>
+        `).join('');
+
+        const toggleBtn = document.getElementById('btnToggleAll20Tips');
+        if (toggleBtn) {
+          toggleBtn.textContent = state.showAll20Tips ? 'Weniger anzeigen' : `Alle ${tips.length} anzeigen`;
+        }
+      }
+
+      function openTaskDetailModal(taskId) {
+        const task = state.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        currentEditingTaskId = taskId;
+        state.circumstancesOffset = 0;
+        state.executionOffset = 0;
+        state.showAll20Tips = false;
+
+        const cat = getCategoryById(task.catId);
+        const badge = document.getElementById('tdCatBadge');
+        badge.style.backgroundColor = cat.colorBg;
+        badge.style.color = cat.colorText;
+        badge.textContent = `${cat.icon} ${cat.name}`;
+        document.getElementById('tdModalHeading').textContent = task.title;
+
+        const catSel = document.getElementById('editTaskCat');
+        catSel.innerHTML = getAllCategories().map(c => `<option value="${c.id}">${c.icon} ${escapeHtml(c.name)}</option>`).join('');
+        catSel.value = task.catId;
+
+        const daySel = document.getElementById('editTaskDay');
+        daySel.innerHTML = getOrderedDays().map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+        daySel.value = String(task.day);
+
+        populateEditMethodSelect(cat, task.method);
+        document.getElementById('editTaskDuration').value = task.duration;
+        document.getElementById('editTaskTitle').value = task.title;
+
+        renderThreeFieldsAndTips(cat, task.method);
+        openModal('taskDetailModal');
+      }
+
+      function updateAddTaskMethodOptions() {
+        const cat = getCategoryById(document.getElementById('addTaskCat').value);
+        const methodSel = document.getElementById('addTaskMethod');
+        const methods = cat.methods || ['Standard'];
+        methodSel.innerHTML = methods.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') +
+          `<option value="__custom__">+ Eigene Durchführung eingeben...</option>`;
+        document.getElementById('customMethodInputWrap').classList.add('hidden');
+        document.getElementById('addTaskTitle').value = `${cat.name}: ${methods[0]}`;
+        document.getElementById('addTaskDuration').value = state.mode === 'semester' ? (cat.defaultDurationSem || '30 Min.') : (cat.defaultDurationFer || '45 Min.');
+      }
+
+      function openAddTaskModal(dayParam, preselectedCatId) {
+        const daySel = document.getElementById('addTaskDay');
+        daySel.innerHTML = getOrderedDays().map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+        daySel.value = dayParam === 'today' ? String(getTodayIndex()) : String(dayParam);
+
+        const catSel = document.getElementById('addTaskCat');
+        catSel.innerHTML = getAllCategories().map(c => `<option value="${c.id}">${c.icon} ${escapeHtml(c.name)}</option>`).join('');
+        if (preselectedCatId) catSel.value = preselectedCatId;
+
+        updateAddTaskMethodOptions();
+        openModal('addTaskModal');
+      }
+
+      // --- REITER 2: CLEAN / GEWOHNHEITEN ---
       function renderHabits() {
         const list = document.getElementById('habitsList');
         if (!list) return;
@@ -3815,11 +4230,11 @@
 
         if (!state.habits || state.habits.length === 0) {
           list.innerHTML = `
-            <div class="card" style="text-align:center; padding:24px 16px; display:flex; flex-direction:column; gap:10px; align-items:center;">
-              <div style="font-size:1.8rem;">🛡️</div>
-              <div style="font-size:0.94rem; font-weight:800;">Aktuell keine Gewohnheit aktiv</div>
-              <p style="font-size:0.78rem; color:var(--text-soft); max-width:340px;">Füge über „+ Vorlage“ eine der 5 Standard-Gewohnheiten (z. B. Ohne Zigaretten) oder über „+ Eigene Gewohnheit“ einen eigenen Tracker hinzu.</p>
-              <button type="button" class="btn-primary-full" style="padding:9px 16px; font-size:0.80rem;" data-action="open-preset-habits">+ Vorlage wiederherstellen</button>
+            <div class="card" style="text-align:center; padding:22px 14px; display:flex; flex-direction:column; gap:10px; align-items:center;">
+              <div style="font-size:1.75rem;">🛡️</div>
+              <div style="font-size:0.92rem; font-weight:800;">Aktuell keine Gewohnheit aktiv</div>
+              <p style="font-size:0.76rem; color:var(--text-soft); max-width:320px;">Füge über „+ Vorlage“ eine der 5 Standard-Gewohnheiten (z. B. Ohne Zigaretten) oder über „+ Eigene Gewohnheit“ einen eigenen Tracker hinzu.</p>
+              <button type="button" class="btn-primary-full" style="padding:9px 15px; font-size:0.78rem;" data-action="open-preset-habits">+ Vorlage wiederherstellen</button>
             </div>
           `;
           return;
@@ -3843,14 +4258,14 @@
           card.className = 'habit-card';
           card.innerHTML = `
             <div class="habit-top">
-              <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
-                <div class="cat-avatar" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container); flex-shrink:0;">${escapeHtml(h.icon)}</div>
+              <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+                <div class="cat-avatar" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">${escapeHtml(h.icon)}</div>
                 <div style="min-width:0;">
-                  <div style="font-size:0.98rem; font-weight:800;">Ohne ${escapeHtml(h.name)}</div>
-                  <div style="font-size:0.74rem; color:var(--text-soft);">${escapeHtml(h.reason || 'Starke Selbstkontrolle')}</div>
+                  <div style="font-size:0.95rem; font-weight:800;">Ohne ${escapeHtml(h.name)}</div>
+                  <div style="font-size:0.73rem; color:var(--text-soft); line-height:1.35;">${escapeHtml(h.reason || 'Starke Selbstkontrolle')}</div>
                 </div>
               </div>
-              <span class="cat-tag" style="background-color:rgba(16,185,129,0.16); color:#34D399; flex-shrink:0;">Rekord: ${best} Tage</span>
+              <span class="cat-tag" style="background-color:rgba(16,185,129,0.16); color:#34D399; flex-shrink:0;">Rekord: ${best}d</span>
             </div>
 
             <div class="habit-timer-box">
@@ -3895,16 +4310,16 @@
           const isActive = activeIds.has(preset.id);
           return `
             <div class="taper-stage" style="align-items:center;">
-              <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
-                <div class="cat-avatar" style="width:36px; height:36px; font-size:1.05rem; background-color:var(--md-secondary-container); color:var(--md-on-secondary-container); flex-shrink:0;">${escapeHtml(preset.icon)}</div>
+              <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+                <div class="cat-avatar" style="width:36px; height:36px; font-size:1.05rem; background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">${escapeHtml(preset.icon)}</div>
                 <div style="min-width:0;">
-                  <div style="font-size:0.88rem; font-weight:800;">Ohne ${escapeHtml(preset.name)}</div>
-                  <div style="font-size:0.72rem; color:var(--text-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(preset.reason)}</div>
+                  <div style="font-size:0.86rem; font-weight:800;">Ohne ${escapeHtml(preset.name)}</div>
+                  <div style="font-size:0.71rem; color:var(--text-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(preset.reason)}</div>
                 </div>
               </div>
               ${isActive
                 ? `<span class="cat-tag" style="background-color:rgba(16,185,129,0.16); color:#34D399; flex-shrink:0;">✓ Aktiv</span>`
-                : `<button type="button" class="btn-primary-full" style="padding:7px 12px; font-size:0.74rem; flex-shrink:0;" data-action="restore-preset-habit" data-preset-id="${preset.id}">+ Hinzufügen</button>`
+                : `<button type="button" class="btn-primary-full" style="padding:7px 11px; font-size:0.73rem; flex-shrink:0;" data-action="restore-preset-habit" data-preset-id="${preset.id}">+ Hinzufügen</button>`
               }
             </div>
           `;
@@ -3912,13 +4327,20 @@
       }
 
       // --- REITER 3: NEMS & VITAMINE ---
+      function formatNumberDe(val) {
+        const num = Number(val) || 0;
+        return Number.isInteger(num) ? String(num) : num.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+      }
+
       function renderNems() {
+        checkAndResetWeeklyNems();
         const list = document.getElementById('nemsList');
         if (!list) return;
         list.innerHTML = '';
 
         const takenSet = new Set(state.nemsTakenToday || []);
         const expandedSet = new Set(state.expandedNems || []);
+        const weeklyMap = state.nemWeeklyAmounts || {};
         const pct = Math.round((takenSet.size / NEMS_DATA.length) * 100);
         document.getElementById('nemTakenCounter').textContent = `${takenSet.size} / ${NEMS_DATA.length} heute`;
         document.getElementById('nemLinearFill').style.width = `${pct}%`;
@@ -3928,10 +4350,20 @@
         });
 
         const filtered = NEMS_DATA.filter(item => state.nemFilter === 'all' || item.group === state.nemFilter);
+        const circ = 113.1;
 
         filtered.forEach(nem => {
           const isTaken = takenSet.has(nem.id);
           const isOpen = expandedSet.has(nem.id);
+          const takenWeek = Math.max(0, Number(weeklyMap[nem.id]) || 0);
+          const targetWeek = Math.max(0.01, Number(nem.weeklyTarget) || 1);
+          const rawRatio = takenWeek / targetWeek;
+          const ringRatio = Math.min(1, rawRatio);
+          const ringPct = Math.round(rawRatio * 100);
+          const dashOffset = circ - ringRatio * circ;
+          const remainingWeek = Math.max(0, targetWeek - takenWeek);
+          const isGoalMet = takenWeek >= targetWeek;
+          const ringStroke = rawRatio > 1.25 ? '#F87171' : (isGoalMet ? '#10B981' : 'var(--md-primary)');
 
           const card = document.createElement('div');
           card.className = 'nem-card';
@@ -3945,14 +4377,46 @@
                   <div class="nem-name">
                     <span>${escapeHtml(nem.name)}</span>
                     <span class="method-tag">${nem.group === 'essential' ? 'Mikronährstoff' : 'Trend-NEM'}</span>
+                    ${isGoalMet ? `<span class="goal-badge">Wochenziel</span>` : ''}
                   </div>
                   <div class="nem-dose-badge">Empfehlung (90 kg): ${escapeHtml(nem.dose90kg)}</div>
+                  <div style="font-size:0.70rem; color:var(--text-soft); margin-top:2px;">
+                    Woche: <strong>${formatNumberDe(takenWeek)}</strong> / ${formatNumberDe(targetWeek)} ${escapeHtml(nem.unit)} • Noch offen: <strong>${formatNumberDe(remainingWeek)} ${escapeHtml(nem.unit)}</strong>
+                  </div>
                 </div>
-                <span style="font-size:0.85rem; color:var(--text-muted); font-weight:800;">${isOpen ? '▲' : '▼'}</span>
+                <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
+                  <div class="nem-ring-wrap" title="Wochenfortschritt ${ringPct}%">
+                    <svg viewBox="0 0 44 44">
+                      <circle cx="22" cy="22" r="18" fill="none" stroke="var(--bg-surface-highest)" stroke-width="4.5"></circle>
+                      <circle cx="22" cy="22" r="18" fill="none" stroke="${ringStroke}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"></circle>
+                    </svg>
+                    <span class="nem-ring-label">${ringPct}%</span>
+                  </div>
+                  <span style="font-size:0.82rem; color:var(--text-muted); font-weight:800;">${isOpen ? '▲' : '▼'}</span>
+                </div>
               </div>
             </div>
 
             <div class="nem-body ${isOpen ? '' : 'hidden'}">
+              <div class="nem-week-panel">
+                <div class="nem-week-top">
+                  <div style="min-width:0; flex:1;">
+                    <div class="nem-box-title" style="margin-bottom:2px;">Wochenrhythmus (Reset jeden Montag 00:00 Uhr)</div>
+                    <div style="font-size:0.75rem; color:var(--text-soft); line-height:1.4;">
+                      Wochenziel: <strong>${formatNumberDe(targetWeek)} ${escapeHtml(nem.unit)}</strong> • Genommen: <strong>${formatNumberDe(takenWeek)} ${escapeHtml(nem.unit)}</strong> • Übrig: <strong>${formatNumberDe(remainingWeek)} ${escapeHtml(nem.unit)}</strong>
+                    </div>
+                  </div>
+                  <button type="button" class="mini-link-btn" style="color:#F87171;" data-action="reset-nem-week" data-nem-id="${nem.id}">Reset</button>
+                </div>
+
+                <div class="nem-week-controls">
+                  <input type="number" step="any" min="0" class="form-control" data-nem-input="${nem.id}" style="width:110px; background-color:var(--bg-surface);" placeholder="Menge (${escapeHtml(nem.unit)})" />
+                  <button type="button" class="btn-primary-full" style="padding:8px 11px; font-size:0.74rem;" data-action="add-nem-weekly" data-nem-id="${nem.id}">+ Hinzufügen</button>
+                  <button type="button" class="btn-secondary-pill" style="padding:8px 10px; font-size:0.74rem;" data-action="add-nem-daily" data-nem-id="${nem.id}">+1 Tagesdosis (${formatNumberDe(nem.dailyDose)} ${escapeHtml(nem.unit)})</button>
+                  <button type="button" class="btn-secondary-pill" style="padding:8px 10px; font-size:0.74rem;" data-action="fill-nem-target" data-nem-id="${nem.id}">Woche füllen</button>
+                </div>
+              </div>
+
               <div class="nem-grid-2">
                 <div class="nem-box good">
                   <div class="nem-box-title">Wissenschaftlich belegte Vorteile</div>
@@ -3979,70 +4443,193 @@
         });
       }
 
-      // --- REITER 4: GUIDE ---
+      // --- REITER 4: BUDGET ---
+      function formatCompactEur(val) {
+        const num = Number(val) || 0;
+        const hasDecimals = Math.abs(num % 1) > 0.004;
+        return num.toLocaleString('de-DE', {
+          minimumFractionDigits: hasDecimals ? 2 : 0,
+          maximumFractionDigits: hasDecimals ? 2 : 0
+        }) + '\u00A0€';
+      }
+
+      function renderBudget() {
+        const incomeInput = document.getElementById('monthlyIncomeInput');
+        if (incomeInput && document.activeElement !== incomeInput) {
+          incomeInput.value = state.monthlyIncome;
+        }
+
+        const income = Math.max(0, Number(state.monthlyIncome) || 0);
+        const expenses = Array.isArray(state.expenses) ? state.expenses : [];
+        const totalExpenses = expenses.reduce((sum, item) => sum + (item.active !== false ? (Number(item.amount) || 0) : 0), 0);
+        const remaining = income - totalExpenses;
+
+        const remRatio = income > 0 ? Math.max(0, Math.min(1, remaining / income)) : 0;
+        const remPct = income > 0 ? Math.round((remaining / income) * 100) : 0;
+
+        document.getElementById('budgetIncomeDisplay').textContent = formatCompactEur(income);
+        document.getElementById('budgetExpensesDisplay').textContent = formatCompactEur(totalExpenses);
+
+        const pctEl = document.getElementById('budgetAvailablePctDisplay');
+        const remCard = document.getElementById('budgetRemainingCard');
+        const remCardLbl = document.getElementById('budgetRemainingCardLbl');
+        pctEl.textContent = `${remPct}\u00A0%`;
+        if (remaining < 0) {
+          pctEl.style.color = '#F87171';
+          remCardLbl.style.color = '#F87171';
+          remCard.style.borderColor = 'rgba(239, 68, 68, 0.35)';
+          remCard.style.backgroundColor = 'rgba(239, 68, 68, 0.08)';
+        } else {
+          pctEl.style.color = '#34D399';
+          remCardLbl.style.color = '#34D399';
+          remCard.style.borderColor = 'rgba(16, 185, 129, 0.32)';
+          remCard.style.backgroundColor = 'rgba(16, 185, 129, 0.08)';
+        }
+
+        const centerAmount = document.getElementById('budgetRemainingCenter');
+        const centerSub = document.getElementById('budgetRemainingSub');
+        const ringCircle = document.getElementById('budgetRingCircle');
+        const circ = 307.88;
+
+        centerAmount.textContent = formatCompactEur(remaining);
+        centerAmount.style.color = remaining < 0 ? '#F87171' : 'var(--text-main)';
+        centerSub.textContent = `von ${formatCompactEur(income)}`;
+        centerSub.style.color = remaining < 0 ? '#F87171' : 'var(--md-primary)';
+
+        ringCircle.style.strokeDashoffset = circ - remRatio * circ;
+        ringCircle.style.stroke = remaining < 0 ? '#F87171' : (remRatio < 0.25 ? '#F59E0B' : 'var(--md-primary)');
+
+        const listEl = document.getElementById('expensesList');
+        if (!listEl) return;
+        if (expenses.length === 0) {
+          listEl.innerHTML = `<div style="padding:14px; text-align:center; font-size:0.78rem; color:var(--text-muted);">Noch keine geplanten Ausgaben eingetragen.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = expenses.map(exp => {
+          const isActive = exp.active !== false;
+          return `
+            <div class="expense-row-item ${isActive ? '' : 'inactive'}">
+              <button type="button" class="task-round-check ${isActive ? 'checked' : ''}" data-action="toggle-expense" data-expense-id="${exp.id}" aria-label="Ausgabe einrechnen">
+                ${isActive ? '✓' : ''}
+              </button>
+              <span style="font-size:1.10rem; flex-shrink:0;">${escapeHtml(exp.emoji || '💸')}</span>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.84rem; font-weight:800; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(exp.title)}</div>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; color:#F87171; flex-shrink:0; white-space:nowrap;">-${formatCompactEur(exp.amount)}</div>
+              <button type="button" class="mini-link-btn" style="color:var(--text-subtle); padding:5px 8px;" data-action="delete-expense" data-expense-id="${exp.id}" aria-label="Ausgabe löschen">✕</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // --- REITER 5: GUIDE ---
       function renderGuideGrid() {
         const grid = document.getElementById('guideGrid');
         if (!grid) return;
-        const query = (document.getElementById('guideSearchInput')?.value || '').trim().toLowerCase();
         grid.innerHTML = '';
-
-        const filtered = getAllCategories().filter(cat => {
-          if (!query) return true;
-          const hay = [cat.name, cat.semesterRec, cat.ferienRec, cat.circumstances, cat.execution, ...(cat.methods || []), ...(cat.tips || [])].join(' ').toLowerCase();
-          return hay.includes(query);
+        const q = (document.getElementById('guideSearchInput').value || '').toLowerCase().trim();
+        const cats = getAllCategories().filter(c => {
+          if (!q) return true;
+          return c.name.toLowerCase().includes(q) ||
+            (c.methods || []).some(m => m.toLowerCase().includes(q)) ||
+            (c.tips || []).some(t => t.toLowerCase().includes(q));
         });
 
-        filtered.forEach(cat => {
+        cats.forEach(cat => {
           const card = document.createElement('div');
           card.className = 'guide-card';
           card.dataset.action = 'open-guide-detail';
           card.dataset.catId = cat.id;
 
-          const methodsHtml = (cat.methods || []).slice(0, 4).map(m => `<span class="method-tag">${escapeHtml(m)}</span>`).join('');
-
+          const methodsPreview = (cat.methods || []).slice(0, 3).map(m => `<span class="method-tag">${escapeHtml(m)}</span>`).join('');
           card.innerHTML = `
-            <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
                 <div class="cat-avatar" style="background-color:${cat.colorBg}; color:${cat.colorText};">${cat.icon}</div>
-                <span style="font-size:0.72rem; font-weight:700; color:var(--md-primary);">20 Tipps &amp; Studien →</span>
+                <span style="font-size:0.68rem; font-weight:800; color:var(--text-subtle);">${(cat.tips || []).length} Tipps</span>
               </div>
-              <div style="font-size:0.98rem; font-weight:800; margin-top:8px;">${escapeHtml(cat.name)}</div>
-              <div style="font-size:0.76rem; color:var(--text-soft); margin-top:4px;">🎓 ${escapeHtml(cat.semesterRec)}</div>
-              <div style="font-size:0.76rem; color:var(--text-soft); margin-top:2px;">☀️ ${escapeHtml(cat.ferienRec)}</div>
-              <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">${methodsHtml}</div>
+              <div style="font-size:0.96rem; font-weight:800;">${escapeHtml(cat.name)}</div>
+              <p style="font-size:0.76rem; color:var(--text-soft); line-height:1.45;">${escapeHtml(cat.circumstances)}</p>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:2px;">${methodsPreview}</div>
             </div>
-            <div style="font-size:0.73rem; color:var(--text-muted); border-top:1px solid var(--border-subtle); padding-top:8px;">
-              ${escapeHtml(cat.circumstances.slice(0, 95))}…
+            <div style="padding-top:8px; border-top:1px solid var(--border-subtle); font-size:0.71rem; font-weight:700; color:var(--md-primary);">
+              ${escapeHtml(state.mode === 'semester' ? cat.semesterRec : cat.ferienRec)}
             </div>
           `;
           grid.appendChild(card);
         });
       }
 
-      // --- REITER 5: EINSTELLUNGEN SYNC ---
+      function renderGuideTipsList(cat, offset) {
+        const tips = cat.tips || [];
+        const len = tips.length;
+        const container = document.getElementById('gdAll20Tips');
+        container.innerHTML = '';
+        for (let i = 0; i < len; i++) {
+          const idx = (i + offset) % len;
+          const div = document.createElement('div');
+          div.className = 'tip-card';
+          div.innerHTML = `<span class="tip-num">#${idx + 1}</span><span>${escapeHtml(tips[idx])}</span>`;
+          container.appendChild(div);
+        }
+      }
+
+      function openGuideDetailModal(catId) {
+        currentGuideCatId = catId;
+        state.tipRotationOffset = 0;
+        const cat = getCategoryById(catId);
+        const av = document.getElementById('gdAvatar');
+        av.style.backgroundColor = cat.colorBg;
+        av.style.color = cat.colorText;
+        av.textContent = cat.icon;
+
+        document.getElementById('gdTitle').textContent = cat.name;
+        document.getElementById('gdStudyRef').textContent = cat.studyRef || 'Wissenschaftlicher Richtwert';
+        document.getElementById('gdSemRec').innerHTML = `<div class="info-base-text">${escapeHtml(cat.semesterRec)}</div>`;
+        document.getElementById('gdFerRec').innerHTML = `<div class="info-base-text">${escapeHtml(cat.ferienRec)}</div>`;
+        document.getElementById('gdCircumstances').innerHTML = `<div class="info-base-text">${escapeHtml(cat.circumstances)}</div>`;
+        document.getElementById('gdExecution').innerHTML = `<div class="info-base-text">${escapeHtml(cat.execution)}</div>`;
+
+        document.getElementById('gdMethodsList').innerHTML = (cat.methods || []).map(m =>
+          `<span class="method-tag" style="font-size:0.73rem; padding:4px 9px;">${escapeHtml(m)}</span>`
+        ).join('');
+
+        document.getElementById('gdPlanNowBtn').dataset.catId = cat.id;
+        renderGuideTipsList(cat, 0);
+        openModal('guideDetailModal');
+      }
+
+      function renderTaperStages() {
+        const container = document.getElementById('taperStagesList');
+        const doneSet = new Set(state.taperDoneIds || []);
+        container.innerHTML = TAPER_STAGES.map(st => {
+          const isDone = doneSet.has(st.id);
+          return `
+            <div class="taper-stage ${isDone ? 'done' : ''}">
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.72rem; font-weight:800; color:var(--md-primary);">${escapeHtml(st.dates)}</div>
+                <div style="font-size:0.88rem; font-weight:800; margin-top:2px;">${escapeHtml(st.dose)}</div>
+                <div style="font-size:0.74rem; color:var(--text-soft); margin-top:2px;">${escapeHtml(st.note)}</div>
+              </div>
+              <button type="button" class="task-round-check ${isDone ? 'checked' : ''}" data-action="toggle-taper-stage" data-stage-id="${st.id}">
+                ${isDone ? '✓' : ''}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
       function syncSettingsUI() {
-        document.getElementById('settingWeekStart').value = state.weekStart || 'monday';
         document.getElementById('settingGoalRange').value = state.goalThreshold;
         document.getElementById('settingGoalLabel').textContent = `${state.goalThreshold}%`;
         document.getElementById('settingFastingSelect').value = state.fastingMethod;
+        document.getElementById('settingWeekStart').value = state.weekStart || 'monday';
         document.getElementById('settingsThemeBtn').textContent = state.theme === 'dark' ? 'Dunkel aktiv' : 'Hell aktiv';
-        document.getElementById('settingsAmoledBtn').textContent = state.amoledDark ? 'Aktiv (#000)' : 'Aus';
+        document.getElementById('settingsAmoledBtn').textContent = state.amoledDark ? 'An (#000)' : 'Aus';
         document.getElementById('settingsDimCompletedBtn').textContent = state.dimCompleted ? 'An' : 'Aus';
         document.getElementById('settingsMotBtn').textContent = state.showMotivation ? 'Sichtbar' : 'Ausgeblendet';
-
-        const sSem = document.getElementById('setBtnSem');
-        const sFer = document.getElementById('setBtnFer');
-        if (state.mode === 'semester') {
-          sSem.style.backgroundColor = 'var(--md-primary)';
-          sSem.style.color = 'var(--md-on-primary)';
-          sFer.style.backgroundColor = 'var(--bg-surface-high)';
-          sFer.style.color = 'var(--md-primary)';
-        } else {
-          sFer.style.backgroundColor = 'var(--md-primary)';
-          sFer.style.color = 'var(--md-on-primary)';
-          sSem.style.backgroundColor = 'var(--bg-surface-high)';
-          sSem.style.color = 'var(--md-primary)';
-        }
 
         document.querySelectorAll('.palette-dot').forEach(dot => {
           dot.classList.toggle('active', dot.dataset.palette === state.palette);
@@ -4050,184 +4637,7 @@
       }
 
       // ========================================================================
-      // 9. DETAIL-MODALS (TASK DETAIL MIT BOX 2 & BOX 3 REFRESH, GUIDE, TAPER)
-      // ========================================================================
-      let currentEditingTaskId = null;
-      let currentGuideCatId = null;
-
-      function populateEditMethodSelect(cat, selectedMethod) {
-        const methodSel = document.getElementById('editTaskMethodSelect');
-        const methods = [...(cat.methods || [])];
-        if (selectedMethod && !methods.includes(selectedMethod)) methods.unshift(selectedMethod);
-        methodSel.innerHTML = methods.map(m => `<option value="${escapeHtml(m)}" ${m === selectedMethod ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('');
-      }
-
-      function openTaskDetailModal(taskId) {
-        const task = state.tasks.find(t => t.id === taskId);
-        if (!task) return;
-        currentEditingTaskId = taskId;
-        state.circumstancesOffset = 0;
-        state.executionOffset = 0;
-        state.showAll20Tips = false;
-
-        const cat = getCategoryById(task.catId);
-        const badge = document.getElementById('tdCatBadge');
-        badge.style.backgroundColor = cat.colorBg;
-        badge.style.color = cat.colorText;
-        badge.textContent = `${cat.icon} ${cat.name}`;
-        document.getElementById('tdModalHeading').textContent = task.title;
-
-        const catSel = document.getElementById('editTaskCat');
-        catSel.innerHTML = getAllCategories().map(c => `<option value="${c.id}" ${c.id === task.catId ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>`).join('');
-
-        const daySel = document.getElementById('editTaskDay');
-        daySel.innerHTML = getOrderedDays().map(d => `<option value="${d.id}" ${d.id === task.day ? 'selected' : ''}>${d.name}</option>`).join('');
-        document.getElementById('editTaskDuration').value = task.duration;
-        document.getElementById('editTaskTitle').value = task.title;
-
-        populateEditMethodSelect(cat, task.method);
-        renderThreeFieldsAndTips(cat, task.method);
-        openModal('taskDetailModal');
-      }
-
-      function renderThreeFieldsAndTips(cat, activeMethod) {
-        const tips = cat.tips || [];
-        const len = Math.max(1, tips.length);
-
-        const recText = state.mode === 'semester' ? cat.semesterRec : cat.ferienRec;
-        document.getElementById('tdFieldDuration').innerHTML = `
-          <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">${escapeHtml(recText)}</div>
-          <div class="info-base-text">Alternative: ${escapeHtml(state.mode === 'semester' ? cat.ferienRec : cat.semesterRec)}</div>
-        `;
-
-        // Box 2: Optimale Umstände (ruhiger Basistext + farblich abgehobener Fokus-Impuls)
-        const circEl = document.getElementById('tdFieldCircumstances');
-        if (state.circumstancesOffset === 0 || tips.length === 0) {
-          circEl.innerHTML = `<div class="info-base-text">${escapeHtml(cat.circumstances)}</div>`;
-        } else {
-          const circTip = tips[(state.circumstancesOffset * 2 - 1) % len];
-          circEl.innerHTML = `
-            <div class="info-base-text">${escapeHtml(cat.circumstances)}</div>
-            <div class="focus-impulse-callout">
-              <span class="focus-impulse-badge">Fokus-Impuls</span>
-              <span class="focus-impulse-text">${escapeHtml(circTip)}</span>
-            </div>
-          `;
-        }
-
-        // Box 3: Beste Durchführung (ruhiger Basistext + farblich abgehobener Fokus-Impuls)
-        const execEl = document.getElementById('tdFieldExecution');
-        const methodPrefix = activeMethod ? `[${activeMethod}] ` : '';
-        if (state.executionOffset === 0 || tips.length === 0) {
-          execEl.innerHTML = `<div class="info-base-text">${escapeHtml(methodPrefix + cat.execution)}</div>`;
-        } else {
-          const execTip = tips[(state.executionOffset * 2) % len];
-          execEl.innerHTML = `
-            <div class="info-base-text">${escapeHtml(methodPrefix + cat.execution)}</div>
-            <div class="focus-impulse-callout">
-              <span class="focus-impulse-badge">Fokus-Impuls</span>
-              <span class="focus-impulse-text">${escapeHtml(execTip)}</span>
-            </div>
-          `;
-        }
-
-        // 20 gespeicherte Studien-Tipps bleiben unverändert & ein-/ausklappbar
-        const listEl = document.getElementById('tdTipsList');
-        const toggleBtn = document.getElementById('btnToggleAll20Tips');
-        listEl.innerHTML = '';
-
-        const countToShow = state.showAll20Tips ? tips.length : Math.min(3, tips.length);
-        toggleBtn.textContent = state.showAll20Tips ? 'Weniger anzeigen' : `Alle ${tips.length} anzeigen`;
-
-        for (let i = 0; i < countToShow; i++) {
-          const div = document.createElement('div');
-          div.className = 'tip-card';
-          div.innerHTML = `<span class="tip-num">#${i + 1}</span><span>${escapeHtml(tips[i])}</span>`;
-          listEl.appendChild(div);
-        }
-      }
-
-      function openGuideDetailModal(catId) {
-        currentGuideCatId = catId;
-        const cat = getCategoryById(catId);
-        const avatar = document.getElementById('gdAvatar');
-        avatar.style.backgroundColor = cat.colorBg;
-        avatar.style.color = cat.colorText;
-        avatar.textContent = cat.icon;
-
-        document.getElementById('gdTitle').textContent = cat.name;
-        document.getElementById('gdStudyRef').textContent = cat.studyRef || 'Wissenschaftliche Leitlinie';
-        document.getElementById('gdSemRec').innerHTML = `<div class="info-base-text">${escapeHtml(cat.semesterRec)}</div>`;
-        document.getElementById('gdFerRec').innerHTML = `<div class="info-base-text">${escapeHtml(cat.ferienRec)}</div>`;
-        document.getElementById('gdCircumstances').innerHTML = `<div class="info-base-text">${escapeHtml(cat.circumstances)}</div>`;
-        document.getElementById('gdExecution').innerHTML = `<div class="info-base-text">${escapeHtml(cat.execution)}</div>`;
-
-        document.getElementById('gdMethodsList').innerHTML = (cat.methods || [])
-          .map(m => `<span class="cat-select-chip selected">${escapeHtml(m)}</span>`).join('');
-
-        renderGuideTipsList(cat, 0);
-        document.getElementById('gdPlanNowBtn').dataset.catId = cat.id;
-        openModal('guideDetailModal');
-      }
-
-      function renderGuideTipsList(cat, offset) {
-        const tips = cat.tips || [];
-        const allTipsEl = document.getElementById('gdAll20Tips');
-        allTipsEl.innerHTML = tips.map((_, i) => {
-          const idx = (i + offset) % tips.length;
-          return `<div class="tip-card"><span class="tip-num">#${idx + 1}</span><span>${escapeHtml(tips[idx])}</span></div>`;
-        }).join('');
-      }
-
-      function openAddTaskModal(dayParam, presetCatId = null) {
-        const dayIdx = dayParam === 'today' ? getTodayIndex() : parseInt(dayParam, 10) || 0;
-        const daySel = document.getElementById('addTaskDay');
-        daySel.innerHTML = getOrderedDays().map(d => `<option value="${d.id}" ${d.id === dayIdx ? 'selected' : ''}>${d.name}</option>`).join('');
-
-        const catSel = document.getElementById('addTaskCat');
-        const all = getAllCategories();
-        catSel.innerHTML = all.map(c => `<option value="${c.id}" ${c.id === presetCatId ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>`).join('');
-
-        updateAddTaskMethodOptions();
-        openModal('addTaskModal');
-      }
-
-      function updateAddTaskMethodOptions() {
-        const cat = getCategoryById(document.getElementById('addTaskCat').value);
-        const methodSel = document.getElementById('addTaskMethod');
-        const methods = cat.methods || ['Standard'];
-
-        methodSel.innerHTML = methods.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') +
-          `<option value="__custom__">+ Eigene Durchführung eingeben...</option>`;
-
-        document.getElementById('customMethodInputWrap').classList.add('hidden');
-        document.getElementById('addTaskTitle').value = `${cat.name}: ${methods[0]}`;
-        document.getElementById('addTaskDuration').value = state.mode === 'semester' ? (cat.defaultDurationSem || '45 Min.') : (cat.defaultDurationFer || '60 Min.');
-      }
-
-      function renderTaperStages() {
-        const list = document.getElementById('taperStagesList');
-        if (!list) return;
-        const doneSet = new Set(state.taperDoneIds || []);
-        list.innerHTML = TAPER_STAGES.map(st => {
-          const isDone = doneSet.has(st.id);
-          return `
-            <div class="taper-stage ${isDone ? 'done' : ''}">
-              <button type="button" class="task-round-check ${isDone ? 'checked' : ''}" data-action="toggle-taper-stage" data-stage-id="${st.id}">
-                ${isDone ? '✓' : ''}
-              </button>
-              <div style="flex:1; min-width:0;">
-                <div style="font-size:0.72rem; font-weight:800; color:var(--md-primary);">${escapeHtml(st.dates)}</div>
-                <div style="font-size:0.86rem; font-weight:800; margin-top:1px;">${escapeHtml(st.dose)}</div>
-                <div style="font-size:0.75rem; color:var(--text-soft); margin-top:2px;">${escapeHtml(st.note)}</div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // ========================================================================
-      // 10. NAVIGATION, MODALS & TOAST
+      // 9. NAVIGATION, MODALS & TOAST
       // ========================================================================
       function openModal(id) {
         const el = document.getElementById(id);
@@ -4240,17 +4650,28 @@
       }
 
       function switchTab(tab) {
-        state.activeTab = tab;
+        const validTabs = ['planer', 'habits', 'nems', 'budget', 'guide', 'settings'];
+        const target = validTabs.includes(tab) ? tab : 'planer';
+        state.activeTab = target;
         saveState();
-        ['planer', 'habits', 'nems', 'guide', 'settings'].forEach(t => {
+
+        // Semester/Ferien-Regler oben in der Kopfzeile NUR im Reiter Setup (settings) anzeigen
+        const headerPhaseBar = document.getElementById('headerPhaseBar');
+        if (headerPhaseBar) {
+          headerPhaseBar.classList.toggle('hidden', target !== 'settings');
+        }
+
+        validTabs.forEach(t => {
           const sec = document.getElementById(`view-${t}`);
           const nav = document.getElementById(`nav-${t}`);
-          if (t === tab) {
-            sec.classList.remove('hidden');
-            nav.classList.add('active');
-          } else {
-            sec.classList.add('hidden');
-            nav.classList.remove('active');
+          if (sec && nav) {
+            if (t === target) {
+              sec.classList.remove('hidden');
+              nav.classList.add('active');
+            } else {
+              sec.classList.add('hidden');
+              nav.classList.remove('active');
+            }
           }
         });
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4259,6 +4680,7 @@
       let toastTimer;
       function showToast(msg) {
         const el = document.getElementById('toast');
+        if (!el) return;
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
@@ -4266,7 +4688,7 @@
       }
 
       // ========================================================================
-      // 11. GLOBALE EVENT-STEUERUNG
+      // 10. EVENT-BINDING
       // ========================================================================
       function bindEvents() {
         document.addEventListener('click', (e) => {
@@ -4413,7 +4835,6 @@
               spinBtn.classList.remove('spinning');
               void spinBtn.offsetWidth;
               spinBtn.classList.add('spinning');
-
               state.circumstancesOffset += 1;
               const cat = getCategoryById(document.getElementById('editTaskCat').value);
               renderThreeFieldsAndTips(cat, document.getElementById('editTaskMethodSelect').value);
@@ -4425,7 +4846,6 @@
               spinBtn.classList.remove('spinning');
               void spinBtn.offsetWidth;
               spinBtn.classList.add('spinning');
-
               state.executionOffset += 1;
               const cat = getCategoryById(document.getElementById('editTaskCat').value);
               renderThreeFieldsAndTips(cat, document.getElementById('editTaskMethodSelect').value);
@@ -4473,7 +4893,7 @@
               const presetId = btn.dataset.presetId;
               const preset = DEFAULT_HABITS.find(p => p.id === presetId);
               if (preset && !state.habits.some(h => h.id === presetId)) {
-                const startVal = document.getElementById('presetHabitStartInput')?.value;
+                const startVal = document.getElementById('presetHabitStartInput').value;
                 const parsedTs = startVal ? new Date(startVal).getTime() : Date.now();
                 const finalTs = isNaN(parsedTs) ? Date.now() : parsedTs;
                 const initialDays = Math.floor(Math.max(0, Date.now() - finalTs) / 86400000);
@@ -4545,6 +4965,78 @@
               else state.expandedNems.push(id);
               saveState();
               renderNems();
+              break;
+            }
+
+            case 'add-nem-weekly': {
+              checkAndResetWeeklyNems();
+              const id = btn.dataset.nemId;
+              const input = document.querySelector(`[data-nem-input="${id}"]`);
+              const val = input ? parseFloat(String(input.value).replace(',', '.')) : NaN;
+              if (isNaN(val) || val <= 0) {
+                showToast('Bitte eine gültige Menge eingeben');
+                return;
+              }
+              const current = Math.max(0, Number(state.nemWeeklyAmounts[id]) || 0);
+              state.nemWeeklyAmounts[id] = Number((current + val).toFixed(4));
+              if (input) input.value = '';
+              saveState();
+              renderNems();
+              showToast('Wochenmenge aktualisiert');
+              break;
+            }
+
+            case 'add-nem-daily': {
+              checkAndResetWeeklyNems();
+              const id = btn.dataset.nemId;
+              const nem = NEMS_DATA.find(x => x.id === id);
+              if (nem) {
+                const current = Math.max(0, Number(state.nemWeeklyAmounts[id]) || 0);
+                state.nemWeeklyAmounts[id] = Number((current + nem.dailyDose).toFixed(4));
+                saveState();
+                renderNems();
+                showToast(`+${formatNumberDe(nem.dailyDose)} ${nem.unit} hinzugefügt`);
+              }
+              break;
+            }
+
+            case 'fill-nem-target': {
+              checkAndResetWeeklyNems();
+              const id = btn.dataset.nemId;
+              const nem = NEMS_DATA.find(x => x.id === id);
+              if (nem) {
+                state.nemWeeklyAmounts[id] = nem.weeklyTarget;
+                saveState();
+                renderNems();
+                showToast('Wochenziel erreicht ✓');
+              }
+              break;
+            }
+
+            case 'reset-nem-week': {
+              const id = btn.dataset.nemId;
+              state.nemWeeklyAmounts[id] = 0;
+              saveState();
+              renderNems();
+              showToast('Wochenmenge auf 0 gesetzt');
+              break;
+            }
+
+            case 'toggle-expense': {
+              const exp = (state.expenses || []).find(x => x.id === btn.dataset.expenseId);
+              if (exp) {
+                exp.active = exp.active === false ? true : false;
+                saveState();
+                renderBudget();
+              }
+              break;
+            }
+
+            case 'delete-expense': {
+              state.expenses = (state.expenses || []).filter(x => x.id !== btn.dataset.expenseId);
+              saveState();
+              renderBudget();
+              showToast('Ausgabe entfernt');
               break;
             }
 
@@ -4705,6 +5197,45 @@
           showToast('Aufgabe eingeplant');
         });
 
+        document.getElementById('budgetIncomeForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = parseFloat(String(document.getElementById('monthlyIncomeInput').value).replace(',', '.'));
+          if (isNaN(val) || val < 0) {
+            showToast('Bitte ein gültiges Gehalt / Budget eingeben');
+            return;
+          }
+          state.monthlyIncome = Number(val.toFixed(2));
+          saveState();
+          renderBudget();
+          showToast('Monatsbudget gespeichert');
+        });
+
+        document.getElementById('addExpenseForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emojiInput = document.getElementById('expenseEmojiInput');
+          const titleInput = document.getElementById('expenseTitleInput');
+          const amountInput = document.getElementById('expenseAmountInput');
+          const emoji = (emojiInput.value || '💸').trim();
+          const title = titleInput.value.trim();
+          const amount = parseFloat(String(amountInput.value).replace(',', '.'));
+          if (!title || isNaN(amount) || amount <= 0) {
+            showToast('Bitte Bezeichnung und Betrag eingeben');
+            return;
+          }
+          state.expenses.unshift({
+            id: 'exp_' + Date.now(),
+            emoji,
+            title,
+            amount: Number(amount.toFixed(2)),
+            active: true
+          });
+          titleInput.value = '';
+          amountInput.value = '';
+          saveState();
+          renderBudget();
+          showToast('Ausgabe hinzugefügt');
+        });
+
         document.getElementById('gdPlanNowBtn').addEventListener('click', (e) => {
           const cid = e.currentTarget.dataset.catId;
           closeModal('guideDetailModal');
@@ -4819,14 +5350,27 @@
         });
       }
 
-      setInterval(() => {
-        if (state.activeTab === 'habits') renderHabits();
-      }, 60000);
+      // ========================================================================
+      // 11. SAFE BOOTSTRAP
+      // ========================================================================
+      try {
+        loadState();
+        bindEvents();
+        renderAll();
+        switchTab(state.activeTab || 'planer');
 
-      loadState();
-      bindEvents();
-      renderAll();
-      switchTab(state.activeTab || 'planer');
+        setInterval(() => {
+          if (state.activeTab === 'habits') renderHabits();
+          if (checkAndResetWeeklyNems() && state.activeTab === 'nems') {
+            renderNems();
+            showToast('Neue Woche (Montag 00:00) – NEM-Wochenwerte zurückgesetzt');
+          }
+        }, 60000);
+      } catch (err) {
+        console.error('Init error:', err);
+        state.tasks = buildScientificWeek('semester', DEFAULT_AUTO_CATS);
+        renderAll();
+      }
     })();
   </script>
 </body>
