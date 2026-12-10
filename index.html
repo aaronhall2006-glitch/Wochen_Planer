@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#111318" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Geregelte Woche" />
-  <title>Geregelte Woche • Pixel OS</title>
+  <meta name="apple-mobile-web-app-title" content="Plan4All" />
+  <title>Plan4All • Pixel OS</title>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -945,7 +945,7 @@
       color: var(--text-soft);
     }
 
-    /* NEMS */
+    /* NEMS (ÜBERSICHTLICHE KARTEN + FÄHNCHEN + VOLLBILD-MODAL) */
     .nem-filter-row {
       display: flex;
       gap: 6px;
@@ -961,17 +961,19 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-    }
-
-    .nem-head {
-      padding: 13px 14px;
+      padding: 12px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      min-width: 0;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease;
+    }
+
+    .nem-card:hover { border-color: var(--md-primary); }
+
+    .nem-card.flagged {
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
     .nem-info-click {
@@ -979,79 +981,62 @@
       min-width: 0;
       cursor: pointer;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 3px;
     }
 
-    .nem-title-wrap { min-width: 0; flex: 1; }
+    .nem-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
     .nem-name {
       font-size: 0.90rem;
       font-weight: 800;
       color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
+      line-height: 1.25;
     }
 
-    .nem-dose-badge {
-      font-size: 0.71rem;
+    .nem-sub-dose {
+      font-size: 0.73rem;
       font-weight: 700;
       color: var(--md-primary);
-      margin-top: 3px;
-      line-height: 1.35;
     }
 
-    .nem-body {
-      padding: 12px 14px 15px 14px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .nem-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .nem-box {
-      min-width: 0;
-      background-color: var(--bg-surface-high);
-      border-radius: 14px;
-      padding: 10px 12px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .nem-box.warn {
-      border-color: rgba(239, 68, 68, 0.35);
-      background-color: rgba(239, 68, 68, 0.08);
-    }
-
-    .nem-box.good {
-      border-color: rgba(16, 185, 129, 0.30);
-      background-color: rgba(16, 185, 129, 0.07);
-    }
-
-    .nem-box-title {
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--md-primary);
-      margin-bottom: 4px;
-    }
-
-    .nem-box.warn .nem-box-title { color: #F87171; }
-    .nem-box.good .nem-box-title { color: #34D399; }
-
-    .nem-box-text {
-      font-size: 0.79rem;
-      line-height: 1.52;
+    .nem-sub-week {
+      font-size: 0.70rem;
       color: var(--text-soft);
+    }
+
+    .nem-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .flag-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--bg-surface-high);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .flag-btn:active { transform: scale(0.9); }
+
+    .flag-btn.flagged {
+      background-color: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #F59E0B;
     }
 
     .nem-ring-wrap {
@@ -1062,6 +1047,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
     }
 
     .nem-ring-wrap svg {
@@ -1078,28 +1064,71 @@
       line-height: 1;
     }
 
-    .nem-week-panel {
+    .nem-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .nem-box {
+      min-width: 0;
       background-color: var(--bg-surface-high);
-      border: 1px solid var(--border-subtle);
       border-radius: 15px;
-      padding: 11px 12px;
+      padding: 11px 13px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .nem-box.warn {
+      border-color: rgba(239, 68, 68, 0.35);
+      background-color: rgba(239, 68, 68, 0.08);
+    }
+
+    .nem-box.good {
+      border-color: rgba(16, 185, 129, 0.30);
+      background-color: rgba(16, 185, 129, 0.07);
+    }
+
+    .nem-box.dna {
+      border-color: rgba(168, 199, 250, 0.35);
+      background-color: rgba(168, 199, 250, 0.08);
+    }
+
+    .nem-box-title {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--md-primary);
+      margin-bottom: 4px;
+    }
+
+    .nem-box.warn .nem-box-title { color: #F87171; }
+    .nem-box.good .nem-box-title { color: #34D399; }
+
+    .nem-box-text {
+      font-size: 0.80rem;
+      line-height: 1.52;
+      color: var(--text-soft);
+    }
+
+    .dna-schedule-card {
+      background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-high) 100%);
+      border: 1px solid var(--md-primary);
+      border-radius: var(--radius-lg);
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
-    .nem-week-top {
+    .dna-slot-row {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 9px 11px;
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .nem-week-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 3px;
     }
 
     /* BUDGET */
@@ -1222,7 +1251,75 @@
 
     .expense-row-item.inactive { opacity: 0.48; }
 
-    /* GUIDE & SETTINGS */
+    .expense-amount-pill {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #F87171;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 4px 8px;
+      border-radius: 9px;
+      background-color: rgba(248, 113, 113, 0.10);
+      border: 1px dashed rgba(248, 113, 113, 0.35);
+      cursor: pointer;
+    }
+
+    .expense-amount-pill:hover {
+      background-color: rgba(248, 113, 113, 0.18);
+    }
+
+    .expense-inline-input {
+      width: 82px;
+      padding: 4px 7px;
+      border-radius: 9px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--md-primary);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-align: right;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    /* GUIDE & PDF BUTTONS */
+    .guide-pdf-btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .guide-pdf-btn {
+      min-width: 0;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease, transform var(--transition-fast);
+    }
+
+    .guide-pdf-btn:hover { border-color: var(--md-primary); }
+    .guide-pdf-btn:active { transform: scale(0.98); }
+
+    .guide-pdf-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background-color: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
     .guide-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1408,12 +1505,12 @@
       font-weight: 800;
     }
 
-    /* MODALS */
+    /* MODALS (INKL. VOLLBILD-MODALS FÜR NEMS & PDF-PLÄNE) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background-color: rgba(0, 0, 0, 0.72);
+      background-color: rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: flex-end;
@@ -1435,23 +1532,30 @@
     .modal-sheet {
       width: 100%;
       max-width: 540px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
       background-color: var(--bg-surface);
       color: var(--text-main);
       border-radius: 26px 26px 0 0;
       border: 1px solid var(--border-subtle);
-      padding: 20px 15px 26px 15px;
+      padding: 20px 15px 28px 15px;
       box-shadow: var(--shadow-elevated);
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
       transform: translateY(24px);
       transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
     }
 
+    .modal-sheet.fullscreen-sheet {
+      max-height: 96vh;
+      min-height: 88vh;
+      border-radius: 24px 24px 0 0;
+    }
+
     @media (min-width: 560px) {
       .modal-sheet { border-radius: 26px; }
+      .modal-sheet.fullscreen-sheet { min-height: auto; border-radius: 26px; }
     }
 
     .modal-backdrop.open .modal-sheet { transform: translateY(0); }
@@ -1464,7 +1568,7 @@
     }
 
     .modal-title {
-      font-size: 1.10rem;
+      font-size: 1.08rem;
       font-weight: 800;
       line-height: 1.25;
       color: var(--text-main);
@@ -1700,7 +1804,7 @@
             </svg>
           </div>
           <div style="min-width:0;">
-            <div class="brand-title">Geregelte Woche</div>
+            <div class="brand-title">Plan4All</div>
             <div class="brand-sub">Student (25, 90 kg) • Evidenzbasierter Planer</div>
           </div>
         </div>
@@ -1850,16 +1954,16 @@
     </section>
 
     <!-- ======================================================================
-         REITER 3: NEMS & VITAMINE (90 KG, 25 JAHRE, MÄNNLICH + WOCHENRING)
+         REITER 3: NEMS & VITAMINE (DNA-FILTER, FÄHNCHEN & LEBENSMITTEL-RECHNER)
          ====================================================================== -->
     <section id="view-nems" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card" style="display:flex; flex-direction:column; gap:10px;">
         <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
           <div style="min-width:0; flex:1;">
-            <h2 style="font-size:1.05rem; font-weight:800;">Mikronährstoffe &amp; Trend-NEMs</h2>
-            <p style="font-size:0.75rem; color:var(--text-soft); margin-top:2px; line-height:1.4;">Richtwerte für <strong>Mann, 25 Jahre, 90 kg</strong> (DGE, EFSA, NIH &amp; ISSN). Wochenring setzt sich jeden <strong>Montag um 00:00 Uhr</strong> zurück.</p>
+            <h2 style="font-size:1.05rem; font-weight:800;">Mikronährstoffe &amp; DNA-Supplements</h2>
+            <p style="font-size:0.74rem; color:var(--text-soft); margin-top:2px; line-height:1.4;">Tippe auf ein NEM für den <strong>Lebensmittel-Rechner</strong> &amp; Details. Wochenring setzt sich <strong>Montags 00:00 Uhr</strong> zurück.</p>
           </div>
-          <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container); flex-shrink:0;" id="nemTakenCounter">0 / 28 heute</span>
+          <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container); flex-shrink:0;" id="nemTakenCounter">0 / 31 Woche</span>
         </div>
 
         <div class="linear-track">
@@ -1867,17 +1971,54 @@
         </div>
 
         <div class="nem-filter-row">
-          <button type="button" class="day-tab active" data-action="set-nem-filter" data-filter="all">Alle (28)</button>
-          <button type="button" class="day-tab" data-action="set-nem-filter" data-filter="essential">Basis-Vitamine (13)</button>
-          <button type="button" class="day-tab" data-action="set-nem-filter" data-filter="trend">Trend-NEMs (15)</button>
+          <button type="button" class="day-tab active" data-action="set-nem-filter" data-filter="all">Alle (31)</button>
+          <button type="button" class="day-tab" data-action="set-nem-filter" data-filter="dna">🧬 DNA (9)</button>
+          <button type="button" class="day-tab" data-action="set-nem-filter" data-filter="flagged">🚩 Markiert (<span id="flaggedNemCount">0</span>)</button>
+          <button type="button" class="day-tab" data-action="set-nem-filter" data-filter="essential">Basis (13)</button>
+          <button type="button" class="day-tab" data-action="set-nem-filter" data-filter="trend">Trend (18)</button>
         </div>
       </div>
 
-      <div id="nemsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      <!-- PERSÖNLICHER DNA-EINNAHMEPLAN (WIRD IM DNA-FILTER OBEN EINGEBLENDET) -->
+      <div id="dnaRoutineBanner" class="dna-schedule-card hidden">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div>
+            <span class="cat-tag" style="background-color:var(--md-primary-container); color:var(--md-on-primary-container);">Persönlicher Supplement-Einnahmeplan</span>
+            <h3 style="font-size:0.95rem; font-weight:800; margin-top:4px;">Tägliche Routine &amp; Timing (DNA-Profil)</h3>
+          </div>
+          <button type="button" class="mini-link-btn" data-action="open-dna-pdf-modal">Vollständiger Guide</button>
+        </div>
+
+        <div class="dna-slot-row">
+          <div style="font-size:0.72rem; font-weight:800; color:var(--md-primary);">1. Morgens / 30–45 Min. vor Lernen (nüchtern mit Wasser)</div>
+          <div style="font-size:0.79rem; font-weight:700;">• 1 Kapsel L-Tyrosin (650 mg) &nbsp;• Optional: 1 Kapsel L-Theanin (200 mg) + kleiner Espresso / Grüntee</div>
+          <div style="font-size:0.71rem; color:var(--text-soft);">Nüchtern nehmen, da Eiweiß aus dem Frühstück die Aufnahme ins Gehirn bremst. Koffein nur bis max. 13:30 Uhr.</div>
+        </div>
+
+        <div class="dna-slot-row">
+          <div style="font-size:0.72rem; font-weight:800; color:var(--md-primary);">2. Mittags zur Hauptmahlzeit (mit etwas Fett)</div>
+          <div style="font-size:0.79rem; font-weight:700;">• 2 Kapseln Omega-3 (2.000 mg Fischöl) &nbsp;• 1 Kapsel Vitamin B-Komplex &nbsp;• 1 Tablette Selen (200 µg) &nbsp;• Alle 3 Tage: 1 Tablette Vitamin D3+K2 (7.000 I.E.)</div>
+          <div style="font-size:0.71rem; color:var(--text-soft);">Fettlösliche Vitamine (D3, K2, Omega-3) brauchen eine Mahlzeit. B-Vitamine gehören in die erste Tageshälfte.</div>
+        </div>
+
+        <div class="dna-slot-row">
+          <div style="font-size:0.72rem; font-weight:800; color:var(--md-primary);">3. Abends (30–60 Min. vor dem Schlafen)</div>
+          <div style="font-size:0.79rem; font-weight:700;">• 3 Kapseln Magnesiumbisglycinat (300 mg elementar)</div>
+          <div style="font-size:0.71rem; color:var(--text-soft);">Fördert Entspannung, Gefäßruhe und erholsamen Tiefschlaf.</div>
+        </div>
+
+        <div class="dna-slot-row" style="border-color:rgba(245, 158, 11, 0.35);">
+          <div style="font-size:0.72rem; font-weight:800; color:#F59E0B;">4. Sonderfall: 15 Min. vor Alkohol</div>
+          <div style="font-size:0.79rem; font-weight:700;">• 1 Tablette NATURDAO / DAOSIN + 500 mg Vitamin C</div>
+          <div style="font-size:0.71rem; color:var(--text-soft);">Direkt vor dem ersten Getränk einnehmen, nicht erst danach.</div>
+        </div>
+      </div>
+
+      <div id="nemsList" style="display:flex; flex-direction:column; gap:9px;"></div>
     </section>
 
     <!-- ======================================================================
-         REITER 4: BUDGET & AUSGABENPLANUNG (PASSGENAU AUF HANDY-SCREEN)
+         REITER 4: BUDGET & AUSGABENPLANUNG (MIT DIREKT ÄNDERBAREN BETRÄGEN)
          ====================================================================== -->
     <section id="view-budget" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card" style="display:flex; flex-direction:column; gap:13px;">
@@ -1895,7 +2036,7 @@
 
           <div style="flex:1; min-width:0;">
             <h2 style="font-size:1.04rem; font-weight:800; line-height:1.25;">Monatliche Ausgabenplanung</h2>
-            <p style="font-size:0.75rem; color:var(--text-soft); margin-top:4px; line-height:1.42;">Der Ring zeigt dein verbleibendes Monatsbudget nach Abzug aller aktiven Ausgaben.</p>
+            <p style="font-size:0.75rem; color:var(--text-soft); margin-top:4px; line-height:1.42;">Tippe auf einen Betrag in der Liste, um ihn direkt zu ändern.</p>
           </div>
         </div>
 
@@ -1926,7 +2067,7 @@
       <div class="card" style="display:flex; flex-direction:column; gap:11px;">
         <div>
           <h3 style="font-size:0.95rem; font-weight:800;">Geplante Ausgaben</h3>
-          <p style="font-size:0.74rem; color:var(--text-soft); margin-top:2px;">Hake Posten an oder ab, um verschiedene Monats-Szenarien durchzuspielen.</p>
+          <p style="font-size:0.74rem; color:var(--text-soft); margin-top:2px;">Hake Posten ab oder tippe direkt auf den Betrag zum Bearbeiten.</p>
         </div>
 
         <form id="addExpenseForm" style="display:flex; flex-direction:column; gap:9px; background-color:var(--bg-surface-high); padding:11px; border-radius:16px;">
@@ -1952,9 +2093,28 @@
     </section>
 
     <!-- ======================================================================
-         REITER 5: GUIDE
+         REITER 5: GUIDE (MIT DEN ZWEI KOMPAKTEN PDF-PLAN-BUTTONS OBEN)
          ====================================================================== -->
-    <section id="view-guide" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+    <section id="view-guide" class="hidden" style="display:flex; flex-direction:column; gap:11px;">
+      <!-- ZWEI KOMPAKTE BUTTONS FÜR PERSÖNLICHEN DOPAMINPLAN & DNA-GESUNDHEITSLEITFADEN -->
+      <div class="guide-pdf-btn-row">
+        <button type="button" class="guide-pdf-btn" data-action="open-dopamine-pdf-modal">
+          <div class="guide-pdf-icon">🧠</div>
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:0.79rem; font-weight:800; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Dopamin-Plan</div>
+            <div style="font-size:0.66rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Fokus &amp; Lern-Protokoll</div>
+          </div>
+        </button>
+
+        <button type="button" class="guide-pdf-btn" data-action="open-dna-pdf-modal">
+          <div class="guide-pdf-icon">🧬</div>
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:0.79rem; font-weight:800; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">DNA-Leitfaden</div>
+            <div style="font-size:0.66rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Gesundheit &amp; Ernährung</div>
+          </div>
+        </button>
+      </div>
+
       <div style="display:flex; gap:8px;">
         <input type="search" id="guideSearchInput" class="form-control" style="flex:1; min-width:0; border-radius:9999px; background-color:var(--bg-surface);" placeholder="Kategorie oder Tipp suchen..." />
         <button type="button" class="btn-primary-full" style="padding:10px 14px; font-size:0.78rem; flex-shrink:0;" data-action="open-new-category">+ Kategorie</button>
@@ -1963,24 +2123,13 @@
     </section>
 
     <!-- ======================================================================
-         REITER 6: SETUP (EINSTELLUNGEN)
+         REITER 6: SETUP (EINSTELLUNGEN – OHNE DOPPELTE SEMESTER/FERIEN-ZEILE)
          ====================================================================== -->
     <section id="view-settings" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
 
       <div class="settings-group">
         <div class="settings-group-title">Wochenplanung &amp; Rhythmus</div>
         <div class="settings-card">
-          <div class="setting-row">
-            <div style="min-width:0;">
-              <div class="setting-title">Aktuelle Phase</div>
-              <div class="setting-desc">Steuert Richtwerte &amp; den automatischen Wochen-Generator (auch oben in der Kopfzeile umschaltbar).</div>
-            </div>
-            <div style="display:flex; gap:5px; flex-shrink:0;">
-              <button type="button" class="mini-link-btn" data-action="set-mode" data-mode="semester">Semester</button>
-              <button type="button" class="mini-link-btn" data-action="set-mode" data-mode="ferien">Ferien</button>
-            </div>
-          </div>
-
           <div class="setting-row">
             <div style="min-width:0;">
               <div class="setting-title">Wochenstart</div>
@@ -2498,6 +2647,304 @@
     </div>
   </div>
 
+  <!-- MODAL 7: VOLLBILD-NEM-DETAILSEITE & LEBENSMITTEL-RECHNER -->
+  <div class="modal-backdrop" id="nemDetailModal" data-backdrop="nemDetailModal">
+    <div class="modal-sheet fullscreen-sheet" id="nemDetailContent"></div>
+  </div>
+
+  <!-- MODAL 8: VOLLBILD-PDF-PLAN 1 (PERSÖNLICHER DOPAMIN- & FOKUS-PLAN) -->
+  <div class="modal-backdrop" id="dopaminePdfModal" data-backdrop="dopaminePdfModal">
+    <div class="modal-sheet fullscreen-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="cat-tag" style="background-color:var(--md-primary-container); color:var(--md-on-primary-container);">Neuro-Stoffwechsel &amp; Lern-Protokoll</span>
+          <h3 class="modal-title" style="margin-top:6px;">🧠 Persönlicher Dopamin- &amp; Fokus-Plan</h3>
+          <p style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">Gen-Marker: DRD2 AG • COMT AG • ADORA2A CT/CT • BDNF CC • MTHFR AG • FADS1 CT</p>
+        </div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="dopaminePdfModal">✕</button>
+      </div>
+
+      <div class="nem-box dna">
+        <div class="nem-box-title">Warum dir das Anfangen schwerfällt – und was deine Stärke ist</div>
+        <div class="nem-box-text">
+          Durch <strong>DRD2/ANKK1 Taq1A (AG)</strong> besitzt dein Belohnungssystem eine geringere Dichte an Dopamin-D2-Rezeptoren. Trockene Aufgaben ohne sofortige Belohnung erzeugen zu wenig Grundspannung, sodass dein Gehirn automatisch schnelle Reize (Handy, Videos) sucht. Sobald du jedoch einmal gestartet bist, sorgt dein ausgewogenes <strong>COMT-Enzym (AG)</strong> für stabilen Tunnel-Fokus – dein Hebel liegt daher fast ausschließlich beim Überwinden der Startschwelle.
+        </div>
+      </div>
+
+      <div class="rec-section-title">1. Gezielte Nährstoffe &amp; Supplements für Dopamin-Aufbau</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">L-Tyrosin (Aminosäure)</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">DRD2 (AG)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">Richtmenge &amp; Timing: 500–1.000 mg (im Plan: 650 mg), 30–45 Min. vor dem Lernen (nüchtern / mit Wasser)</div>
+          <div class="info-base-text">Direkte Vorstufe für Dopamin und Noradrenalin; füllt Speicher bei mentaler Ermüdung auf und hebt die akute Dopamin-Verfügbarkeit vor anspruchsvollen Lernblöcken gezielt an.</div>
+        </div>
+
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">L-Theanin + mildes Koffein</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">ADORA2A (CT/CT)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">Richtmenge &amp; Timing: 100–200 mg L-Theanin + 1 kleiner Espresso oder Grüntee (nur bis 13:00–13:30 Uhr)</div>
+          <div class="info-base-text">Fördert ruhige Alpha-Wellen und macht Dopamin-Rezeptoren empﬁndlicher ohne Nervosität; fängt die typische Koffein-Unruhe ab und schützt den Tiefschlaf.</div>
+        </div>
+
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">Omega-3 (EPA + DHA)</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">FADS1 (CT) &amp; DRD2 (AG)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">Richtmenge &amp; Timing: 1.000–2.000 mg täglich zu einer Mahlzeit</div>
+          <div class="info-base-text">Hält Nervenzellmembranen elastisch für optimale Signalübertragung an den Rezeptoren, kompensiert langsame Eigenumwandlung und unterstützt Rezeptordichte.</div>
+        </div>
+
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">Aktiver B-Komplex (B6 P-5-P, Methylfolat, B12)</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">MTHFR (AG)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">Richtmenge &amp; Timing: 1 Kapsel morgens/mittags zur Mahlzeit (z. B. 400 µg 5-MTHF, 10–20 mg P-5-P)</div>
+          <div class="info-base-text">Zwingende Enzym-Co-Faktoren, um aus L-Tyrosin überhaupt Dopamin zu synthetisieren; aktives Folat und P-5-P sichern die körpereigene Neurotransmitter-Synthese.</div>
+        </div>
+
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">Magnesiumglycinat</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">VDR (TT) &amp; COMT (AG)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">Richtmenge &amp; Timing: 300–400 mg abends ca. 30–60 Min. vor dem Schlafen</div>
+          <div class="info-base-text">Beruhigt das Nervensystem, fördert Tiefschlaf, regeneriert Dopamin-Speicher und verhindert Überreizung nach langen Konzentrationsphasen.</div>
+        </div>
+      </div>
+
+      <div class="rec-section-title">2. Die 4 wichtigsten Verhaltens-Hebel gegen Aufschieberitis</div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <span class="tip-num">1</span>
+          <div><strong>Keine „billigen“ Dopamin-Spitzen vor dem Lernen:</strong> Verzichte morgens und in den 60–90 Minuten vor einer Lernsession komplett auf TikTok, Reels, YouTube-Shorts, News-Feeds oder Games. Schnelle digitale Reize lassen deinen Dopaminspiegel danach unter dein Grundniveau fallen – jedes Fachbuch fühlt sich doppelt zäh an.</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">2</span>
+          <div><strong>5–10 Minuten Bewegung als Zündschlüssel (BDNF CC nutzen):</strong> Dein BDNF-Gen schüttet bei körperlicher Aktivität überdurchschnittlich stark Wachstums- und Fokusfaktoren aus. Mache direkt vor dem Hinsetzen 5–10 Min. Treppensteigen, Liegestütze, Kniebeugen oder einen zügigen Spaziergang.</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">3</span>
+          <div><strong>Die „5-Minuten-Einstiegsregel“:</strong> Versuche nicht, dich für „3 Stunden Lernen“ zu motivieren. Setze dir nur das Ziel: „Ich arbeite genau 5 Minuten oder löse nur die ersten 2 Aufgaben.“ Sobald dein COMT-System (AG) einmal im Arbeitsmodus ist, übernimmt die Konzentration von selbst.</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">4</span>
+          <div><strong>Sichtbare Mikro-Belohnungen &amp; Timer-Sprints:</strong> Teile deinen Lernstoff in kleine, abhakbare Häppchen (z. B. 25 Min. Fokus-Sprint, 5 Min. Pause). Jedes abgehakte Teilziel erzeugt bei deinem DRD2-Profil genau den kleinen Dopamin-Impuls, den dein Gehirn sonst am Smartphone sucht.</div>
+        </div>
+      </div>
+
+      <div class="rec-section-title">3. Konkreter Tages- &amp; Lern-Ablaufplan</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="info-field-box">
+          <span class="info-field-label">Morgens (0–60 Min. nach Aufstehen)</span>
+          <div class="info-base-text"><strong>Routine:</strong> Reizarmer Start – 10 Min. Tageslicht ans Fenster / nach draußen, kein Social Media. Kurze Mobilisation oder zügiger Gang.<br/><strong>Ernährung &amp; Timing:</strong> 500 ml Wasser + 500–1.000 mg (650 mg) L-Tyrosin auf nüchternen Magen (30–45 Min. vor dem Frühstück / ersten Lernblock).</div>
+        </div>
+        <div class="info-field-box">
+          <span class="info-field-label">Lernblock 1 (Vormittag, ca. 09:00–11:30 Uhr)</span>
+          <div class="info-base-text"><strong>Routine:</strong> Schwierigste Aufgabe zuerst – 3× 25 Min. Fokus-Sprint (Handy in anderen Raum) mit je 5 Min. Bewegungspause.<br/><strong>Ernährung &amp; Timing:</strong> Dazu Grüner Tee oder 1 kleiner Espresso + 100–200 mg L-Theanin für ruhigen Tunnel-Fokus.</div>
+        </div>
+        <div class="info-field-box">
+          <span class="info-field-label">Mittagspause (ca. 12:00–13:30 Uhr)</span>
+          <div class="info-base-text"><strong>Routine:</strong> Echte Pause ohne Bildschirm-Dauerfeuer; 15–20 Min. Spaziergang für frischen Sauerstoff und BDNF-Schub.<br/><strong>Ernährung &amp; Timing:</strong> Proteinreiches Mittagessen (Eier, Fisch, Geflügel, Quark, Gemüse) + Omega-3, B-Komplex, Selen &amp; (alle 3 Tage) Vitamin D3/K2.</div>
+        </div>
+        <div class="info-field-box">
+          <span class="info-field-label">Lernblock 2 (Nachmittag, ca. 14:00–16:30 Uhr)</span>
+          <div class="info-base-text"><strong>Routine:</strong> Wiederholung &amp; Übungsaufgaben – 2–3× 25 Min. Sprint mit sichtbarer Checkliste (abhaken). Kein Koffein mehr nach 13:00–13:30 Uhr.<br/><strong>Ernährung &amp; Timing:</strong> Wasser, Kräutertee oder entkoffeinierter Kaffee; bei Bedarf eine Handvoll Beeren oder Nüsse (SOD2 AA Zellschutz).</div>
+        </div>
+        <div class="info-field-box">
+          <span class="info-field-label">Abend &amp; Schlaf (ab 19:00 Uhr)</span>
+          <div class="info-base-text"><strong>Routine:</strong> Reiz-Abbau &amp; Regeneration – im Schlaf werden verbrauchte Dopamin-Rezeptoren wieder empfindlich gemacht.<br/><strong>Ernährung &amp; Timing:</strong> 300–400 mg Magnesiumbisglycinat 30–60 Min. vor dem Schlafen für tiefen Schlaf ohne ADORA2A-Restunruhe.</div>
+        </div>
+      </div>
+
+      <div class="nem-box warn">
+        <div class="nem-box-title">Wichtiger Hinweis zur Einnahme</div>
+        <div class="nem-box-text">
+          Nimm <strong>L-Tyrosin</strong> nicht dauerhaft jeden Tag in hohen Dosen, sondern gezielt an anspruchsvollen Lern- oder Arbeitstagen (z. B. 4–5 Tage pro Woche, am Wochenende pausieren), damit die Wirkung erhalten bleibt. Falls du Medikamente (insbesondere für Schilddrüse, Blutdruck oder Psyche) einnimmst, besprich die Einnahme vorab kurz ärztlich.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 9: VOLLBILD-PDF-PLAN 2 (PERSÖNLICHER DNA-GESUNDHEITS- & ERNÄHRUNGSLEITFADEN) -->
+  <div class="modal-backdrop" id="dnaPdfModal" data-backdrop="dnaPdfModal">
+    <div class="modal-sheet fullscreen-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="cat-tag" style="background-color:var(--md-primary-container); color:var(--md-on-primary-container);">Individuelle Gen-Auswertung (609.346 SNPs)</span>
+          <h3 class="modal-title" style="margin-top:6px;">🧬 Persönlicher DNA-Gesundheits- &amp; Ernährungsleitfaden</h3>
+        </div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="dnaPdfModal">✕</button>
+      </div>
+
+      <div class="nem-box dna">
+        <div class="nem-box-title">Dein genetisches Kernprofil auf einen Blick</div>
+        <div class="nem-box-text">
+          Du verträgst <strong>Laktose (MCM6/LCT AG)</strong> und <strong>Gluten (HLA unauffällig)</strong> problemlos und hast eine günstige Blutzucker-Basis <strong>(TCF7L2 CC)</strong>. Deine gezielten Stellschrauben liegen bei einem erhöhten Bedarf an <strong>Vitamin D (VDR TT)</strong>, <strong>Antioxidantien (SOD2 AA, GPX1 AG)</strong>, <strong>aktivem Omega-3 (FADS1 CT)</strong> und <strong>Folat (MTHFR AG)</strong>, einer sensibleren Leber-Fett-Reaktion auf Zucker und Alkohol <strong>(PNPLA3 CG)</strong>, einer moderaten Gefäß- &amp; Blutdruck-Sensitivität <strong>(9p21.3, ACE, NOS3)</strong> sowie einer langsameren <strong>Histamin- (AOC1/DAO)</strong> und <strong>Koffein-Verarbeitung (ADORA2A)</strong>.
+        </div>
+      </div>
+
+      <div class="rec-section-title">1. Nahrungsergänzungsmittel (NEM) &amp; empfohlene Richtmengen</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">Vitamin D3 + K2</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">VDR (TT)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">2.000–4.000 IE D3 + 100 µg K2 (MK-7) (Okt.–April) • Morgens/mittags zur fetthaltigen Mahlzeit</div>
+          <div class="info-base-text">Veränderte Bindung am Vitamin-D-Rezeptor erfordert einen stabil gut eingestellten Blutspiegel (Ziel: 40–60 ng/ml). (Im Plan: 7.000 IE alle 3 Tage).</div>
+        </div>
+
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">Omega-3-Fettsäuren (EPA &amp; DHA)</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">FADS1 (CT) / FADS2 (AG)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">1.000–2.000 mg reines EPA + DHA (an fischfreien Tagen) • Zur Hauptmahlzeit</div>
+          <div class="info-base-text">Pflanzliches Omega-3 (ALA) wird nur mäßig in aktives EPA/DHA umgewandelt; schützt zusätzlich die Gefäße (9p21.3).</div>
+        </div>
+
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">Magnesium (Glycinat oder Citrat)</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">VDR (TT), PHACTR1 (GG), NOS3 (CT)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">300–400 mg elementares Magnesium • Abends</div>
+          <div class="info-base-text">Cofaktor für Vitamin-D-Aktivierung, Gefäßentspannung, Entspannung und Vorbeugung von Kopfschmerzen.</div>
+        </div>
+
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">L-Methylfolat (5-MTHF) + B12</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">MTHFR C677T (AG)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">400 µg 5-MTHF + 250–500 µg Methylcobalamin • Morgens zum Frühstück</div>
+          <div class="info-base-text">Um 30–35 % reduzierte Umwandlung normaler Folsäure; keine synthetische Folsäure nutzen – wichtig für Gefäßschutz und Homocystein-Abbau.</div>
+        </div>
+
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">Selen (oder Paranüsse)</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">GPX1 (AG) &amp; SOD2 (AA)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">100–200 µg Natriumselenit (oder 1–2 Paranüsse) • Morgens/mittags mit Abstand zu Vitamin C</div>
+          <div class="info-base-text">Selen ist der zentrale Baustein für dein körpereigenes Entgiftungs- und Antioxidans-Enzym GPX1.</div>
+        </div>
+
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">Vitamin C</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">SOD2 (AA) &amp; AOC1 (CT)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">500–1.000 mg (bei Sport, Stress oder Alkoholbedarf) • Gepuffert oder zeitversetzt</div>
+          <div class="info-base-text">Unterstützt die Neutralisation freier Radikale und fördert den natürlichen Abbau von Histamin.</div>
+        </div>
+
+        <div class="info-field-box">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">Optional: Coenzym Q10 (Ubiquinol)</strong>
+            <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">SOD2 (AA)</span>
+          </div>
+          <div style="font-size:0.74rem; font-weight:700; color:var(--md-primary);">100 mg (bei intensivem Sport oder Müdigkeit) • Morgens zur Mahlzeit mit Fett</div>
+          <div class="info-base-text">Schützt die Mitochondrien (Zellkraftwerke) direkt vor oxidativem Stress bei körperlicher Belastung.</div>
+        </div>
+      </div>
+
+      <div class="rec-section-title">2. Ernährung: Was du regelmäßig essen solltest</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="nem-box good">
+          <div class="nem-box-title">Nitratreiches Gemüse (NOS3 CT, ACE GG)</div>
+          <div class="nem-box-text"><strong>1–2 Portionen täglich:</strong> Rucola, Spinat, Rote Bete, Mangold, Feldsalat – fördert die Stickstoffmonoxid-Bildung für elastische Blutgefäße und stabilen Blutdruck.</div>
+        </div>
+        <div class="nem-box good">
+          <div class="nem-box-title">Fetter Seefisch &amp; gesunde Fette (FADS1 CT, GCKR CT, CETP GG)</div>
+          <div class="nem-box-text"><strong>2× pro Woche (à 150–200 g):</strong> Lachs, Makrele, Hering, Sardinen; täglich 2–3 EL natives Olivenöl – liefert direktes EPA/DHA, senkt Triglyceride und hebt schützendes HDL-Cholesterin.</div>
+        </div>
+        <div class="nem-box good">
+          <div class="nem-box-title">Antioxidantien &amp; Bitterstoffe (SOD2 AA)</div>
+          <div class="nem-box-text"><strong>Täglich:</strong> 1 Handvoll Beeren (Heidelbeeren, Himbeeren), Brokkoli, grüner Tee, Kurkuma – kompensiert die reduzierte SOD2-Aktivität und schützt Gefäße sowie Leberzellen vor freien Radikalen.</div>
+        </div>
+        <div class="nem-box good">
+          <div class="nem-box-title">Hochwertige Proteinquellen (FTO AT)</div>
+          <div class="nem-box-text"><strong>1,4–1,8 g Protein / kg Körpergewicht:</strong> Eier, Skyr, Magerquark, Geflügel, Hülsenfrüchte, frischer Fisch – dämpft das genetisch trägere Sättigungssignal und stabilisiert den Blutzucker.</div>
+        </div>
+        <div class="nem-box good">
+          <div class="nem-box-title">Folat- &amp; Retinol-Quellen (MTHFR AG, BCMO1 AT)</div>
+          <div class="nem-box-text"><strong>Regelmäßig:</strong> Dunkelgrünes Blattgemüse, Hülsenfrüchte, ganzes Eigelb, etwas Karotten/Süßkartoffeln mit Öl – liefert natürliches Folat und direkt nutzbares Vitamin A.</div>
+        </div>
+      </div>
+
+      <div class="rec-section-title">3. Ernährung: Was du meiden oder stark begrenzen solltest</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="nem-box warn">
+          <div class="nem-box-title">Flüssiger Zucker &amp; Fruktose-Sirup (PNPLA3 CG &amp; GCKR CT)</div>
+          <div class="nem-box-text"><strong>Komplett meiden:</strong> Softdrinks, Fruchtsäfte, Eistee, gezuckerte Energy-Drinks. Freier Fruchtzucker wandert direkt in die Leber, fördert dort Leberfett und lässt Triglyceride ansteigen.</div>
+        </div>
+        <div class="nem-box warn">
+          <div class="nem-box-title">Hohe Koffein-Einzeldosen (ADORA2A CT/CT)</div>
+          <div class="nem-box-text"><strong>Max. 1–2 kleine Tassen vor 13:00 Uhr:</strong> Keine großen Energy-Drinks auf nüchternen Magen; löst über empfindliche Adenosin-Rezeptoren rasch innere Unruhe und Tiefschlafverlust aus.</div>
+        </div>
+        <div class="nem-box warn">
+          <div class="nem-box-title">Stark gereifte Histamin-Bomben (AOC1/DAO CT + GT)</div>
+          <div class="nem-box-text"><strong>Nur in kleinen Mengen:</strong> Alter Hartkäse, Salami, Rohschinken, Thunfischkonserven, Sauerkraut – reduzierter Histaminabbau im Darm führt schneller zu Hitzegefühl, Hautjucken, Müdigkeit oder Kopfdruck.</div>
+        </div>
+        <div class="nem-box warn">
+          <div class="nem-box-title">Stark verarbeitete &amp; salzreiche Kost (ACE GG, AGTR1 AC, 9p21.3)</div>
+          <div class="nem-box-text"><strong>Max. 5–6 g Salz/Tag:</strong> Fertiggerichte, Fast Food, Transfette und übermäßiges Nachsalzen reduzieren, da dein Blutdruck-System empfindlicher auf hohe Natriumzufuhr reagiert.</div>
+        </div>
+        <div class="nem-box warn">
+          <div class="nem-box-title">Synthetische Folsäure (MTHFR AG)</div>
+          <div class="nem-box-text">Keine hochdosierten Standard-Multivitamine mit billiger synthetischer Folsäure verwenden – unverarbeitete Folsäure kann bei reduzierter Enzymaktivität Rezeptoren blockieren.</div>
+        </div>
+      </div>
+
+      <div class="rec-section-title">4. Lebensstil &amp; generelle Tipps für deinen Körper</div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <span class="tip-num">1</span>
+          <div><strong>Ausdauertraining als wichtigster Gefäßschutz:</strong> 2–3× pro Woche 30–45 Min. zügiges Ausdauertraining (Laufen, Radfahren, Rudern, Schwimmen). Hebt HDL-Cholesterin (CETP GG), stärkt Gefäßwände (9p21.3), senkt Blutdruck (ACE) und schüttet BDNF (CC) aus.</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">2</span>
+          <div><strong>Sehnen- &amp; Gelenkschutz beim Krafttraining (COL5A1 TT):</strong> Deine Kollagenstruktur ist etwas weniger dehnbar – plane vor schweren Gewichten immer 8–10 Min. gezieltes Aufwärmen und kontrollierte Bewegungen ein (Achillessehne, Schulter).</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">3</span>
+          <div><strong>Koffein-Stopp 8–10 Std. vor dem Schlafen (ADORA2A):</strong> Spätes Koffein blockiert erholsame Tiefschlafphasen; grüner Tee ist durch L-Theanin oft deutlich verträglicher als starker Kaffee.</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">4</span>
+          <div><strong>Regelmäßiger Sonnenschutz im Sommer (IRF4 CT &amp; SOD2 AA):</strong> Empfindlichere Haut gegenüber UV-Strahlung und oxidativem Stress – bei intensiver Sonne LSF 30–50 nutzen.</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">5</span>
+          <div><strong>Medikamente &amp; Arzt-Checkups:</strong> Wegen langsamerem CYP2C9*2-Abbau (CT) bei Ibuprofen/Diclofenac niedrig starten (200–400 mg) &amp; kein Paracetamol nach Alkohol (PNPLA3 CG). Bei Statinen auf SLCO1B1*5 (CT) hinweisen. Blutwerte alle 1–2 Jahre prüfen: LDL, HDL, Triglyceride, GPT, Gamma-GT, 25-OH-Vitamin-D.</div>
+        </div>
+      </div>
+
+      <div class="rec-section-title">5. Anhang: Praxis-Guide für gesellige Abende (Alkohol)</div>
+      <div class="nem-box">
+        <div class="nem-box-title">Warum dein Körper empfindlich reagiert</div>
+        <div class="nem-box-text">
+          Wärmegefühl, Hautjucken und schnelle Kopfschmerzen entstehen durch schnelle Acetaldehyd-Bildung <strong>(ADH1C TT)</strong>, doppelt gebremsten Histaminabbau <strong>(AOC1/DAO CT+GT)</strong> und empfindliche Hirngefäße <strong>(PHACTR1 GG, LRP1 TT)</strong>.<br/><br/>
+          <strong>Besser verträglich:</strong> Klare, hochreine Spirituosen wie Wodka oder Gin (mit Soda/Wasser &amp; Gurke/Minze) sowie junger, trockener Weißwein (Riesling, Pinot Grigio) in kleiner Menge.<br/>
+          <strong>Unbedingt meiden:</strong> Rotwein, Sekt, Champagner, Weizenbier, dunkle Biere, Whisky, dunkler Rum, Cognac sowie süße Fertig-Cocktails.<br/><br/>
+          <strong>Dein 4-Schritte-Protokoll:</strong><br/>
+          1. <em>15–20 Min. vorher:</em> 1–2 Kapseln DAO-Enzym (NATURDAO / DAOSIN) + 500 mg Vitamin C + 200–300 mg Magnesium.<br/>
+          2. <em>Nie auf leeren Magen:</em> Vorher Eiweiß &amp; gesunde Fette essen (Fisch, Geflügel, Eier, Olivenöl).<br/>
+          3. <em>1:1-Wasser-Regel:</em> Zu jedem alkoholischen Glas ein großes Glas stilles Wasser.<br/>
+          4. <em>Vor dem Schlafen:</em> Großes Glas Wasser mit Elektrolyten (Natrium, Kalium, Magnesium).
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Gespeichert</div>
 
   <script>
@@ -2617,7 +3064,7 @@
           semesterRec: '3–4x / Woche • 45–60 Min. (10–16 Sätze/Muskelgruppe)',
           ferienRec: '4–5x / Woche • 60–75 Min. (14–20 Sätze/Muskelgruppe)',
           circumstances: 'Optimal 6–9 Std. nach dem Aufwachen (14–18 Uhr, höchste Körpertemperatur & Kraftleistung) oder als mentaler Schnitt nach Vorlesungen. Mindestens 3 Std. Abstand zum Schlafen.',
-          execution: 'Starte mit 5–7 Min. dynamischem Aufwärmen, gefolgt von 2–3 schweren Mehrgelenksübungen (6–10 Wdh., 1–2 RIR) und 2–3 Isolationsübungen (10–15 Wdh.). Progressive Überlastung über Wiederholungen oder Gewicht.',
+          execution: 'Starte mit 8–10 Min. dynamischem Aufwärmen (wichtig bei COL5A1 TT für Sehnen/Gelenke), gefolgt von 2–3 schweren Mehrgelenksübungen (6–10 Wdh., 1–2 RIR) und 2–3 Isolationsübungen.',
           defaultDurationSem: '50 Min.',
           defaultDurationFer: '65 Min.',
           tips: [
@@ -2628,7 +3075,7 @@
             'Notiere jede Einheit (Gewicht x Wiederholungen) – ohne Tracking gibt es keine gezielte Progression.',
             'Im Semester reichen 3 kompakte Ganzkörper- oder Ober-/Unterkörper-Einheiten für vollen Muskelerhalt und Kraftzuwachs.',
             'In den Semesterferien kannst du das Volumen auf 4–5 Einheiten (z. B. Push/Pull/Legs/Upper) steigern.',
-            'Nutze 2–3 spezifische Aufwärmsätze mit steigendem Gewicht vor deinem ersten Arbeitssatz.',
+            'Plane wegen COL5A1 TT vor schweren Gewichten immer 8–10 Min. gezieltes Aufwärmen zum Sehnenschutz (Achillessehne/Schulter) ein.',
             'Trinke 500–750 ml Wasser mit einer Prise Salz während des Trainings für konstante Kraftleistung.',
             'Vermeide maximales Muskelversagen in den ersten Sätzen einer Übung, da es das Gesamtvolumen stark reduziert.',
             'Priorisiere Mehrgelenksübungen (Bankdrücken, Klimmzüge, Rudern, Kniebeugen, Kreuzheben) für maximale Zeiteffizienz.',
@@ -2651,9 +3098,9 @@
           colorText: '#FB7185',
           studyRef: 'WHO Physical Activity Guidelines & Seiler Polarized Training (80/20)',
           methods: ['Zone-2-Ausdauer', 'HIIT-Intervalle', 'Tempo-/Laufblock', 'Schwimmen/Rad'],
-          semesterRec: '2–3x / Woche • 30–40 Min. (Zone 2 + 1x kurzes HIIT)',
+          semesterRec: '2–3x / Woche • 30–45 Min. (Zone 2 + 1x kurzes HIIT)',
           ferienRec: '3–4x / Woche • 45–60 Min. (80 % Zone 2, 20 % hochintensiv)',
-          circumstances: 'Zone-2-Cardio funktioniert hervorragend morgens nüchtern oder nach dem Lernen zum Stressabbau. HIIT idealerweise an krafttrainingsfreien Tagen oder mindestens 6 Std. getrennt vom Beintraining.',
+          circumstances: 'Zone-2-Cardio funktioniert hervorragend morgens nüchtern oder nach dem Lernen zum Stressabbau. Hebt gezielt HDL-Cholesterin (CETP GG), stärkt Gefäße (9p21.3) und schüttet BDNF (CC) aus.',
           execution: 'Halte bei Zone 2 eine Herzfrequenz von ca. 127–146 bpm (für 25 J.; Nasenatmung / flüssiges Sprechen möglich). Bei HIIT z. B. 4x4 Min. bei 85–95 % HFmax mit 3 Min. lockerer Pause.',
           defaultDurationSem: '35 Min.',
           defaultDurationFer: '50 Min.',
@@ -2665,7 +3112,7 @@
             'Das skandinavische 4x4-Minuten-Intervallprotokoll steigert nachweislich die VO2max – einen der stärksten Langlebigkeits-Marker.',
             'Trenne intensives Bein-Krafttraining und HIIT-Sprints um mindestens 24 Stunden, um den Interferenz-Effekt zu minimieren.',
             'Nutze Alltagswege mit dem Fahrrad im zügigen Tempo als kostenlose Grundlagenausdauer im Semester.',
-            'Nach 30 Minuten aerobem Cardio steigt der Wachstumsfaktor BDNF im Gehirn – ideal vor anspruchsvollem Lernen.',
+            'Nach 30 Minuten aerobem Cardio steigt der Wachstumsfaktor BDNF (bei dir CC) im Gehirn – ideal vor anspruchsvollem Lernen.',
             'Starte Laufeinheiten immer mit 5 Minuten zügigem Gehen und lockerem Einlaufen.',
             'Steigere deinen wöchentlichen Laufumfang um maximal 10 %, um Schienbeinkantensyndrom vorzubeugen.',
             'Schwimmen oder Rudern trainiert 85 % der Muskulatur gelenkschonend und baut enorme Ausdauer auf.',
@@ -2706,9 +3153,9 @@
             'Beginne große Mahlzeiten mit Gemüse und Protein, bevor du komplexe Kohlenhydrate isst – das glättet den Blutzuckerspiegel.',
             'Ein morgendliches Hungergefühl ist meist nur ein Ghrelin-Impuls, der nach 20 Minuten und einem Glas Wasser abklingt.',
             'Früheres Time-Restricted Eating (z. B. 10:00–18:00 Uhr) verbessert laut Sutton et al. die Insulinsensitivität besonders stark.',
-            'Vermeide flüssige Kalorien (Softdrinks, Säfte, gesüßter Kaffee), da sie kaum Sättigungssignale im Gehirn auslösen.',
+            'Vermeide flüssige Kalorien (Softdrinks, Säfte, gesüßter Kaffee) komplett (PNPLA3 CG & GCKR CT Leber-/Triglycerid-Schutz).',
             'Reduziere hochverarbeitete Fertigprodukte (Ultra-Processed Foods), da sie laut Hall et al. zu ca. 500 kcal Mehrverzehr führen.',
-            'Trinke schwarzen Kaffee erst 60–90 Minuten nach dem Aufwachen, um den natürlichen Cortisol-Peak nicht zu stören.',
+            'Trinke schwarzen Kaffee erst 60–90 Minuten nach dem Aufwachen und stoppe Koffein spätestens um 13:30 Uhr (ADORA2A CT/CT).',
             'Wiege dich 3–4x pro Woche morgens nüchtern nach dem Toilettengang und bilde nur den Wochenschnitt.',
             'Halte gesunde Notfall-Snacks (Nüsse, Proteinriegel, Äpfel, Skyr) im Rucksack, um Mensa-Süßigkeiten zu umgehen.',
             'Iss langsam und ohne Bildschirm-Ablenkung – Sättigungshormone (Leptin, GLP-1) brauchen ca. 15–20 Minuten.',
@@ -2728,7 +3175,7 @@
           semesterRec: '5x / Woche • 2–3,5 Std. fokussiertes Lernen / Tag',
           ferienRec: '2x / Woche • 60 Min. (Wissens-Erhalt / Hausarbeit)',
           circumstances: 'Kognitive Höchstleistung liegt 1–4 Stunden nach dem Aufwachen (ca. 08:30–12:30 Uhr). Smartphone in einen anderen Raum legen, um den „Brain Drain“-Effekt (Ward et al.) zu vermeiden.',
-          execution: 'Arbeite in 50/10- oder 90/15-Minuten-Blöcken. Schließe das Skript und gib den Stoff aktiv aus dem Gedächtnis wieder (Active Recall), löse Altklausuren unter Zeitdruck und wiederhole Fehler nach 1, 3, 7 und 21 Tagen.',
+          execution: 'Nutze die 5-Minuten-Einstiegsregel (DRD2 AG -> COMT AG Tunnel-Fokus), arbeite in 25/5- oder 50/10-Minuten-Sprints, rufe Stoff aktiv aus dem Gedächtnis ab (Active Recall) und wiederhole nach 1, 3, 7 und 21 Tagen.',
           defaultDurationSem: '2,5 Std.',
           defaultDurationFer: '60 Min.',
           tips: [
@@ -2739,9 +3186,9 @@
             'Erkläre komplexe Konzepte laut in eigenen Worten (Feynman-Technik), um Wissenslücken sofort aufzudecken.',
             'Löse Altklausuren unter realen Zeitbedingungen ohne Hilfsmittel mindestens 2 Wochen vor dem Prüfungstermin.',
             'Wechsle zwischen verwandten Themengebieten (Interleaving), statt stundenlang nur einen Aufgabentyp zu wiederholen.',
-            'Vermeide passive Zusammenfassungen, in denen du nur Sätze aus Folien abschreibst.',
+            'Nutze die 5-Minuten-Einstiegsregel: Nimm dir nur vor, 2 Aufgaben zu lösen – danach übernimmt dein stabiler COMT-AG-Fokus.',
             'Nutze die ersten 90 Minuten des Tages für das schwierigste Fach, solange dein präfrontaler Kortex frisch ist.',
-            'Ein 10-minütiger Spaziergang ohne Handy in der Lernpause konsolidiert Gedächtnisinhalte besser als Social Media.',
+            'Ein 10-minütiger Spaziergang ohne Handy vor oder nach dem Lernen nutzt deinen BDNF-CC-Vorteil optimal aus.',
             'Definiere vor jedem Lernblock ein konkretes Output-Ziel (z. B. „15 Aufgaben lösen“) statt nur Zeit abzusitzen.',
             'Schlaf nach dem Lernen festigt Gedächtnisinhalte im Hippocampus – niemals Nächte durchlernen.',
             'Erstelle dir eine Fehler-Logliste für Übungsaufgaben, in der du notierst, warum ein Denkfehler passiert ist.',
@@ -2760,24 +3207,24 @@
           icon: '💊',
           colorBg: 'rgba(16, 185, 129, 0.18)',
           colorText: '#34D399',
-          studyRef: 'ISSN Position Stand & EFSA/DGE Referenzwerte (25 J., männlich, 90 kg)',
-          methods: ['Morgen-Stack', 'Pre-Workout-Stack', 'Abend-Regeneration'],
-          semesterRec: 'Täglich • 3 feste Einnahme-Zeitpunkte (Morgens, Training, Abends)',
+          studyRef: 'ISSN Position Stand & Persönlicher DNA-Supplementplan (25 J., 90 kg)',
+          methods: ['Morgen-Stack (Nüchtern)', 'Mittags-Stack (Mit Fett)', 'Abend-Regeneration'],
+          semesterRec: 'Täglich • 3 feste Einnahme-Zeitpunkte (Morgens, Mittags, Abends)',
           ferienRec: 'Täglich • Konstante Basis-Versorgung & Zyklus-Check',
-          circumstances: 'Fettlösliche Mikronährstoffe (D3, K2, Omega-3) immer zu einer fetthaltigen Mahlzeit einnehmen. Magnesiumbisglycinat ideal 45–60 Min. vor dem Schlafen.',
-          execution: 'Nutze eine feste Tagesbox, halte dich strikt an wissenschaftliche Obergrenzen (UL), berücksichtige deine Ernährung (z. B. Fisch/Eier/Fleisch) und hake deine Einnahme im NEMs-Reiter ab.',
+          circumstances: 'L-Tyrosin (650 mg) morgens 30–45 Min. vor dem Lernen nüchtern nehmen; fettlösliche Mikronährstoffe (D3+K2, Omega-3) immer mittags zur Hauptmahlzeit; Magnesiumbisglycinat (300 mg) abends.',
+          execution: 'Nutze eine feste Tagesbox, halte dich strikt an wissenschaftliche Obergrenzen (UL), berücksichtige gegessene Lebensmittel im NEM-Rechner und hake deine Einnahme ab.',
           defaultDurationSem: '5 Min.',
           defaultDurationFer: '5 Min.',
           tips: [
-            'Ergänzungen sind kein Ersatz für Vollwertkost – sie schließen gezielt Lücken wie Vitamin D im Winter oder Kreatin (9 g bei 90 kg).',
-            'Nimm Vitamin D3 + K2 und Omega-3 immer zu einer Mahlzeit mit gesunden Fetten ein, um die Bioverfügbarkeit zu vervielfachen.',
+            'Nimm L-Tyrosin (650 mg) morgens 30–45 Min. vor dem Lernen nüchtern mit Wasser ein, da Frühstücksprotein die Aufnahme ins Gehirn bremst.',
+            'Nimm Vitamin D3 + K2 (7.000 IE alle 3 Tage) und Omega-3 (2.000 mg) immer mittags zu einer Mahlzeit mit gesunden Fetten ein.',
             'Kreatin Monohydrat (9 g/Tag bei 90 kg) wirkt über die Sättigung der Speicher – der Einnahmezeitpunkt ist egal, Hauptsache täglich.',
             'Trinke nach jeder Supplement-Einnahme mindestens 300 ml Wasser.',
             'Vermeide es, Zink auf komplett nüchternen Magen zu nehmen, da dies oft leichte Übelkeit auslöst.',
             'Trenne Zink und hochdosiertes Kalzium oder Eisen um mindestens 2 Stunden, da sie um Transporter im Darm konkurrieren.',
-            'Magnesiumbisglycinat (350–400 mg abends) beruhigt über Glycin das Nervensystem und fördert erholsamen Schlaf.',
-            'Halte bei Adaptogenen wie Ashwagandha oder Rhodiola Rosea konsequent Einnahme-Zyklen (z. B. 8 Wochen an, 2–4 Wochen Pause) ein.',
-            'Prüfe bei Vitamin B6 die EFSA-Obergrenze von max. 12 mg/Tag, um Nervenreizungen durch Überdosierung auszuschließen.',
+            'Magnesiumbisglycinat (300 mg elementar abends) beruhigt über Glycin das Nervensystem und fördert erholsamen Tiefschlaf.',
+            'Pausiere L-Tyrosin am Wochenende (4–5 Tage/Woche an Lerntagen), damit die Rezeptor-Sensitivität optimal erhalten bleibt.',
+            'Prüfe bei Vitamin B6 die EFSA-Obergrenze von max. 12 mg/Tag und nutze aktives P-5-P + Methylfolat (MTHFR AG).',
             'Als 25-jähriger Mann solltest du Eisen niemals ohne ärztlich nachgewiesenen Ferritin-Mangel supplementieren.',
             'Lagere Omega-3-Kapseln kühl und lichtgeschützt – ranziger Fischgeruch ist ein Zeichen für Oxidation.',
             'Bereite deine Tagesration in einer kleinen Pillendose am Sonntag beim Wochen-Review vor.',
@@ -2785,9 +3232,9 @@
             'Informiere deinen Arzt vor Blutabnahmen über Kreatin-Einnahme, da Kreatinin im Serum harmlos erhöht sein kann.',
             'Wenn du 2–3x pro Woche fetten Seefisch isst, kannst du Omega-3-Kapseln an diesen Tagen weglassen.',
             'Bei 3–4 ganzen Eiern pro Tag ist dein Cholin-Bedarf gedeckt und zusätzliches Alpha-GPC meist unnötig.',
-            'Vermeide Pre-Workout-Booster mit über 300 mg Koffein am späten Nachmittag, da sie deinen Tiefschlaf ruinieren.',
-            'Kombiniere L-Theanin (100–200 mg) mit deinem Morgenkaffee für ruhigen, zitterfreien Fokus in Lernblöcken.',
-            'Achte auf unabhängige Laborzertifikate (Schwermetalle, Reinheit) statt bunter Marketing-Versprechen.',
+            'Stoppe Koffein spätestens um 13:30 Uhr (ADORA2A CT/CT), damit dein Tiefschlaf nicht gestört wird.',
+            'Kombiniere L-Theanin (200 mg) mit einem kleinen Espresso oder Grüntee für ruhigen, zitterfreien Tunnel-Fokus.',
+            'Vor Alkohol (15 Min. vorher): 1 Tablette NATURDAO / DAOSIN + 500 mg Vitamin C zum Histaminabbau (AOC1/DAO).',
             'Trage neue Supplements einzeln im Abstand von 5 Tagen ein, damit du die Verträglichkeit klar zuordnen kannst.'
           ]
         },
@@ -2912,14 +3359,14 @@
           methods: ['Schlafhygiene 22:30', 'Koffein-Stopp 10h vor Schlaf', 'Abend-Routine'],
           semesterRec: 'Täglich • 7,5–8,5 Std. Schlafzeit • Aufstehzeit ±30 Min.',
           ferienRec: 'Täglich • 8–9 Std. ohne Wecker-Stress & konstanter Rhythmus',
-          circumstances: 'Schlaf ist der stärkste natürliche Booster für Testosteron, Wachstumshormone, Gedächtniskonsolidierung und Muskelregeneration. Koffein spätestens 10 Stunden vor dem Schlafen stoppen.',
+          circumstances: 'Schlaf ist der stärkste natürliche Booster für Testosteron, Wachstumshormone, Dopamin-Rezeptor-Regeneration und Gedächtniskonsolidierung. Koffein spätestens um 13:30 Uhr stoppen (ADORA2A CT/CT).',
           execution: 'Halte deine Aufstehzeit auch am Wochenende konstant (±45 Min.), dimme 60–90 Min. vor dem Schlafen alle Bildschirme/Deckenlampen und halte das Schlafzimmer kühl (17–19 °C) und komplett dunkel.',
           defaultDurationSem: '8 Std.',
           defaultDurationFer: '8,5 Std.',
           tips: [
             'Eine konstante Aufstehzeit (±30 Min.) verankert deine innere Uhr und verhindert den sogenannten „Social Jetlag“ am Montag.',
             'Bei einem 25-jährigen Mann wird ein Großteil des täglichen Testosterons während der ungestörten Tiefschlaf- und REM-Phasen ausgeschüttet.',
-            'Koffein hat eine Halbwertszeit von 5–7 Stunden – trinke deinen letzten Kaffee spätestens 10 Stunden vor dem Schlafen.',
+            'Koffein hat eine Halbwertszeit von 5–7 Stunden – stoppe Koffein wegen ADORA2A (CT/CT) spätestens um 13:30 Uhr.',
             'Senke die Raumtemperatur im Schlafzimmer auf 17–19 °C; der Körper muss seine Kerntemperatur um ca. 1 °C absenken, um einzuschlafen.',
             'Eine warme Dusche 60–90 Minuten vor dem Schlafen erweitert die Blutgefäße der Haut und lässt die Körperkerntemperatur danach schneller sinken.',
             'Vermeide helles Deckenlicht und ungefilterte Displays 60 Minuten vor dem Schlafen, da blaues Licht Melatonin blockiert.',
@@ -2935,7 +3382,7 @@
             'Nutze das Smartphone nicht als Einschlafhilfe – stell deinen Wecker und leg das Gerät außer Reichweite.',
             'Morgendliches Sonnenlicht direkt nach dem Aufwachen startet den Timer für die abendliche Melatonin-Ausschüttung 14–16 Stunden später.',
             'Verzichte vor dem Schlafen auf hitzige Diskussionen, Nachrichten-Feeds oder Kontostands-Checks.',
-            'Magnesiumbisglycinat (350–400 mg abends) kann die Muskelentspannung und subjektive Schlafqualität unterstützen.',
+            'Magnesiumbisglycinat (300–400 mg abends) unterstützt Muskelentspannung, Dopamin-Regeneration und subjektive Schlafqualität.',
             'Schlaf lässt sich am Wochenende nicht vollständig „nachholen“ – schütze deine Nachtruhe unter der Woche wie einen Pflichttermin.'
           ]
         },
@@ -3061,7 +3508,7 @@
           semesterRec: '2x / Woche Meal-Prep (60 Min.) + tägliche Protein-Basis',
           ferienRec: '4–5x / Woche frisches Kochen & neue Rezepte',
           circumstances: 'Sonntagvormittag und Mittwochabend für Meal-Prep, damit unter der Woche an langen Uni-Tagen hochwertige Mahlzeiten in 3 Minuten bereitstehen.',
-          execution: 'Plane jede Mahlzeit um eine klare Proteinquelle (45–50 g Protein für 90 kg Körpergewicht), ergänze 2 Fäuste buntes Gemüse, komplexe Kohlenhydrate je nach Trainingsvolumen und gesunde Fette.',
+          execution: 'Plane jede Mahlzeit um eine klare Proteinquelle (45–50 g Protein für 90 kg), ergänze nitratreiches Gemüse (Rucola, Spinat, Rote Bete) & Beeren, komplexe Kohlenhydrate und natives Olivenöl.',
           defaultDurationSem: '60 Min.',
           defaultDurationFer: '45 Min.',
           tips: [
@@ -3069,19 +3516,19 @@
             'Mit 90 kg Körpergewicht brauchst du pro Hauptmahlzeit ca. 45–50 g Protein (z. B. 200 g Hähnchen, 250 g Magerquark/Skyr oder 5 Eier + Hülsenfrüchte).',
             'Koche am Sonntag und Mittwoch jeweils 3–4 Portionen Reis/Kartoffeln, Protein und Ofengemüse auf Vorrat.',
             'Nutze Tiefkühl-Gemüse (Brokkoli, Spinat, Beeren) – es wird direkt nach der Ernte schockgefrostet und enthält oft mehr Vitamine als tagelang gelagerte Frischware.',
-            'Brate mit hitzestabilen Fetten (Rapsöl, Butterschmalz, Olivenöl bis 180 °C) und gib natives Olivenöl extra kalt über fertige Speisen.',
+            'Brate mit hitzestabilen Fetten (Rapsöl, Butterschmalz, Olivenöl bis 180 °C) und gib 2–3 EL natives Olivenöl extra kalt über fertige Speisen.',
             'Halte eine Liste mit 8 schnellen 15-Minuten-Gerichten für stressige Prüfungswochen bereit.',
-            'Würze kräftig mit Kurkuma, Ingwer, Knoblauch, Pfeffer, Rosmarin und Oregano – Gewürze liefern enorme Polyphenole ohne Kalorien.',
+            'Würze kräftig mit Kurkuma, Ingwer, Knoblauch, Pfeffer, Rosmarin und Oregano – Gewürze liefern enorme Polyphenole für SOD2 AA.',
             'Lege eine feste Einkaufsliste nach Supermarkt-Gängen an, um deinen Einkauf in 15 Minuten abzuschließen.',
-            'Iss 2x pro Woche fettreichen Fisch (Lachs, Makrele, Hering) für natürliches EPA/DHA, Vitamin D und Selen.',
-            'Kombinierst du Hülsenfrüchte (Linsen, Kichererbsen) mit Getreide (Reis, Vollkorn), ergänzt sich das Aminosäureprofil ideal.',
+            'Iss 2x pro Woche fettreichen Seefisch (Lachs, Makrele, Hering, Sardinen à 150–200 g) für direktes EPA/DHA (FADS1 CT).',
+            'Integriere täglich 1–2 Portionen nitratreiches Gemüse (Rucola, Spinat, Rote Bete, Feldsalat) für NO-Bildung (NOS3 CT).',
             'Bereite dir abends Overnight Oats mit 40 g Whey, Beeren, Chiasamen und Zimt für ein schnelles Mittagessen nach dem Fasten vor.',
             'Verwende Glas-Frischhaltedosen für Meal-Prep – sie nehmen keine Gerüche an und lassen sich direkt aufwärmen.',
             'Trinke vor jeder Hauptmahlzeit ein großes Glas Wasser (400 ml), um Sättigung und Verdauung zu unterstützen.',
-            'Reduziere versteckten Zucker in Soßen und Dressings, indem du Joghurt, Senf, Zitrone, Olivenöl und Kräuter selbst mischst.',
+            'Halte Histamin-Bomben (alter Hartkäse, Salami, Rohschinken, Thunfischkonserven, Sauerkraut) wegen AOC1/DAO gering.',
             'Koche in den Ferien bewusst aufwendigere Gerichte und lade Freunde zum gemeinsamen Essen ein.',
             'Reinige Schneidebrett und Messer sofort nach dem Schneiden („Clean as you go“).',
-            'Achte auf ausreichend Kalium in deiner Küche (Kartoffeln, Spinat, Bananen, Tomatenmark) als Ausgleich zu Salz.',
+            'Begrenze Salz auf max. 5–6 g/Tag (ACE GG / AGTR1 AC) und nutze stattdessen Kräuter und kaliumreiche Kartoffeln.',
             'Halte immer gekochte Eier im Kühlschrank als schnellen, nährstoffreichen Protein- und Cholin-Snack.',
             'Plane nach schweren Bein- oder Ganzkörper-Trainings bewusst mehr komplexe Kohlenhydrate (Reis, Hafer, Kartoffeln) zur Glykogen-Wiederauffüllung ein.',
             'Selbst kochen ist eine der wertvollsten Lebenskompetenzen für Gesundheit, Leistungsfähigkeit und Geldbeutel.'
@@ -3110,7 +3557,7 @@
             'Ein 15-minütiger Spaziergang direkt nach dem Mittagessen senkt den Blutzuckeranstieg um bis zu 20–30 % (Buffey et al.).',
             'Tageslicht steuert die Serotonin-Produktion am Tag, die abends in das Schlafhormon Melatonin umgewandelt wird.',
             'Nutze den Weg zur Uni zu Fuß oder mit dem Rad als garantierte tägliche Licht- und Luftdosis.',
-            'Vitamin D wird in Deutschland von Oktober bis März kaum über die Sonne gebildet – lass deinen Spiegel prüfen und ergänze bei Bedarf.',
+            'Nutze bei intensiver Sommersonne LSF 30–50 (IRF4 CT & SOD2 AA UV-Schutz) und ergänze im Winter D3+K2.',
             'Lass dein Smartphone beim Mittags-Walk in der Tasche, damit dein visuelles System in die Ferne blicken und entspannen kann.',
             'Blick in die Ferne (Horizont) entspannt die Ziliarmuskeln der Augen nach stundenlanger Naharbeit am Laptop.',
             'Frische Luft und Sauerstoffzufuhr senken den CO2-Gehalt im Blut und vertreiben Nachmittagsmüdigkeit sofort.',
@@ -3221,7 +3668,7 @@
             'Deaktiviere alle Push-Mitteilungen außer direkten Anrufen und Kalender-Erinnerungen.',
             'Lade dein Handy nachts außerhalb des Schlafzimmers oder mindestens 3 Meter vom Bett entfernt.',
             'Lege jeden Abend deine 3 wichtigsten Aufgaben (MITs) für den nächsten Tag fest.',
-            'Lösche Kurzvideo-Feeds (Reels, TikTok, Shorts) vom Startbildschirm – sie fragmentieren deine Aufmerksamkeitsspanne.',
+            'Lösche Kurzvideo-Feeds (Reels, TikTok, Shorts) morgens und 60–90 Min. vor dem Lernen (DRD2 AG Dopamin-Schutz).',
             'Bündele Nachrichten-Checks auf 2–3 feste Zeitfenster am Tag (z. B. 12:30 Uhr und 18:00 Uhr).',
             'Nutze am Laptop den Vollbildmodus und schließe alle nicht benötigten Browser-Tabs.',
             'Verbringe am Wochenende mindestens einen halben Tag bewusst ohne Kopfhörer und Bildschirm in der Natur.',
@@ -3275,39 +3722,68 @@
       ];
 
       // ========================================================================
-      // 4. NEMS & VITAMINE DATENBANK (90 KG, 25 JAHRE, MÄNNLICH)
-      //    13 Basis-Mikronährstoffe + 15 Trend-NEMs = 28 NEMs
+      // 4. NEMS & VITAMINE DATENBANK (31 NEMS INKL. DNA-PLAN & 10 LEBENSMITTEL JE NEM)
       // ========================================================================
       const NEMS_DATA = [
+        // --- BASIS-MIKRONÄHRSTOFFE (13) ---
         {
           id: 'vit_d3_k2',
           group: 'essential',
+          isDna: true,
+          dnaTiming: '2. Mittags zur Mahlzeit (mit Fett)',
           name: '1. Vitamin D3 + K2 (MK-7)',
-          dailyDose: 3000,
-          weeklyTarget: 21000,
+          dailyDose: 2333,
+          weeklyTarget: 16333,
           unit: 'IE',
-          dose90kg: '2.500–4.000 IE D3 + 100–200 µg K2 / Tag (Okt–Apr)',
-          foodAdjust: 'Im Sommer (Mai–Sep) reichen oft 20–30 Min. Mittagssonne auf Arme/Beine ohne Supplement. Fettreicher Seefisch (Lachs, Hering) liefert ca. 500–800 IE D3; Hartkäse & Sauerkraut liefern K2.',
-          benefits: 'Steuert Kalziumaufnahme, Knochendichte, Immunabwehr, Muskelkraft und unterstützt normale Testosteronwerte bei Ausgangsmangel (Pilz et al.). K2 lenkt Kalzium in die Knochen statt in Arterien.',
-          upperLimit: 'EFSA UL für Vitamin D3: max. 4.000 IE (100 µg) / Tag dauerhaft ohne Blutwert-Check (25-OH-D Zielwert: 40–60 ng/ml). K2 bis 200 µg/Tag sicher.',
-          overdoseRisks: 'Chronische D3-Überdosierung (>10.000 IE/Tag über Monate) löst Hyperkalzämie aus: Übelkeit, starker Durst, Herzrhythmusstörungen, Nierensteine und Gefäßverkalkung.'
+          dose90kg: 'Alle 3 Tage 7.000 IE (entspricht ~2.333 IE/Tag; 2.000–4.000 IE/Tag Okt–Apr)',
+          foodAdjust: 'Im Sommer (Mai–Sep) reichen oft 20–30 Min. Mittagssonne (LSF danach wegen IRF4 CT). Fettreicher Seefisch (Lachs, Hering) liefert ca. 500–800 IE D3; Hartkäse & Sauerkraut liefern K2.',
+          benefits: 'Steuert Kalziumaufnahme, Knochendichte, Immunabwehr, Muskelkraft und kompensiert deine veränderte Rezeptor-Bindung (VDR TT, Zielspiegel 40–60 ng/ml). K2 lenkt Kalzium in die Knochen.',
+          upperLimit: 'EFSA UL für Vitamin D3: max. 4.000 IE (100 µg) / Tag dauerhaft (28.000 IE/Woche). K2 bis 200 µg/Tag sicher.',
+          overdoseRisks: 'Chronische D3-Überdosierung (>10.000 IE/Tag über Monate) löst Hyperkalzämie aus: Übelkeit, starker Durst, Herzrhythmusstörungen, Nierensteine und Gefäßverkalkung.',
+          foods: [
+            { name: 'Lachs (frisch/gegart)', per100g: 640 },
+            { name: 'Hering (Atlantik)', per100g: 1000 },
+            { name: 'Makrele', per100g: 550 },
+            { name: 'Sardinen', per100g: 480 },
+            { name: 'Forelle', per100g: 760 },
+            { name: 'Hühnerei (ganz, ca. 60 g/St.)', per100g: 115 },
+            { name: 'Steinpilze (frisch)', per100g: 120 },
+            { name: 'Champignons (UV-exponiert)', per100g: 160 },
+            { name: 'Butter / Weidebutter', per100g: 50 },
+            { name: 'Rinderleber', per100g: 48 }
+          ]
         },
         {
           id: 'magnesium',
           group: 'essential',
-          name: '2. Magnesium (Bisglycinat / Citrat)',
-          dailyDose: 380,
-          weeklyTarget: 2660,
+          isDna: true,
+          dnaTiming: '3. Abends (30–60 Min. vor Schlafen)',
+          name: '2. Magnesium (Bisglycinat)',
+          dailyDose: 300,
+          weeklyTarget: 2100,
           unit: 'mg',
-          dose90kg: '350–400 mg elementares Magnesium / Tag (abends)',
-          foodAdjust: 'DGE-Referenz für 25-jährige Männer: 350 mg/Tag (bei 90 kg & viel Schweiß beim Sport ~400 mg). Bei viel Haferflocken, Kürbiskernen, Nüssen, Hülsenfrüchten und Mg-reichem Mineralwasser reichen 150–200 mg extra.',
-          benefits: 'Beteiligt an über 600 Enzymreaktionen: ATP-Energieproduktion, Muskelentspannung, Reizleitung, Schlafqualität (abends Bisglycinat) und Stressresilienz.',
+          dose90kg: '3 Kapseln Magnesiumbisglycinat = 300 mg elementar abends (Ziel: 300–400 mg)',
+          foodAdjust: 'DGE-Referenz für 25-jährige Männer: 350 mg/Tag (bei 90 kg & Sport ~400 mg). Bei viel Haferflocken, Kürbiskernen, Nüssen und Spinat brauchst du entsprechend weniger Kapseln.',
+          benefits: 'Cofaktor für Vitamin-D-Aktivierung (VDR TT), Gefäßentspannung (NOS3 CT, PHACTR1 GG), Kopfschmerz-Prävention, Tiefschlaf und Regeneration der Dopamin-Speicher (COMT AG).',
           upperLimit: 'EFSA UL für isolierte Supplemente: max. 250–350 mg/Tag zusätzlich zur Nahrung (aus Lebensmitteln gibt es keine Obergrenze).',
-          overdoseRisks: 'Zu hohe Einzeldosen (>400 mg auf einmal, v. a. Oxid/Citrat) führen osmotisch zu Durchfall, Bauchkrämpfen und Übelkeit; bei Nierenschwäche droht Blutdruckabfall.'
+          overdoseRisks: 'Zu hohe Einzeldosen (>400 mg auf einmal, v. a. Oxid/Citrat) führen osmotisch zu Durchfall, Bauchkrämpfen und Übelkeit.',
+          foods: [
+            { name: 'Kürbiskerne', per100g: 535 },
+            { name: 'Sonnenblumenkerne', per100g: 325 },
+            { name: 'Cashewkerne', per100g: 270 },
+            { name: 'Mandeln', per100g: 250 },
+            { name: 'Dunkle Schokolade (85 %)', per100g: 230 },
+            { name: 'Haferflocken', per100g: 135 },
+            { name: 'Spinat (gekocht)', per100g: 87 },
+            { name: 'Quinoa (gekocht)', per100g: 64 },
+            { name: 'Vollkornbrot', per100g: 60 },
+            { name: 'Banane', per100g: 27 }
+          ]
         },
         {
           id: 'zink',
           group: 'essential',
+          isDna: false,
           name: '3. Zink (Bisglycinat / Picolinat)',
           dailyDose: 12.5,
           weeklyTarget: 87.5,
@@ -3316,334 +3792,758 @@
           foodAdjust: 'DGE empfiehlt für Männer 11–16 mg/Tag (abhängig von Phytatzufuhr). Wenn du viel Rindfleisch, Eier, Hartkäse und Kürbiskerne isst, brauchst du kaum oder nur 5–10 mg extra.',
           benefits: 'Essenziell für Testosteronsynthese (Prasad et al.), Immunfunktion, Wundheilung, Hautbild, Proteinsynthese und antioxidativen Zellschutz.',
           upperLimit: 'EFSA UL: max. 25 mg/Tag Gesamt-Zink (NIH UL: 40 mg/Tag). Dauerhaft >25 mg/Tag ohne Kupferausgleich vermeiden.',
-          overdoseRisks: 'Dauerhafte Überdosierung (>30–40 mg/Tag) blockiert die Kupferaufnahme im Darm -> Kupfermangel, Blutarmut (Anämie), geschwächtes Immunsystem und Übelkeit auf nüchternen Magen.'
+          overdoseRisks: 'Dauerhafte Überdosierung (>30–40 mg/Tag) blockiert die Kupferaufnahme im Darm -> Kupfermangel, Blutarmut (Anämie), geschwächtes Immunsystem und Übelkeit.',
+          foods: [
+            { name: 'Rindfleisch (mager)', per100g: 6.5 },
+            { name: 'Kürbiskerne', per100g: 7.5 },
+            { name: 'Haferflocken', per100g: 3.6 },
+            { name: 'Emmentaler / Gouda', per100g: 4.0 },
+            { name: 'Cashewkerne', per100g: 5.6 },
+            { name: 'Linsen (gekocht)', per100g: 1.3 },
+            { name: 'Hühnerei (ganz)', per100g: 1.3 },
+            { name: 'Hähnchenbrust', per100g: 1.0 },
+            { name: 'Vollkornbrot', per100g: 1.8 },
+            { name: 'Paranüsse', per100g: 4.1 }
+          ]
         },
         {
           id: 'vit_b12',
           group: 'essential',
+          isDna: false,
           name: '4. Vitamin B12 (Methylcobalamin)',
           dailyDose: 4,
           weeklyTarget: 28,
           unit: 'µg',
-          dose90kg: '4,0 µg / Tag (Supplement bei wenig Tierischem: 50–250 µg)',
-          foodAdjust: 'DGE-Schätzwert: 4,0 µg/Tag. Bei regelmäßigem Verzehr von Fleisch, Fisch, Eiern und Milchprodukten ist der Bedarf meist gedeckt; bei vegetarischer/veganer Kost ist Supplementierung Pflicht.',
-          benefits: 'Unverzichtbar für Blutbildung (Erythrozyten), DNA-Synthese, Myelinscheiden der Nervenbahnen, Energiestoffwechsel und Homocystein-Abbau.',
-          upperLimit: 'Kein toxischer UL festgelegt (wasserlöslich, Überschuss wird über Urin ausgeschieden); extrem hohe Dauer-Megadosen (>1.000 µg/Tag) ohne Mangel vermeiden.',
-          overdoseRisks: 'Selten bei Megadosen: Akne-ähnliche Hautunreinheiten, Unruhe oder Verfälschung bestimmter Laborparameter; insgesamt sehr geringes Toxizitätsrisiko.'
+          dose90kg: '4,0 µg / Tag (DNA-Leitfaden bei Bedarf: 250–500 µg Methylcobalamin)',
+          foodAdjust: 'DGE-Schätzwert: 4,0 µg/Tag. Bei regelmäßigem Verzehr von Fleisch, Fisch, Eiern und Milchprodukten ist der Bedarf meist gedeckt; bei vegetarischer/veganer Kost Pflicht.',
+          benefits: 'Unverzichtbar für Blutbildung, DNA-Synthese, Myelinscheiden der Nervenbahnen, Energiestoffwechsel und Homocystein-Abbau (zusammen mit 5-MTHF bei MTHFR AG).',
+          upperLimit: 'Kein toxischer UL festgelegt (wasserlöslich); extrem hohe Dauer-Megadosen (>1.000 µg/Tag) ohne Mangel vermeiden.',
+          overdoseRisks: 'Selten bei Megadosen: Akne-ähnliche Hautunreinheiten oder Unruhe; insgesamt sehr geringes Toxizitätsrisiko.',
+          foods: [
+            { name: 'Rinderleber', per100g: 65.0 },
+            { name: 'Hering', per100g: 13.0 },
+            { name: 'Makrele', per100g: 9.0 },
+            { name: 'Lachs', per100g: 4.5 },
+            { name: 'Rindfleisch', per100g: 2.5 },
+            { name: 'Hühnerei (ganz)', per100g: 1.6 },
+            { name: 'Emmentaler / Hartkäse', per100g: 2.2 },
+            { name: 'Magerquark / Skyr', per100g: 0.8 },
+            { name: 'Thunfisch', per100g: 4.2 },
+            { name: 'Milch (1,5 % / 3,5 %)', per100g: 0.4 }
+          ]
         },
         {
           id: 'vit_b_complex',
           group: 'essential',
-          name: '5. Vitamin B-Komplex (B1–B9)',
+          isDna: true,
+          dnaTiming: '2. Mittags zur Mahlzeit (1. Tageshälfte)',
+          name: '5. Aktiver Vitamin B-Komplex (5-MTHF & P-5-P)',
           dailyDose: 1,
           weeklyTarget: 7,
           unit: 'Kapseln',
-          dose90kg: '1x moderat dosierter Komplex / Tag (100–200 % NRV)',
-          foodAdjust: 'Bei ausgewogener Ernährung mit Vollkorn, Eiern, Fleisch, Fisch und grünem Blattgemüse oft nicht täglich nötig – besonders sinnvoll in intensiven Prüfungs- und Sportphasen.',
-          benefits: 'Coenzyme im gesamten Kohlenhydrat-, Fett- und Proteinstoffwechsel; unterstützt Neurotransmitter-Synthese (Dopamin, Serotonin) und reduziert Müdigkeit.',
-          upperLimit: 'Wichtig bei B6: EFSA UL liegt seit 2023 bei max. 12 mg Vitamin B6/Tag! Bei Niacin (B3 Nicotinsäure): UL 10 mg/Tag (Nicotinamid: 900 mg/Tag).',
-          overdoseRisks: 'Chronisch zu viel Vitamin B6 (>25–50 mg/Tag) kann zu peripherer Neuropathie (Kribbeln, Taubheit in Händen/Füßen) führen; hochdosiertes Niacin verursacht Hautrötung („Flush“).'
+          dose90kg: '1 Kapsel morgens/mittags zur Mahlzeit (mit 400 µg 5-MTHF, 10–20 mg P-5-P, B12)',
+          foodAdjust: 'Wegen MTHFR C677T (AG) ist normale Folsäure um 30–35 % schlechter umwandelbar – keine synthetische Folsäure nutzen, sondern aktives L-Methylfolat + Blattgemüse.',
+          benefits: 'Zwingende Enzym-Co-Faktoren, um aus L-Tyrosin Dopamin zu synthetisieren; aktives 5-MTHF und B6 (P-5-P) sichern Neurotransmitter-Synthese und Homocystein-Abbau.',
+          upperLimit: 'Wichtig bei B6: EFSA UL liegt bei max. 12 mg Vitamin B6/Tag dauerhaft (kurzzeitig 10–20 mg P-5-P laut Plan prüfen).',
+          overdoseRisks: 'Chronisch zu viel Vitamin B6 (>25–50 mg/Tag) kann zu peripherer Neuropathie (Kribbeln, Taubheit) führen; hochdosiertes Niacin verursacht Flush.',
+          foods: [
+            { name: 'Spinat / Rucola (Folat)', per100g: 0.35 },
+            { name: 'Linsen / Kichererbsen', per100g: 0.30 },
+            { name: 'Hühnerei (2 Stück)', per100g: 0.25 },
+            { name: 'Lachs / Makrele', per100g: 0.35 },
+            { name: 'Hähnchenbrust', per100g: 0.30 },
+            { name: 'Haferflocken', per100g: 0.25 },
+            { name: 'Brokkoli', per100g: 0.25 },
+            { name: 'Walnüsse / Sonnenblumenkerne', per100g: 0.25 },
+            { name: 'Kartoffeln', per100g: 0.20 },
+            { name: 'Rindfleisch', per100g: 0.30 }
+          ]
         },
         {
           id: 'vit_c',
           group: 'essential',
-          name: '6. Vitamin C (Ascorbinsäure)',
-          dailyDose: 175,
-          weeklyTarget: 1225,
+          isDna: true,
+          dnaTiming: 'Tagsüber verteilt / 500 mg vor Alkohol',
+          name: '6. Vitamin C (Gepuffert / Ascorbinsäure)',
+          dailyDose: 500,
+          weeklyTarget: 3500,
           unit: 'mg',
-          dose90kg: '110–250 mg / Tag (Gesamtbedarf)',
-          foodAdjust: 'DGE-Referenz für Männer: 110 mg/Tag. Wenn du täglich Paprika, Brokkoli, Beeren, Kiwi oder Zitrusfrüchte isst, nimmst du problemlos 150–250 mg auf und brauchst 0 mg als Pulver.',
-          benefits: 'Kollagensynthese für Sehnen, Bänder und Haut, verbessert Eisenaufnahme aus pflanzlichen Quellen, regeneriert Vitamin E und schützt Immunzellen vor oxidativem Stress.',
-          upperLimit: 'EFSA / NIH UL: max. 2.000 mg/Tag. Megadosen (>1.000 mg direkt nach dem Training) können Trainingsanpassungen leicht abschwächen (Gomez-Cabrera et al.).',
-          overdoseRisks: 'Dosen über 2.000 mg/Tag verursachen osmotischen Durchfall, Bauchkrämpfe und erhöhen bei Männern das Risiko für Oxalat-Nierensteine (Thomas et al., JAMA).'
+          dose90kg: '500–1.000 mg (DNA-Bedarf bei Sport, Stress oder 15 Min. vor Alkohol mit DAO)',
+          foodAdjust: 'DGE-Basis: 110 mg/Tag. Durch Paprika, Beeren, Brokkoli und Zitrusfrüchte deckst du die Basis leicht; an Trainingstagen oder vor geselligen Abenden sind 500 mg extra sinnvoll.',
+          benefits: 'Neutralisiert freie Radikale bei deiner reduzierten SOD2-Aktivität (AA) und fördert den natürlichen Abbau von Histamin (AOC1/DAO CT+GT).',
+          upperLimit: 'EFSA / NIH UL: max. 2.000 mg/Tag. Zeitversetzt zu Selen einnehmen (da Vitamin C Natriumselenit reduzieren kann).',
+          overdoseRisks: 'Dosen über 2.000 mg/Tag verursachen osmotischen Durchfall, Bauchkrämpfe und erhöhen bei Männern das Risiko für Oxalat-Nierensteine.',
+          foods: [
+            { name: 'Rote Paprika (roh)', per100g: 140 },
+            { name: 'Schwarze Johannisbeeren', per100g: 175 },
+            { name: 'Brokkoli (gedünstet)', per100g: 90 },
+            { name: 'Kiwi', per100g: 93 },
+            { name: 'Erdbeeren', per100g: 59 },
+            { name: 'Orange', per100g: 50 },
+            { name: 'Rosenkohl', per100g: 85 },
+            { name: 'Grünkohl', per100g: 105 },
+            { name: 'Zitrone (Saft)', per100g: 45 },
+            { name: 'Heidelbeeren', per100g: 15 }
+          ]
         },
         {
           id: 'eisen',
           group: 'essential',
+          isDna: false,
           name: '7. Eisen (nur bei nachgewiesenem Mangel)',
           dailyDose: 11,
           weeklyTarget: 77,
           unit: 'mg',
           dose90kg: '11 mg / Tag über Nahrung (Supplement 0 mg ohne Blutbild)',
           foodAdjust: 'DGE-Referenz für 25-jährige Männer: 11 mg/Tag. Als Mann verlierst du kaum Eisen – über rotes Fleisch, Haferflocken, Linsen und Kürbiskerne ist der Bedarf fast immer gedeckt.',
-          benefits: 'Zentraler Bestandteil von Hämoglobin (Sauerstofftransport im Blut) und Myoglobin (Sauerstoffspeicher im Muskel) sowie Cytochromen der Energiegewinnung.',
+          benefits: 'Zentraler Bestandteil von Hämoglobin (Sauerstofftransport im Blut) und Myoglobin (Sauerstoffspeicher im Muskel).',
           upperLimit: 'NIH UL: max. 45 mg/Tag. Männer sollten Eisen niemals blind supplementieren, sondern nur bei ärztlich nachgewiesenem Ferritin-Mangel (<30 ng/ml).',
-          overdoseRisks: 'Eisen wirkt im Überschuss pro-oxidativ: Magen-Darm-Beschwerden, Verstopfung, langfristig Leberschäden, Herzprobleme und erhöhtes Risiko für Hämochromatose.'
+          overdoseRisks: 'Eisen wirkt im Überschuss pro-oxidativ: Magen-Darm-Beschwerden, Verstopfung und langfristig Leberbelastung.',
+          foods: [
+            { name: 'Kürbiskerne', per100g: 8.8 },
+            { name: 'Haferflocken', per100g: 4.6 },
+            { name: 'Rindfleisch (mager)', per100g: 2.6 },
+            { name: 'Linsen (gekocht)', per100g: 3.3 },
+            { name: 'Spinat (gekocht)', per100g: 3.6 },
+            { name: 'Kichererbsen (gekocht)', per100g: 2.9 },
+            { name: 'Hühnerei (ganz)', per100g: 1.8 },
+            { name: 'Vollkornbrot', per100g: 2.4 },
+            { name: 'Cashewkerne', per100g: 6.7 },
+            { name: 'Tofu', per100g: 2.7 }
+          ]
         },
         {
           id: 'jod',
           group: 'essential',
+          isDna: false,
           name: '8. Jod (Kaliumjodid)',
           dailyDose: 175,
           weeklyTarget: 1225,
           unit: 'µg',
           dose90kg: '150–200 µg / Tag',
-          foodAdjust: 'DGE-Referenz für 25-jährige Männer: 200 µg/Tag. Wenn du konsequent jodiertes Speisesalz nutzt und 1–2x/Woche Seefisch oder Algen isst, benötigst du nur 0–100 µg extra.',
+          foodAdjust: 'DGE-Referenz für 25-jährige Männer: 200 µg/Tag. Wenn du konsequent jodiertes Speisesalz nutzt und 1–2x/Woche Seefisch isst, benötigst du nur 0–100 µg extra.',
           benefits: 'Unverzichtbar für die Bildung der Schilddrüsenhormone T3 und T4, die Grundumsatz, Körpertemperatur, Wachheit und geistige Leistungsfähigkeit steuern.',
           upperLimit: 'EFSA UL: max. 600 µg/Tag (DGE-Vorsichtsgrenze für Supplemente: 500 µg/Tag).',
-          overdoseRisks: 'Zu viel Jod (>600–1.000 µg/Tag) kann eine Schilddrüsenüberfunktion (Hyperthyreose) oder bei vorbestehender Hashimoto-Thyreoiditis einen akuten Schub auslösen.'
+          overdoseRisks: 'Zu viel Jod (>600–1.000 µg/Tag) kann eine Schilddrüsenüberfunktion auslösen.',
+          foods: [
+            { name: 'Seelachs / Kabeljau', per100g: 170 },
+            { name: 'Schellfisch', per100g: 240 },
+            { name: 'Makrele', per100g: 50 },
+            { name: 'Lachs', per100g: 35 },
+            { name: 'Garnelen', per100g: 130 },
+            { name: 'Jodsalz (1 g Prise = 20 µg)', per100g: 2000 },
+            { name: 'Hühnerei (ganz)', per100g: 45 },
+            { name: 'Milch / Joghurt', per100g: 15 },
+            { name: 'Emmentaler', per100g: 40 },
+            { name: 'Spinat', per100g: 12 }
+          ]
         },
         {
           id: 'selen',
           group: 'essential',
-          name: '9. Selen (Natriumselenit / Selenomethionin)',
-          dailyDose: 70,
-          weeklyTarget: 490,
+          isDna: true,
+          dnaTiming: '2. Mittags zur Mahlzeit (Abstand zu Vit. C)',
+          name: '9. Selen (Natriumselenit)',
+          dailyDose: 200,
+          weeklyTarget: 1400,
           unit: 'µg',
-          dose90kg: '70 µg / Tag',
-          foodAdjust: 'DGE-Schätzwert für Männer: 70 µg/Tag. Bereits 1–2 Paranüsse pro Tag oder regelmäßiger Verzehr von Fisch, Eiern und Fleisch decken den Tagesbedarf vollständig.',
-          benefits: 'Bestandteil von Selenoproteinen (Glutathionperoxidase): schützt Zellen vor oxidativem Stress, unterstützt Schilddrüsenhormon-Aktivierung (T4 -> T3) und Spermienqualität.',
-          upperLimit: 'EFSA UL (2023 aktualisiert): max. 255 µg/Tag Gesamt-Selen aus Nahrung und Supplementen.',
-          overdoseRisks: 'Selenose bei chronischer Überdosierung (>300–400 µg/Tag): knoblauchartiger Atemgeruch, brüchige Nägel, Haarausfall, Magen-Darm-Störungen und Nervenschäden.'
+          dose90kg: '1 Tablette Selen (200 µg) mittags (DNA-Leitfaden: 100–200 µg oder 1–2 Paranüsse)',
+          foodAdjust: 'DGE-Basis: 70 µg/Tag; durch GPX1 (AG) & SOD2 (AA) hast du erhöhten Bedarf für dein Entgiftungsenzym GPX1. 1–2 Paranüsse liefern bereits ~100–150 µg.',
+          benefits: 'Zentraler Baustein für dein körpereigenes Entgiftungs- und Antioxidans-Enzym GPX1 (GPX1 AG & SOD2 AA) sowie Schilddrüsenhormon-Aktivierung (T4 -> T3).',
+          upperLimit: 'EFSA UL (2023): max. 255 µg/Tag Gesamt-Selen dauerhaft! Bei 200 µg Supplement keine zusätzlichen Paranüsse essen.',
+          overdoseRisks: 'Selenose bei chronischer Überdosierung (>300–400 µg/Tag): knoblauchartiger Atemgeruch, brüchige Nägel, Haarausfall und Magen-Darm-Störungen.',
+          foods: [
+            { name: 'Paranüsse (1 Nuss ≈ 5 g ≈ 95 µg)', per100g: 1900 },
+            { name: 'Thunfisch', per100g: 90 },
+            { name: 'Sardinen', per100g: 52 },
+            { name: 'Lachs', per100g: 40 },
+            { name: 'Hering', per100g: 45 },
+            { name: 'Hühnerei (ganz)', per100g: 31 },
+            { name: 'Hähnchenbrust', per100g: 24 },
+            { name: 'Rindfleisch', per100g: 22 },
+            { name: 'Haferflocken', per100g: 10 },
+            { name: 'Steinpilze', per100g: 18 }
+          ]
         },
         {
           id: 'kalium',
           group: 'essential',
-          name: '10. Kalium (über Nahrung / Citrat)',
+          isDna: false,
+          name: '10. Kalium (über Nahrung / Elektrolyte)',
           dailyDose: 4000,
           weeklyTarget: 28000,
           unit: 'mg',
-          dose90kg: '4.000 mg / Tag (primär über Lebensmittel)',
-          foodAdjust: 'DGE-Schätzwert: 4.000 mg/Tag. Wenn du viel Kartoffeln, Bananen, Spinat, Avocado, Hülsenfrüchte und Tomaten isst, erreichst du den Wert natürlich – Supplemente sind meist auf 200–400 mg begrenzt.',
-          benefits: 'Gegenspieler zu Natrium: reguliert Blutdruck, Flüssigkeitshaushalt, Herzrhythmus und elektrische Reizweiterleitung in Muskel- und Nervenzellen.',
-          upperLimit: 'Kein fester Lebensmittel-UL bei gesunden Nieren, aber hochdosierte Kalium-Tabletten (>500–1.000 mg auf einmal) sind ohne ärztliche Kontrolle riskant.',
-          overdoseRisks: 'Hyperkaliämie durch zu hohe Supplement-Dosen oder bei Nierenschwäche verursacht Magenreizungen, Muskellähmungen und lebensgefährliche Herzrhythmusstörungen.'
+          dose90kg: '4.000 mg / Tag (primär über Lebensmittel & abends nach Alkohol mit Elektrolyten)',
+          foodAdjust: 'DGE-Schätzwert: 4.000 mg/Tag. Wegen ACE (GG) & AGTR1 (AC) ist ein hohes Kalium-zu-Natrium-Verhältnis besonders wertvoll für deinen Blutdruck.',
+          benefits: 'Gegenspieler zu Natrium: reguliert Blutdruck (ACE GG), Flüssigkeitshaushalt, Herzrhythmus und elektrische Reizweiterleitung in Muskel- und Nervenzellen.',
+          upperLimit: 'Kein fester Lebensmittel-UL bei gesunden Nieren, aber hochdosierte Kalium-Tabletten (>500–1.000 mg auf einmal) ohne ärztliche Kontrolle meiden.',
+          overdoseRisks: 'Hyperkaliämie durch zu hohe Supplement-Dosen verursacht Magenreizungen und Herzrhythmusstörungen.',
+          foods: [
+            { name: 'Weiße Bohnen / Linsen (gekocht)', per100g: 560 },
+            { name: 'Spinat (gekocht)', per100g: 550 },
+            { name: 'Avocado', per100g: 485 },
+            { name: 'Kartoffeln (gekocht)', per100g: 420 },
+            { name: 'Süßkartoffel', per100g: 475 },
+            { name: 'Lachs', per100g: 490 },
+            { name: 'Banane', per100g: 360 },
+            { name: 'Tomatenmark', per100g: 1010 },
+            { name: 'Brokkoli', per100g: 315 },
+            { name: 'Skyr / Naturjoghurt', per100g: 155 }
+          ]
         },
         {
           id: 'calcium',
           group: 'essential',
-          name: '11. Calcium (Citrat / Carbonat)',
+          isDna: false,
+          name: '11. Calcium (über Milchprodukte / Mineralwasser)',
           dailyDose: 1000,
           weeklyTarget: 7000,
           unit: 'mg',
-          dose90kg: '1.000 mg / Tag (Gesamtbedarf)',
-          foodAdjust: 'DGE-Referenz: 1.000 mg/Tag. Wenn du täglich Skyr, Quark, Käse, Milch oder calciumreiches Mineralwasser (>300 mg Ca/L) konsumierst, brauchst du 0 mg als Supplement.',
+          dose90kg: '1.000 mg / Tag (Laktose MCM6/LCT AG problemlos verträglich)',
+          foodAdjust: 'DGE-Referenz: 1.000 mg/Tag. Da du Laktose genetisch problemlos verträgst, decken Skyr, Quark, Käse und calciumreiches Mineralwasser den Bedarf meist komplett.',
           benefits: 'Hauptbaustein für Knochen und Zähne, notwendig für Muskelkontraktion, Blutgerinnung und intrazelluläre Signalübertragung.',
           upperLimit: 'EFSA UL: max. 2.500 mg/Tag Gesamtzufuhr aus Nahrung und Nahrungsergänzung.',
-          overdoseRisks: 'Dauerhaft >2.500 mg/Tag erhöht das Risiko für Nierensteine, Verstopfung, hemmt die Aufnahme von Eisen und Zink und wird mit Gefäßverkalkung in Verbindung gebracht.'
+          overdoseRisks: 'Dauerhaft >2.500 mg/Tag erhöht das Risiko für Nierensteine und hemmt die Aufnahme von Eisen und Zink.',
+          foods: [
+            { name: 'Emmentaler / Gouda', per100g: 950 },
+            { name: 'Mozzarella', per100g: 505 },
+            { name: 'Skyr / Naturjoghurt', per100g: 120 },
+            { name: 'Magerquark', per100g: 95 },
+            { name: 'Milch (1,5 % / 3,5 %)', per100g: 120 },
+            { name: 'Grünkohl', per100g: 210 },
+            { name: 'Rucola', per100g: 160 },
+            { name: 'Brokkoli', per100g: 58 },
+            { name: 'Mandeln', per100g: 265 },
+            { name: 'Sardinen (mit Gräten)', per100g: 380 }
+          ]
         },
         {
           id: 'vit_a',
           group: 'essential',
+          isDna: false,
           name: '12. Vitamin A (Retinol / Beta-Carotin)',
           dailyDose: 850,
           weeklyTarget: 5950,
           unit: 'µg',
           dose90kg: '850 µg Retinol-Äquivalent (RAE) / Tag',
-          foodAdjust: 'DGE-Referenz für Männer: 850 µg RAE/Tag. Durch Eier, Milchprodukte, Karotten, Süßkartoffeln und Spinat (Beta-Carotin) fast immer vollständig über die Nahrung gedeckt.',
+          foodAdjust: 'Wegen BCMO1 (AT) wird pflanzliches Beta-Carotin etwas langsamer umgewandelt – kombiniere Karotten/Süßkartoffeln immer mit Öl und iss regelmäßig ganze Eier.',
           benefits: 'Wichtig für Sehkraft (Dämmerungssehen), Schleimhautbarriere in Atemwegen und Darm, Immunfunktion und Zellwachstum.',
-          upperLimit: 'EFSA UL für vorgeformtes Retinol: max. 3.000 µg (10.000 IE) / Tag (Beta-Carotin aus Gemüse wird bedarfsgerecht umgewandelt).',
-          overdoseRisks: 'Fettlöslich – speichert sich in der Leber: Chronisch >3.000 µg Retinol/Tag führt zu Kopfschmerzen, trockener Haut, Haarausfall, Leberschäden und verringerter Knochendichte.'
+          upperLimit: 'EFSA UL für vorgeformtes Retinol: max. 3.000 µg (10.000 IE) / Tag.',
+          overdoseRisks: 'Fettlöslich – speichert sich in der Leber: Chronisch >3.000 µg Retinol/Tag führt zu Kopfschmerzen, trockener Haut und Leberbelastung.',
+          foods: [
+            { name: 'Süßkartoffel (gegart, RAE)', per100g: 960 },
+            { name: 'Karotten (gegart, RAE)', per100g: 850 },
+            { name: 'Spinat (gekocht, RAE)', per100g: 520 },
+            { name: 'Grünkohl (RAE)', per100g: 500 },
+            { name: 'Rote Paprika (RAE)', per100g: 160 },
+            { name: 'Hühnerei (ganz, Retinol)', per100g: 160 },
+            { name: 'Butter / Weidebutter', per100g: 680 },
+            { name: 'Gouda / Hartkäse', per100g: 265 },
+            { name: 'Feldsalat (RAE)', per100g: 350 },
+            { name: 'Lachs', per100g: 50 }
+          ]
         },
         {
           id: 'vit_e',
           group: 'essential',
+          isDna: false,
           name: '13. Vitamin E (Tocopherole)',
           dailyDose: 14,
           weeklyTarget: 98,
           unit: 'mg',
           dose90kg: '14 mg alpha-Tocopherol-Äquivalent / Tag',
-          foodAdjust: 'DGE-Schätzwert für Männer: 14 mg/Tag. Bereits 1 EL Weizenkeim-/Sonnenblumenöl, 30 g Mandeln/Haselnüsse oder Avocados decken den Tagesbedarf komplett.',
+          foodAdjust: 'DGE-Schätzwert für Männer: 14 mg/Tag. Bereits 2–3 EL natives Olivenöl oder 30 g Mandeln/Sonnenblumenkerne decken den Tagesbedarf komplett.',
           benefits: 'Wichtigstes fettlösliches Antioxidans in Zellmembranen: schützt ungesättigte Fettsäuren (wie Omega-3) vor Lipidperoxidation.',
-          upperLimit: 'EFSA UL: max. 300 mg / Tag (NIH UL: 1.000 mg/Tag). Hochdosierte Megadosen vermeiden.',
-          overdoseRisks: 'Dauerhafte Hochdosen (>300–400 mg/Tag) hemmen die Vitamin-K-abhängige Blutgerinnung (erhöhtes Blutungsrisiko) und zeigten in Interventionsstudien keinen Gesundheitsvorteil.'
+          upperLimit: 'EFSA UL: max. 300 mg / Tag (NIH UL: 1.000 mg/Tag).',
+          overdoseRisks: 'Dauerhafte Hochdosen (>300–400 mg/Tag) hemmen die Vitamin-K-abhängige Blutgerinnung.',
+          foods: [
+            { name: 'Sonnenblumenkerne', per100g: 35.0 },
+            { name: 'Mandeln', per100g: 25.6 },
+            { name: 'Haselnüsse', per100g: 15.0 },
+            { name: 'Natives Olivenöl Extra', per100g: 14.3 },
+            { name: 'Rapsöl', per100g: 17.5 },
+            { name: 'Erdnüsse', per100g: 8.3 },
+            { name: 'Avocado', per100g: 2.1 },
+            { name: 'Spinat (gekocht)', per100g: 2.1 },
+            { name: 'Lachs', per100g: 2.0 },
+            { name: 'Hühnerei (ganz)', per100g: 1.1 }
+          ]
         },
 
-        // --- 15 TREND-NEMS ---
+        // --- TREND-NEMS INKL. NEUER DNA-SPEZIFISCHER SUPPLEMENTS (18) ---
         {
-          id: 'kreatin',
+          id: 'ltyrosin',
           group: 'trend',
-          name: '1. Kreatin Monohydrat (Creapure)',
-          dailyDose: 9,
-          weeklyTarget: 63,
-          unit: 'g',
-          dose90kg: '9 g / Tag (0,1 g/kg Körpergewicht bei 90 kg; Basis 5–9 g)',
-          foodAdjust: '1 kg rohes Rindfleisch oder Lachs enthält ca. 4–5 g Kreatin. Da beim Braten ein Teil zerfällt und kaum jemand täglich 1–2 kg Fleisch isst, ist eine Supplementierung selbst für Fleischesser sinnvoll.',
-          benefits: 'Das am besten untersuchte Sport-Supplement (ISSN Position Stand): füllt Phosphokreatin-Speicher in Muskel & Gehirn auf, steigert Maximalkraft, Sprintleistung, Zellhydratation und kognitive Leistung bei Schlafmangel (Rae et al.).',
-          upperLimit: 'Kein toxischer UL bei gesunden Nieren; dauerhaft 5–10 g/Tag gelten in Langzeitstudien über Jahre als sicher. Ladephase (20 g/Tag) ist unnötig.',
-          overdoseRisks: 'Einzeldosen >10 g auf einmal können osmotisch zu Magengrummeln, Blähungen oder leichtem Durchfall führen; zudem steigt der Kreatinin-Wert im Blut harmlos an (kein Nierenschaden, Arzt informieren).'
-        },
-        {
-          id: 'omega3_trend',
-          group: 'trend',
-          name: '2. Omega-3 (EPA / DHA Fisch- oder Algenöl)',
-          dailyDose: 1750,
-          weeklyTarget: 12250,
+          isDna: true,
+          dnaTiming: '1. Morgens 30–45 Min. vor Lernen (nüchtern)',
+          name: '1. L-Tyrosin (Fokus-Aminosäure)',
+          dailyDose: 650,
+          weeklyTarget: 3250,
           unit: 'mg',
-          dose90kg: '1.500–2.000 mg kombiniertes EPA + DHA / Tag (zu Mahlzeit)',
-          foodAdjust: 'Wenn du 2–3x pro Woche fetten Kaltwasserfisch (Lachs, Makrele, Hering, Sardinen – je 150 g) isst, deckst du den Bedarf natürlich und brauchst kein Supplement.',
-          benefits: 'Senkt Triglyceride, wirkt entzündungshemmend, unterstützt Herz-Kreislauf-Gesundheit, Gehirnstruktur (DHA) und Regeneration nach hartem Kraft- und Ausdauertraining.',
-          upperLimit: 'EFSA betrachtet bis zu 5.000 mg (5 g) EPA + DHA pro Tag aus Supplementen für Erwachsene als sicher.',
-          overdoseRisks: 'Dosen >3.000–5.000 mg/Tag können die Blutgerinnung verlangsamen (erhöhte Blutungsneigung), bei Vorbelastung Vorhofflimmern begünstigen und bei oxidiertem Öl zu fischigem Aufstoßen führen.'
-        },
-        {
-          id: 'ashwagandha',
-          group: 'trend',
-          name: '3. Ashwagandha (KSM-66 Wurzelextrakt)',
-          dailyDose: 450,
-          weeklyTarget: 3150,
-          unit: 'mg',
-          dose90kg: '300–600 mg / Tag (standardisiert auf 5 % Withanolide)',
-          foodAdjust: 'Kommt in der normalen Ernährung nicht vor. Zyklische Einnahme empfohlen (z. B. 8 Wochen Einnahme, 2–4 Wochen Pause, besonders in Prüfungsphasen).',
-          benefits: 'Adaptogen: senkt nachweislich den Serum-Cortisolspiegel um 15–27 % (Chandrasekhar et al.), reduziert wahrgenommenen Stress, verbessert Schlafqualität und leicht die Kraftregeneration.',
-          upperLimit: 'Kein offizieller EFSA-UL; klinische Studien nutzen maximal 600–1.000 mg/Tag über 8–12 Wochen. Bei Schilddrüsen- oder Lebererkrankungen meiden.',
-          overdoseRisks: 'Zu hohe Dosen (>1.000 mg/Tag) oder Dauergebrauch können Magen-Darm-Beschwerden, emotionale Abstumpfung (Anhedonie), Schilddrüsenhormon-Anstieg und in seltenen Fällen Leberschäden auslösen.'
+          dose90kg: '1 Kapsel (650 mg; Bereich 500–1.000 mg) 30–45 Min. vor Lernen nüchtern (5 Tage/Woche)',
+          foodAdjust: 'Nüchtern mit Wasser nehmen, da Eiweiß aus dem Frühstück um die Blut-Hirn-Schranke konkurriert. Am Wochenende pausieren, um Rezeptor-Sensitivität zu erhalten.',
+          benefits: 'Direkte Vorstufe für Dopamin und Noradrenalin; kompensiert die geringere D2-Rezeptordichte (DRD2 AG) vor anspruchsvollen Lernblöcken.',
+          upperLimit: 'Übliche Fokus-Dosis: 500–1.000 mg an Lerntagen (4–5x/Woche). Bei Schilddrüsen- oder Psychopharmaka-Medikation ärztlich abklären.',
+          overdoseRisks: 'Zu hohe Dosen (>1.500–2.000 mg) oder späte Einnahme können Unruhe, Herzklopfen, Kopfschmerzen und Einschlafprobleme auslösen.',
+          foods: [
+            { name: 'Parmesan / Hartkäse', per100g: 1990 },
+            { name: 'Hähnchenbrust', per100g: 1050 },
+            { name: 'Rindfleisch (mager)', per100g: 980 },
+            { name: 'Lachs', per100g: 890 },
+            { name: 'Kürbiskerne', per100g: 1020 },
+            { name: 'Erdnüsse', per100g: 1050 },
+            { name: 'Hühnerei (ganz)', per100g: 510 },
+            { name: 'Magerquark / Skyr', per100g: 580 },
+            { name: 'Haferflocken', per100g: 560 },
+            { name: 'Sojabohnen / Tofu', per100g: 620 }
+          ]
         },
         {
           id: 'theanin',
           group: 'trend',
-          name: '4. L-Theanin (Grüntee-Aminosäure)',
-          dailyDose: 150,
-          weeklyTarget: 1050,
+          isDna: true,
+          dnaTiming: '1. Morgens mit Espresso/Grüntee (bis 13:30 Uhr)',
+          name: '2. L-Theanin (Grüntee-Aminosäure)',
+          dailyDose: 200,
+          weeklyTarget: 1400,
           unit: 'mg',
-          dose90kg: '100–200 mg / Tag (oft 2:1 kombiniert mit Koffein)',
-          foodAdjust: '1 Tasse hochwertiger grüner Tee (Matcha/Sencha) enthält ca. 20–40 mg L-Theanin. Wenn du 3–4 Tassen Grüntee trinkst, brauchst du entsprechend weniger Kapseln.',
-          benefits: 'Fördert Alpha-Gehirnwellen (entspannte Wachheit ohne Müdigkeit), glättet Koffein-Nervosität und verbessert die fokussierte Aufmerksamkeit beim Lernen (Owen et al.).',
-          upperLimit: 'FDA GRAS-Status bis 250 mg pro Portion bzw. max. 1.200 mg/Tag; 100–400 mg/Tag sind in Studien bestens verträglich.',
-          overdoseRisks: 'Sehr geringe Nebenwirkungsrate; extrem hohe Dosen (>800–1.000 mg) können leichte Kopfschmerzen, Benommenheit oder milden Blutdruckabfall verursachen.'
+          dose90kg: '1 Kapsel (200 mg; Bereich 100–200 mg) + kleiner Espresso oder Grüntee (nur bis 13:30 Uhr)',
+          foodAdjust: '1 Tasse hochwertiger Grüntee (Sencha/Matcha) liefert ca. 25–40 mg L-Theanin. Wegen ADORA2A (CT/CT) Koffein stets mit L-Theanin abpuffern und nach 13:30 Uhr meiden.',
+          benefits: 'Fördert ruhige Alpha-Gehirnwellen, macht Dopamin-Rezeptoren empfindlicher und fängt die ADORA2A-typische Koffein-Unruhe zuverlässig ab.',
+          upperLimit: 'FDA GRAS-Status bis 250 mg pro Portion bzw. max. 1.200 mg/Tag; 100–400 mg/Tag sind bestens verträglich.',
+          overdoseRisks: 'Sehr geringe Nebenwirkungsrate; extrem hohe Dosen (>800–1.000 mg) können leichte Benommenheit verursachen.',
+          foods: [
+            { name: 'Matcha-Pulver (Grüntee)', per100g: 1800 },
+            { name: 'Gyokuro / Sencha Grüntee (Blätter)', per100g: 1200 },
+            { name: 'Grüner Tee aufgebrüht (100 ml)', per100g: 15 },
+            { name: 'Weißer Tee aufgebrüht (100 ml)', per100g: 12 },
+            { name: 'Oolong Tee aufgebrüht (100 ml)', per100g: 10 },
+            { name: 'Schwarzer Tee aufgebrüht (100 ml)', per100g: 8 },
+            { name: 'Maronenröhrling (Pilz)', per100g: 5 },
+            { name: 'Kombucha (Grüntee-Basis)', per100g: 6 },
+            { name: 'Matcha Latte (250 ml ≈ 2 g Matcha)', per100g: 14 },
+            { name: 'Cold Brew Grüntee (100 ml)', per100g: 18 }
+          ]
+        },
+        {
+          id: 'omega3_trend',
+          group: 'trend',
+          isDna: true,
+          dnaTiming: '2. Mittags zur Hauptmahlzeit (mit Fett)',
+          name: '3. Omega-3 (EPA / DHA Fisch- oder Algenöl)',
+          dailyDose: 2000,
+          weeklyTarget: 14000,
+          unit: 'mg',
+          dose90kg: '2 Kapseln Omega-3 = 2.000 mg Fischöl / Tag zur Hauptmahlzeit (an fischfreien Tagen)',
+          foodAdjust: 'Wegen FADS1 (CT) / FADS2 (AG) wird pflanzliches ALA kaum in EPA/DHA umgewandelt. Wenn du 2x/Woche 150–200 g Lachs, Makrele, Hering oder Sardinen isst, brauchst du an diesen Tagen keine Kapseln.',
+          benefits: 'Hält Nervenzellmembranen elastisch für optimale Dopamin-Signalübertragung (DRD2 AG), schützt Gefäße (9p21.3) und senkt Triglyceride (GCKR CT).',
+          upperLimit: 'EFSA betrachtet bis zu 5.000 mg (5 g) EPA + DHA pro Tag aus Supplementen für Erwachsene als sicher.',
+          overdoseRisks: 'Dosen >3.000–5.000 mg/Tag können die Blutgerinnung verlangsamen und bei oxidiertem Öl zu fischigem Aufstoßen führen.',
+          foods: [
+            { name: 'Makrele (frisch/gegart)', per100g: 2600 },
+            { name: 'Lachs (Atlantik)', per100g: 2200 },
+            { name: 'Hering (Atlantik)', per100g: 2000 },
+            { name: 'Sardinen', per100g: 1500 },
+            { name: 'Forelle (Regenbogen)', per100g: 950 },
+            { name: 'Thunfisch (frisch)', per100g: 320 },
+            { name: 'Garnelen', per100g: 280 },
+            { name: 'Hühnerei (Omega-3 / Weide)', per100g: 180 },
+            { name: 'Walnüsse (ALA ~10 % Umwandlung)', per100g: 900 },
+            { name: 'Chiasamen (ALA ~10 % Umwandlung)', per100g: 1750 }
+          ]
+        },
+        {
+          id: 'naturdao',
+          group: 'trend',
+          isDna: true,
+          dnaTiming: '4. Sonderfall: 15–20 Min. vor Alkohol / Histamin',
+          name: '4. NATURDAO / DAOSIN (DAO-Enzym)',
+          dailyDose: 1,
+          weeklyTarget: 2,
+          unit: 'Tabletten',
+          dose90kg: '1–2 Tabletten 15–20 Min. vor dem ersten Glas Alkohol oder histaminreicher Mahlzeit (+ 500 mg Vit. C)',
+          foodAdjust: 'Kein Nahrungsbestandteil. Unterstützt gezielt deinen genetisch reduzierten Histaminabbau im Darm (AOC1/DAO CT + GT) bei geselligen Abenden oder Käse/Wurst.',
+          benefits: 'Baut Nahrungs- und Getränke-Histamin direkt im Dünndarm ab, bevor es ins Blut gelangt – beugt Hitzegefühl, Hautjucken und Histamin-Kopfschmerzen (PHACTR1 GG, LRP1 TT) vor.',
+          upperLimit: 'Bedarfsorientierte Einnahme vor Alkohol oder histaminreichen Speisen (1–2 Tabletten); wirkt lokal im Darm und wird nicht resorbiert.',
+          overdoseRisks: 'Sehr gut verträglich, da das Enzym im Verdauungstrakt verbleibt; ersetzt jedoch kein Maßhalten bei Alkohol (ADH1C TT & PNPLA3 CG).',
+          foods: [
+            { name: 'Wodka / Gin + Soda & Gurke (histaminarm)', per100g: 0 },
+            { name: 'Junger trockener Riesling / Pinot Grigio', per100g: 0 },
+            { name: 'Frisches Geflügel / Rind (histaminarm)', per100g: 0 },
+            { name: 'Frischer Fisch (sofort zubereitet)', per100g: 0 },
+            { name: 'Junger Gouda / Frischkäse / Skyr', per100g: 0 },
+            { name: 'Zucchini, Gurke, Karotte, Kartoffel', per100g: 0 },
+            { name: 'Heidelbeeren & Äpfel', per100g: 0 },
+            { name: 'Haferflocken & Reis', per100g: 0 },
+            { name: 'Kräutertee & stilles Mineralwasser', per100g: 0 },
+            { name: 'Frische Eier', per100g: 0 }
+          ]
         },
         {
           id: 'coq10',
           group: 'trend',
+          isDna: true,
+          dnaTiming: 'Optional: Morgens zur Mahlzeit mit Fett',
           name: '5. Coenzym Q10 (Ubiquinol)',
-          dailyDose: 150,
-          weeklyTarget: 1050,
+          dailyDose: 100,
+          weeklyTarget: 700,
           unit: 'mg',
-          dose90kg: '100–200 mg / Tag (zu einer fetthaltigen Mahlzeit)',
-          foodAdjust: 'Mit 25 Jahren produziert dein Körper noch viel eigenes Q10; Innereien (Herz), Rindfleisch und fetter Fisch liefern kleine Mengen. Sinnvoll bei intensivem Ausdauersport oder hoher Belastung.',
-          benefits: 'Zentraler Elektronenüberträger in der mitochondrialen Atmungskette (ATP-Energieproduktion) und starkes fettlösliches Antioxidans für Herz und Gefäße.',
-          upperLimit: 'Observed Safe Level (OSL) in Studien liegt bei bis zu 1.200 mg/Tag; üblich sind 100–200 mg/Tag.',
-          overdoseRisks: 'Selten bei >300 mg/Tag: leichte Übelkeit, Sodbrennen, Appetitlosigkeit oder Einschlafstörungen bei abendlicher Einnahme.'
+          dose90kg: '100 mg / Tag (optional bei intensivem Sport oder Müdigkeit, morgens mit Fett)',
+          foodAdjust: 'Innereien (Herz), Rindfleisch und fetter Fisch liefern kleine Mengen. Sinnvoll zur Unterstützung deiner Mitochondrien bei hoher Trainingslast (SOD2 AA).',
+          benefits: 'Schützt die Mitochondrien (Zellkraftwerke) direkt vor oxidativem Stress bei körperlicher Belastung (SOD2 AA) und fördert ATP-Energieproduktion.',
+          upperLimit: 'Observed Safe Level (OSL) in Studien liegt bei bis zu 1.200 mg/Tag; im DNA-Leitfaden empfohlen: 100 mg/Tag.',
+          overdoseRisks: 'Selten bei >300 mg/Tag: leichte Übelkeit, Sodbrennen oder Einschlafstörungen bei abendlicher Einnahme.',
+          foods: [
+            { name: 'Rinderherz', per100g: 11.3 },
+            { name: 'Hering (mariniert/frisch)', per100g: 2.7 },
+            { name: 'Rindfleisch (mager)', per100g: 3.1 },
+            { name: 'Hähnchenbrust', per100g: 1.7 },
+            { name: 'Makrele', per100g: 4.3 },
+            { name: 'Erdnüsse', per100g: 2.6 },
+            { name: 'Sesamsamen', per100g: 2.3 },
+            { name: 'Pistazien', per100g: 2.0 },
+            { name: 'Brokkoli', per100g: 0.9 },
+            { name: 'Spinat', per100g: 1.0 }
+          ]
+        },
+        {
+          id: 'kreatin',
+          group: 'trend',
+          isDna: false,
+          name: '6. Kreatin Monohydrat (Creapure)',
+          dailyDose: 9,
+          weeklyTarget: 63,
+          unit: 'g',
+          dose90kg: '9 g / Tag (0,1 g/kg Körpergewicht bei 90 kg; Basis 5–9 g)',
+          foodAdjust: '1 kg rohes Rindfleisch oder Lachs enthält ca. 4–5 g Kreatin. Da beim Braten ein Teil zerfällt, ist tägliche Supplementierung für 90 kg optimal.',
+          benefits: 'Steigert Maximalkraft, Sprintleistung, Zellhydratation und kognitive Energie in Prüfungsphasen und bei Schlafdefizit (ISSN Position Stand).',
+          upperLimit: 'Kein toxischer UL bei gesunden Nieren; dauerhaft 5–10 g/Tag gelten in Langzeitstudien als sicher.',
+          overdoseRisks: 'Einzeldosen >10 g auf einmal können osmotisch zu Magengrummeln oder leichtem Durchfall führen; Kreatinin im Blut steigt harmlos an.',
+          foods: [
+            { name: 'Hering', per100g: 0.85 },
+            { name: 'Rindfleisch (mager)', per100g: 0.45 },
+            { name: 'Lachs', per100g: 0.45 },
+            { name: 'Thunfisch', per100g: 0.40 },
+            { name: 'Schweinefleisch (mager)', per100g: 0.50 },
+            { name: 'Kabeljau / Seelachs', per100g: 0.30 },
+            { name: 'Hähnchenbrust', per100g: 0.35 },
+            { name: 'Milch (100 ml)', per100g: 0.01 },
+            { name: 'Preiselbeeren', per100g: 0.01 },
+            { name: 'Hartkäse (Spuren)', per100g: 0.02 }
+          ]
+        },
+        {
+          id: 'ashwagandha',
+          group: 'trend',
+          isDna: false,
+          name: '7. Ashwagandha (KSM-66 Wurzelextrakt)',
+          dailyDose: 450,
+          weeklyTarget: 3150,
+          unit: 'mg',
+          dose90kg: '300–600 mg / Tag (standardisiert auf 5 % Withanolide, zyklisch 8 Wo. an / 2 Wo. Pause)',
+          foodAdjust: 'Kommt in der normalen Ernährung nicht vor. Zyklische Einnahme besonders in Prüfungsphasen.',
+          benefits: 'Senkt nachweislich den Serum-Cortisolspiegel um 15–27 % (Chandrasekhar et al.), reduziert Stress und verbessert Schlafqualität.',
+          upperLimit: 'Kein offizieller EFSA-UL; maximal 600–1.000 mg/Tag über 8–12 Wochen. Bei Schilddrüsen- oder Lebererkrankungen meiden.',
+          overdoseRisks: 'Zu hohe Dosen (>1.000 mg/Tag) oder Dauergebrauch können Magen-Darm-Beschwerden oder emotionale Abstumpfung auslösen.',
+          foods: [
+            { name: 'Ashwagandha Wurzelpulver (1 TL ≈ 3 g)', per100g: 5000 },
+            { name: 'Kamillentee (100 ml, beruhigend)', per100g: 0 },
+            { name: 'Lavendeltee (100 ml)', per100g: 0 },
+            { name: 'Melissentee (100 ml)', per100g: 0 },
+            { name: 'Dunkle Schokolade 85 % (Stress-Puffer)', per100g: 0 },
+            { name: 'Haferflocken (Serotonin-Vorstufe)', per100g: 0 },
+            { name: 'Kürbiskerne (Tryptophan)', per100g: 0 },
+            { name: 'Sauerkirschen (Melatonin-Quelle)', per100g: 0 },
+            { name: 'Walnüsse', per100g: 0 },
+            { name: 'Skyr / Magerquark', per100g: 0 }
+          ]
         },
         {
           id: 'berberin',
           group: 'trend',
-          name: '6. Berberin HCl',
+          isDna: false,
+          name: '8. Berberin HCl',
           dailyDose: 1000,
           weeklyTarget: 7000,
           unit: 'mg',
           dose90kg: '500 mg, 1–2x täglich (direkt vor kohlenhydratreichen Mahlzeiten)',
-          foodAdjust: 'Pflanzenalkaloid, das nicht in normalen Lebensmitteln vorkommt. Wenn du bereits durch Sport, 16:8-Fasten und Vollwertkost exzellente Blutzuckerwerte hast, ist es meist unnötig.',
-          benefits: 'Aktiviert AMPK („metabolischer Hauptschalter“), verbessert Insulinsensitivität, senkt Nüchternblutzucker und LDL-Cholesterin vergleichbar mit milden Stoffwechsel-Interventionen (Yin et al.).',
-          upperLimit: 'Max. 1.500 mg/Tag (aufgeteilt auf 3x 500 mg), zeitlich begrenzt (8–12 Wochen). Hemmt CYP450-Leberenzyme (Wechselwirkungen mit Medikamenten!).',
-          overdoseRisks: 'Dosen >1.500 mg/Tag verursachen häufig Bauchkrämpfe, Durchfall, Verstopfung, Blähungen und können zu Unterzuckerung (Hypoglykämie) oder Blutdruckabfall führen.'
+          foodAdjust: 'Kein Nahrungsbestandteil. Da deine Blutzucker-Basis genetisch günstig ist (TCF7L2 CC), nur kurweise bei Bedarf einsetzen.',
+          benefits: 'Aktiviert AMPK, verbessert Insulinsensitivität und senkt Triglyceride (GCKR CT).',
+          upperLimit: 'Max. 1.500 mg/Tag, zeitlich begrenzt (8–12 Wochen). Hemmt CYP450-Leberenzyme (Wechselwirkungen!).',
+          overdoseRisks: 'Dosen >1.500 mg/Tag verursachen häufig Bauchkrämpfe, Durchfall, Blähungen oder Unterzuckerung.',
+          foods: [
+            { name: 'Berberitzen (getrocknet)', per100g: 1200 },
+            { name: 'Zimt (Ceylon, Blutzucker-Support)', per100g: 0 },
+            { name: 'Apfelessig (15 ml vor Mahlzeit)', per100g: 0 },
+            { name: 'Haferflocken (Beta-Glucane)', per100g: 0 },
+            { name: 'Linsen / Kichererbsen', per100g: 0 },
+            { name: 'Brokkoli', per100g: 0 },
+            { name: 'Heidelbeeren', per100g: 0 },
+            { name: 'Natives Olivenöl Extra', per100g: 0 },
+            { name: 'Chiasamen', per100g: 0 },
+            { name: 'Grüner Tee', per100g: 0 }
+          ]
         },
         {
           id: 'nac',
           group: 'trend',
-          name: '7. N-Acetyl-Cystein (NAC)',
+          isDna: false,
+          name: '9. N-Acetyl-Cystein (NAC)',
           dailyDose: 900,
           weeklyTarget: 6300,
           unit: 'mg',
           dose90kg: '600–1.200 mg / Tag',
-          foodAdjust: 'Cystein steckt in proteinreichen Lebensmitteln (Eier, Geflügel, Quark, Hafer). Bei 160+ g Protein pro Tag ist die Basisversorgung gut; NAC liefert gezielt hochbioverfügbares Cystein.',
-          benefits: 'Vorstufe von Glutathion (dem wichtigsten körpereigenen Antioxidans), schützt Leber und Atemwege (schleimlösend) und unterstützt die Regeneration nach Tabak-/Nikotin-Ausstieg.',
-          upperLimit: 'Übliche Tagesdosis: 600–1.200 mg/Tag (klinisch kurzzeitig bis 2.400 mg/Tag).',
-          overdoseRisks: 'Hohe Dosen (>1.800–2.400 mg/Tag) können Magen-Darm-Reizungen, Sodbrennen, Kopfschmerzen und bei dauerhafter Megadosierung eine Abschwächung nützlicher Trainingssignale bewirken.'
+          foodAdjust: 'Cystein steckt in proteinreichen Lebensmitteln (Eier, Geflügel, Quark, Hafer). Unterstützt den antioxidativen Schutz bei SOD2 AA / GPX1 AG.',
+          benefits: 'Vorstufe von Glutathion (wichtigstes körpereigenes Antioxidans), schützt Leber und Atemwege und unterstützt beim Nikotin-Ausstieg.',
+          upperLimit: 'Übliche Tagesdosis: 600–1.200 mg/Tag.',
+          overdoseRisks: 'Hohe Dosen (>1.800–2.400 mg/Tag) können Magen-Darm-Reizungen, Sodbrennen oder Kopfschmerzen verursachen.',
+          foods: [
+            { name: 'Hähnchenbrust (Cystein-Äquivalent)', per100g: 310 },
+            { name: 'Hühnerei (ganz)', per100g: 290 },
+            { name: 'Rindfleisch (mager)', per100g: 280 },
+            { name: 'Haferflocken', per100g: 410 },
+            { name: 'Sonnenblumenkerne', per100g: 450 },
+            { name: 'Linsen (gekocht)', per100g: 120 },
+            { name: 'Magerquark / Skyr', per100g: 110 },
+            { name: 'Brokkoli (Sulforaphan)', per100g: 40 },
+            { name: 'Knoblauch', per100g: 65 },
+            { name: 'Walnüsse', per100g: 210 }
+          ]
         },
         {
           id: 'tongkat',
           group: 'trend',
-          name: '8. Tongkat Ali (Eurycoma longifolia)',
+          isDna: false,
+          name: '10. Tongkat Ali (Eurycoma longifolia)',
           dailyDose: 300,
           weeklyTarget: 2100,
           unit: 'mg',
-          dose90kg: '200–400 mg / Tag (standardisierter 100:1 / 200:1 Extrakt)',
-          foodAdjust: 'Kein Nahrungsbestandteil. Sollte nur zyklisch (z. B. 5 Tage an / 2 Tage frei oder 8 Wochen an / 2 Wochen Pause) und erst nach Optimierung von Schlaf, Zink und Vitamin D genutzt werden.',
-          benefits: 'Kann bei stressbedingtem Tiefstand durch Senkung von SHBG und Cortisol das freie Testosteron und das subjektive Wohlbefinden moderat unterstützen (Talbott et al.).',
-          upperLimit: 'Kein offizieller EFSA-UL; maximal 400 mg/Tag standardisierter Extrakt von geprüften Herstellern (Schwermetall-Zertifikat wichtig!).',
-          overdoseRisks: 'Zu hohe Dosen (>600 mg/Tag) führen zu Unruhe, Reizbarkeit, Schlafstörungen, erhöhter Körpertemperatur und bei verunreinigten Billigprodukten zu Leberbelastung.'
+          dose90kg: '200–400 mg / Tag (standardisierter Extrakt, zyklisch 5 Tage an / 2 frei)',
+          foodAdjust: 'Kein Nahrungsbestandteil. Nur zyklisch und erst nach Optimierung von Schlaf, Zink und Vitamin D nutzen.',
+          benefits: 'Kann bei stressbedingtem Tiefstand durch Senkung von SHBG und Cortisol das freie Testosteron moderat unterstützen.',
+          upperLimit: 'Maximal 400 mg/Tag standardisierter Extrakt von laborgeprüften Herstellern.',
+          overdoseRisks: 'Zu hohe Dosen (>600 mg/Tag) führen zu Unruhe, Reizbarkeit und Schlafstörungen.',
+          foods: [
+            { name: 'Kürbiskerne (Zink & Phytosterole)', per100g: 0 },
+            { name: 'Hühnereier (Cholesterin & Cholin)', per100g: 0 },
+            { name: 'Rindfleisch (Zink & B-Vitamine)', per100g: 0 },
+            { name: 'Lachs (Vitamin D & Omega-3)', per100g: 0 },
+            { name: 'Paranüsse (Selen)', per100g: 0 },
+            { name: 'Granatapfel (Polyphenole)', per100g: 0 },
+            { name: 'Ingwer', per100g: 0 },
+            { name: 'Natives Olivenöl Extra', per100g: 0 },
+            { name: 'Spinat (Magnesium & Nitrat)', per100g: 0 },
+            { name: 'Haferflocken', per100g: 0 }
+          ]
         },
         {
           id: 'fadogia',
           group: 'trend',
-          name: '9. Fadogia Agrestis',
+          isDna: false,
+          name: '11. Fadogia Agrestis',
           dailyDose: 450,
           weeklyTarget: 3150,
           unit: 'mg',
-          dose90kg: '300–600 mg / Tag (streng zyklisch, max. 4–6 Wochen)',
-          foodAdjust: 'Kein Nahrungsbestandteil. Wissenschaftliche Humanstudien sind bisher sehr begrenzt – nur mit großer Vorsicht und Pausen verwenden.',
-          benefits: 'Wird im Fitness-Trend zur Stimulierung des luteinisierenden Hormons (LH) diskutiert; bisher überwiegend Tierdaten (Yakubu et al.) und anekdotische Berichte.',
-          upperLimit: 'Keine etablierte Sicherheits-Obergrenze beim Menschen; maximal 600 mg/Tag für 4 Wochen mit anschließender 4-wöchiger Pause.',
-          overdoseRisks: 'Tierstudien zeigen bei hohen Dosen deutliche Hinweise auf Leber- und Nierentoxizität sowie oxidativen Stress im Hodengewebe – niemals dauerhaft oder hochdosiert einnehmen!'
+          dose90kg: '300–600 mg / Tag (streng zyklisch, max. 4 Wochen + 4 Wochen Pause)',
+          foodAdjust: 'Kein Nahrungsbestandteil. Wissenschaftliche Humanstudien sind begrenzt – nur mit großer Vorsicht und Pausen verwenden.',
+          benefits: 'Wird zur Stimulierung des luteinisierenden Hormons (LH) diskutiert; überwiegend Tierdaten.',
+          upperLimit: 'Maximal 600 mg/Tag für max. 4 Wochen mit anschließender 4-wöchiger Pause.',
+          overdoseRisks: 'Tierstudien zeigen bei hohen Dosen Hinweise auf Leber- und Nierentoxizität – niemals dauerhaft einnehmen!',
+          foods: [
+            { name: 'Keine Lebensmittel-Quelle (Pflanzenextrakt)', per100g: 0 },
+            { name: 'Brokkoli (Leber-Support Sulforaphan)', per100g: 0 },
+            { name: 'Rucola & Bitterstoffe', per100g: 0 },
+            { name: 'Heidelbeeren (SOD2-Zellschutz)', per100g: 0 },
+            { name: 'Hühnereier', per100g: 0 },
+            { name: 'Rindfleisch', per100g: 0 },
+            { name: 'Lachs', per100g: 0 },
+            { name: 'Kürbiskerne', per100g: 0 },
+            { name: 'Haferflocken', per100g: 0 },
+            { name: 'Grüner Tee', per100g: 0 }
+          ]
         },
         {
           id: 'lionsmane',
           group: 'trend',
-          name: '10. Lion’s Mane (Igelstachelbart-Pilz)',
+          isDna: false,
+          name: '12. Lion’s Mane (Igelstachelbart-Pilz)',
           dailyDose: 750,
           weeklyTarget: 5250,
           unit: 'mg',
           dose90kg: '500–1.000 mg Fruchtkörper-Extrakt / Tag',
-          foodAdjust: 'Speise- und Vitalpilz, der in normaler Kost selten vorkommt. Achte auf Extrakte aus dem Fruchtkörper (mit Beta-Glucanen) statt reinem Myzel auf Getreide.',
-          benefits: 'Enthält Hericenone und Erinacine, die den Nervenwachstumsfaktor (NGF) stimulieren können; kleine Humanstudien zeigen Verbesserungen bei leichter kognitiver Ermüdung und Fokus (Mori et al.).',
+          foodAdjust: 'Speise- und Vitalpilz. Achte auf Extrakte aus dem Fruchtkörper (mit Beta-Glucanen).',
+          benefits: 'Fördert den Nervenwachstumsfaktor (NGF) und unterstützt Fokus bei mentaler Ermüdung (Mori et al.).',
           upperLimit: 'In Humanstudien bis 3.000 mg/Tag gut verträglich; üblich sind 500–1.000 mg/Tag.',
-          overdoseRisks: 'Selten bei hohen Dosen: leichte Verdauungsbeschwerden, Hautjucken (durch NGF-Anstieg) oder allergische Reaktionen bei Pilzallergie.'
+          overdoseRisks: 'Selten: leichte Verdauungsbeschwerden oder Hautjucken.',
+          foods: [
+            { name: 'Frischer Igelstachelbart-Pilz (10:1 Äquiv.)', per100g: 10000 },
+            { name: 'Shiitake-Pilze (Beta-Glucane)', per100g: 500 },
+            { name: 'Austernpilze', per100g: 400 },
+            { name: 'Steinpilze', per100g: 450 },
+            { name: 'Champignons', per100g: 250 },
+            { name: 'Pfifferlinge', per100g: 300 },
+            { name: 'Heidelbeeren (BDNF-Support)', per100g: 150 },
+            { name: 'Walnüsse', per100g: 200 },
+            { name: 'Grüner Tee', per100g: 100 },
+            { name: 'Lachs', per100g: 200 }
+          ]
         },
         {
           id: 'rhodiola',
           group: 'trend',
-          name: '11. Rhodiola Rosea (Rosenwurz)',
+          isDna: false,
+          name: '13. Rhodiola Rosea (Rosenwurz)',
           dailyDose: 300,
           weeklyTarget: 2100,
           unit: 'mg',
           dose90kg: '200–400 mg / Tag (3 % Rosavine / 1 % Salidrosid, morgens)',
-          foodAdjust: 'Kein Nahrungsbestandteil. Ideal akut in Klausurenphasen oder bei mentaler Erschöpfung (morgens oder mittags einnehmen, nicht abends).',
-          benefits: 'Adaptogen gegen geistige Ermüdung: verbessert Stressresistenz, Konzentration und Ausdauergefühl bei hoher mentaler Last (Olsson et al.).',
-          upperLimit: 'Max. 600 mg/Tag; zyklische Einnahme (z. B. 6 Wochen Einnahme, 2 Wochen Pause).',
-          overdoseRisks: 'Dosen >600–800 mg oder abendliche Einnahme verursachen innere Unruhe, Schlaflosigkeit, Mundtrockenheit, Schwindel und Reizbarkeit.'
+          foodAdjust: 'Kein Nahrungsbestandteil. Ideal akut in Klausurenphasen (morgens oder mittags einnehmen, nicht abends).',
+          benefits: 'Adaptogen gegen geistige Ermüdung: verbessert Stressresistenz und Konzentration bei hoher mentaler Last.',
+          upperLimit: 'Max. 600 mg/Tag; zyklische Einnahme (6 Wochen an, 2 Wochen Pause).',
+          overdoseRisks: 'Dosen >600–800 mg oder abendliche Einnahme verursachen innere Unruhe und Schlaflosigkeit.',
+          foods: [
+            { name: 'Grüner Tee (morgens)', per100g: 0 },
+            { name: 'Heidelbeeren', per100g: 0 },
+            { name: 'Rote Bete (Durchblutung)', per100g: 0 },
+            { name: 'Dunkle Schokolade (85 %)', per100g: 0 },
+            { name: 'Haferflocken', per100g: 0 },
+            { name: 'Walnüsse', per100g: 0 },
+            { name: 'Lachs', per100g: 0 },
+            { name: 'Hühnereier', per100g: 0 },
+            { name: 'Spinat', per100g: 0 },
+            { name: 'Kurkuma & Ingwer', per100g: 0 }
+          ]
         },
         {
           id: 'kollagen',
           group: 'trend',
-          name: '12. Kollagen-Hydrolysat (Peptide)',
+          isDna: false,
+          name: '14. Kollagen-Hydrolysat (Peptide)',
           dailyDose: 12.5,
           weeklyTarget: 87.5,
           unit: 'g',
-          dose90kg: '10–15 g / Tag (plus 50–100 mg Vitamin C, 45 Min. vor Sport)',
-          foodAdjust: 'Wenn du regelmäßig Knochenbrühe, Gelatine oder Haut/Sehnen von Fleisch isst, nimmst du natürliches Kollagen auf. Bei reinem Muskelfleisch/Whey fehlt oft Glycin und Prolin.',
-          benefits: 'Fördert die Kollagensynthese in Sehnen, Bändern, Knorpeln und Haut (Shaw et al.); schützt Gelenke bei schwerem Kraft- und Lauftraining.',
+          dose90kg: '10–15 g / Tag (plus 50–100 mg Vitamin C, 45 Min. vor Sport – wichtig bei COL5A1 TT!)',
+          foodAdjust: 'Wegen deiner weniger dehnbaren Kollagenstruktur (COL5A1 TT) stärkt Kollagen + Vitamin C vor dem Sport gezielt Sehnen und Bänder.',
+          benefits: 'Fördert die Kollagensynthese in Sehnen, Bändern, Knorpeln und Haut (Shaw et al.); schützt Achillessehne & Schulter.',
           upperLimit: 'Sehr sicher bis 20–30 g/Tag; zählt wegen fehlendem Tryptophan nicht zum primären Muskelaufbau-Proteinziel.',
-          overdoseRisks: 'Sehr hohe Mengen (>30 g/Tag) können leichtes Völlegefühl, Blähungen oder Sodbrennen verursachen.'
+          overdoseRisks: 'Sehr hohe Mengen (>30 g/Tag) können leichtes Völlegefühl verursachen.',
+          foods: [
+            { name: 'Knochenbrühe (konzentriert)', per100g: 8.5 },
+            { name: 'Gelatine-Pulver', per100g: 85.0 },
+            { name: 'Rindfleisch (Schmorfleisch / Sehnenanteil)', per100g: 5.0 },
+            { name: 'Hähnchenkeule mit Haut', per100g: 4.5 },
+            { name: 'Lachs mit Haut', per100g: 4.0 },
+            { name: 'Sardinen (ganz)', per100g: 3.5 },
+            { name: 'Hühnerei (Eihaut / Eiweiß-Prolin)', per100g: 1.5 },
+            { name: 'Magerquark / Skyr (Prolin-Quelle)', per100g: 1.4 },
+            { name: 'Parmesan (Prolin-Quelle)', per100g: 3.8 },
+            { name: 'Sojabohnen (Glycin & Prolin)', per100g: 3.2 }
+          ]
         },
         {
           id: 'citrullin',
           group: 'trend',
-          name: '13. L-Citrullin Malat (2:1)',
+          isDna: false,
+          name: '15. L-Citrullin Malat (2:1)',
           dailyDose: 7,
           weeklyTarget: 49,
           unit: 'g',
-          dose90kg: '6–8 g L-Citrullin Malat (bzw. 4–6 g reines L-Citrullin) 30 Min. vor Training',
-          foodAdjust: 'Wassermelone enthält natürliches Citrullin, allerdings bräuchtest du über 1,5 kg Melone für eine wirksame Trainingsdosis.',
-          benefits: 'Steigert den Stickstoffmonoxid-Spiegel (NO) effektiver als L-Arginin, verbessert Durchblutung („Pump“), Nährstofftransport und reduziert Muskelkater (Pérez-Guisado et al.).',
+          dose90kg: '6–8 g L-Citrullin Malat (4–6 g reines L-Citrullin) 30 Min. vor Training',
+          foodAdjust: 'Wassermelone enthält natürliches Citrullin (~200 mg/100 g); nitratreiches Gemüse (Rucola, Rote Bete) unterstützt zusätzlich dein NOS3 (CT).',
+          benefits: 'Steigert Stickstoffmonoxid (NO), verbessert Durchblutung („Pump“) und reduziert Muskelkater.',
           upperLimit: 'Bis 10 g/Tag in Sportstudien gut verträglich; bei niedrigem Blutdruck vorsichtig dosieren.',
-          overdoseRisks: 'Dosen >10 g auf einmal können Magen-Darm-Beschwerden, Durchfall oder Schwindel durch zu starken Blutdruckabfall auslösen.'
+          overdoseRisks: 'Dosen >10 g auf einmal können Magen-Darm-Beschwerden oder Schwindel auslösen.',
+          foods: [
+            { name: 'Wassermelone (besonders Schalenrand)', per100g: 0.25 },
+            { name: 'Honigmelone', per100g: 0.12 },
+            { name: 'Salatgurke', per100g: 0.08 },
+            { name: 'Zucchini', per100g: 0.06 },
+            { name: 'Kürbis', per100g: 0.07 },
+            { name: 'Rucola (NO-Boost über Nitrat)', per100g: 0.30 },
+            { name: 'Rote Bete (NO-Boost über Nitrat)', per100g: 0.25 },
+            { name: 'Spinat (NO-Boost über Nitrat)', per100g: 0.22 },
+            { name: 'Walnüsse (L-Arginin-Vorstufe)', per100g: 0.20 },
+            { name: 'Kürbiskerne (L-Arginin-Vorstufe)', per100g: 0.35 }
+          ]
         },
         {
           id: 'alphagpc',
           group: 'trend',
-          name: '14. Alpha-GPC (Cholin-Quelle)',
+          isDna: false,
+          name: '16. Alpha-GPC (Cholin-Quelle)',
           dailyDose: 450,
           weeklyTarget: 3150,
           unit: 'mg',
           dose90kg: '300–600 mg vor Deep Work oder intensivem Training',
-          foodAdjust: 'Hühnereier sind die beste natürliche Cholin-Quelle (1 Eigelb ≈ 145 mg Cholin). Wenn du täglich 3–4 ganze Eier isst, ist dein Cholin-Bedarf (550 mg/Tag) bereits gedeckt!',
-          benefits: 'Überwindet leicht die Blut-Hirn-Schranke und erhöht den Neurotransmitter Acetylcholin – unterstützt Fokus, Gedächtnisabruf und neuromuskuläre Explosivkraft.',
+          foodAdjust: 'Hühnereier sind die beste natürliche Cholin-Quelle (1 Eigelb ≈ 145 mg Cholin). Bei 3–4 ganzen Eiern/Tag ist dein Cholin-Bedarf (550 mg/Tag) gedeckt!',
+          benefits: 'Erhöht den Neurotransmitter Acetylcholin – unterstützt Fokus, Gedächtnisabruf und neuromuskuläre Explosivkraft.',
           upperLimit: 'NIH Cholin UL: max. 3.500 mg Gesamt-Cholin/Tag (Alpha-GPC meist max. 600–1.200 mg/Tag).',
-          overdoseRisks: 'Zu viel Cholin/Alpha-GPC (>1.200 mg/Tag) führt zu Kopfschmerzen, Kieferverspannung, Niedergeschlagenheit, Schwitzen, Übelkeit und fischigem Körpergeruch (TMAO-Bildung).'
+          overdoseRisks: 'Zu viel Cholin/Alpha-GPC (>1.200 mg/Tag) führt zu Kopfschmerzen, Kieferverspannung oder Niedergeschlagenheit.',
+          foods: [
+            { name: 'Hühnereigelb (1 Eigelb ≈ 18 g ≈ 145 mg)', per100g: 820 },
+            { name: 'Hühnerei (ganz)', per100g: 290 },
+            { name: 'Rinderleber', per100g: 425 },
+            { name: 'Rindfleisch (mager)', per100g: 115 },
+            { name: 'Lachs', per100g: 95 },
+            { name: 'Hähnchenbrust', per100g: 85 },
+            { name: 'Sojabohnen / Edamame', per100g: 115 },
+            { name: 'Brokkoli', per100g: 40 },
+            { name: 'Quinoa (gekocht)', per100g: 23 },
+            { name: 'Erdnüsse', per100g: 52 }
+          ]
         },
         {
           id: 'taurin',
           group: 'trend',
-          name: '15. Taurin',
+          isDna: false,
+          name: '17. Taurin',
           dailyDose: 2250,
           weeklyTarget: 15750,
           unit: 'mg',
           dose90kg: '1.500–3.000 mg (1,5–3 g) / Tag',
-          foodAdjust: 'Kommt natürlich in Fleisch, Fisch und Meeresfrüchten vor (ca. 100–400 mg/Tag). Bei viel Fleisch-/Fischkonsum reicht 1 g extra oder 0 g.',
-          benefits: 'Osmoregulator und Antioxidans: unterstützt Ausdauerleistung, Herzfunktion, Zellhydratation, Gallensäurebildung und beruhigt übererregte Nervenzellen (GABA-Modulation).',
+          foodAdjust: 'Kommt natürlich in Fleisch, Fisch und Meeresfrüchten vor (ca. 100–400 mg/Tag).',
+          benefits: 'Osmoregulator und Antioxidans: unterstützt Ausdauerleistung, Herzfunktion, Zellhydratation und beruhigt übererregte Nervenzellen.',
           upperLimit: 'EFSA hat für Taurin eine unbedenkliche Aufnahmemenge von bis zu 6.000 mg (6 g) pro Tag abgeleitet.',
-          overdoseRisks: 'Sehr gut verträglich; extrem hohe Dosen (>6–10 g/Tag) können leichte Übelkeit oder bei Kombination mit viel Koffein Herzrasen begünstigen.'
+          overdoseRisks: 'Sehr gut verträglich; extrem hohe Dosen (>6–10 g/Tag) können leichte Übelkeit verursachen.',
+          foods: [
+            { name: 'Jakobsmuscheln / Muscheln', per100g: 820 },
+            { name: 'Thunfisch (frisch)', per100g: 280 },
+            { name: 'Garnelen', per100g: 170 },
+            { name: 'Hähnchenkeule (dunkles Fleisch)', per100g: 170 },
+            { name: 'Lachs', per100g: 130 },
+            { name: 'Makrele / Hering', per100g: 110 },
+            { name: 'Rindfleisch (mager)', per100g: 45 },
+            { name: 'Hähnchenbrust', per100g: 18 },
+            { name: 'Milch / Joghurt', per100g: 3 },
+            { name: 'Hartkäse', per100g: 2 }
+          ]
+        },
+        {
+          id: 'elektrolyte',
+          group: 'trend',
+          isDna: true,
+          dnaTiming: '4. Sonderfall: Vor dem Schlafen nach Alkohol / Sport',
+          name: '18. Elektrolyt-Mix (Natrium, Kalium, Mg)',
+          dailyDose: 1,
+          weeklyTarget: 4,
+          unit: 'Portionen',
+          dose90kg: '1 Portion im großen Glas Wasser bei viel Schweiß oder vor dem Schlafen nach Alkohol',
+          foodAdjust: 'Wegen ACE (GG) & AGTR1 (AC) im Alltag Salz auf max. 5–6 g/Tag begrenzen – Elektrolyte gezielt nur bei Sport-Schweißverlust oder zur Nacht-Stabilisierung nach Alkohol nutzen.',
+          benefits: 'Stabilisiert den Flüssigkeitshaushalt der Hirngefäße über Nacht (PHACTR1 GG, LRP1 TT) und verhindert Dehydrierungs-Kopfschmerzen.',
+          upperLimit: '1–2 Portionen an Sport- oder Ausgehtagen; nicht zusätzlich zu stark salzreicher Fast-Food-Kost konsumieren.',
+          overdoseRisks: 'Übermäßiges Natrium bei salzreicher Ernährung belastet das Blutdruck-System (ACE GG / AGTR1 AC).',
+          foods: [
+            { name: 'Kokoswasser (natürliches Kalium)', per100g: 250 },
+            { name: 'Kartoffeln (gekocht, Kalium)', per100g: 420 },
+            { name: 'Banane', per100g: 360 },
+            { name: 'Spinat (gekocht)', per100g: 550 },
+            { name: 'Avocado', per100g: 485 },
+            { name: 'Tomatensaft (leicht gesalzen)', per100g: 230 },
+            { name: 'Mineralwasser (Mg- & Ca-reich, 100 ml)', per100g: 25 },
+            { name: 'Kürbiskerne (Magnesium)', per100g: 535 },
+            { name: 'Skyr / Naturjoghurt', per100g: 155 },
+            { name: 'Meersalz (1 g Prise ≈ 400 mg Natrium)', per100g: 38000 }
+          ]
         }
       ];
 
@@ -3653,7 +4553,7 @@
       const TAPER_STAGES = [
         { id: 'st1', dates: '02. Dez – 09. Dez (Woche 1)', dose: '0,40 mg / Tag (-20 %)', note: 'Stabilisierungsstart: Konstante Uhrzeit (z. B. abends), kein Nachdosieren.' },
         { id: 'st2', dates: '10. Dez – 18. Dez (Woche 2)', dose: '0,35 mg / Tag', note: 'Sanfte Reduktion um 0,05 mg; Schlafhygiene & NSDR/Atemübungen aktiv nutzen.' },
-        { id: 'st3', dates: '19. Dez – 27. Dez (Woche 3)', dose: '0,30 mg / Tag', note: 'Feiertags-Ruhe nutzen; Koffein nach 13:00 Uhr konsequent weglassen.' },
+        { id: 'st3', dates: '19. Dez – 27. Dez (Woche 3)', dose: '0,30 mg / Tag', note: 'Feiertags-Ruhe nutzen; Koffein nach 13:30 Uhr konsequent weglassen.' },
         { id: 'st4', dates: '28. Dez – 05. Jan (Woche 4)', dose: '0,25 mg / Tag (50 % erreicht)', note: 'Halbzeit: Halbe 0,5 mg Tablette. Bei Unruhe Stufe 3 Tage länger halten.' },
         { id: 'st5', dates: '06. Jan – 14. Jan (Woche 5)', dose: '0,18 mg / Tag', note: 'Langsameres Tempo im unteren Dosisbereich (Ashton-Prinzip) schont GABA-Rezeptoren.' },
         { id: 'st6', dates: '15. Jan – 23. Jan (Woche 6)', dose: '0,10 mg / Tag', note: 'Minimale Restdosis; Sport (Zone 2) und Magnesiumbisglycinat am Abend stabilisieren.' },
@@ -3664,7 +4564,7 @@
       // ========================================================================
       // 6. STATE & INITIALISIERUNG
       // ========================================================================
-      const STORAGE_KEY = 'geregelte_woche_v9_mobile_fit';
+      const STORAGE_KEY = 'geregelte_woche_v10_dna_food';
       const DEFAULT_AUTO_CATS = ['sport', 'cardio', 'diaet_fasten', 'lernen', 'supplements', 'meditieren', 'lesen', 'sparen', 'schlaf', 'digital_detox'];
 
       function getCurrentMondayWeekKey(dateObj) {
@@ -3693,6 +4593,9 @@
 
       let currentEditingTaskId = null;
       let currentGuideCatId = 'sport';
+      let currentNemDetailId = null;
+      let currentSelectedFoodIdx = 0;
+      let editingExpenseId = null;
 
       let state = {
         activeTab: 'planer',
@@ -3718,7 +4621,7 @@
         nemsDate: new Date().toISOString().slice(0, 10),
         nemWeekKey: getCurrentMondayWeekKey(),
         nemWeeklyAmounts: {},
-        expandedNems: [],
+        flaggedNems: ['ltyrosin', 'theanin', 'omega3_trend', 'vit_b_complex', 'selen', 'vit_d3_k2', 'magnesium'],
         monthlyIncome: 1200,
         expenses: [
           { id: 'exp_1', emoji: '🏠', title: 'Miete / WG-Zimmer', amount: 460, active: true },
@@ -3791,8 +4694,8 @@
               customCategories: Array.isArray(parsed.customCategories) ? parsed.customCategories : [],
               tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
               habits: Array.isArray(parsed.habits) ? parsed.habits : createDefaultHabits(),
-              expandedNems: Array.isArray(parsed.expandedNems) ? parsed.expandedNems : [],
               nemWeeklyAmounts: (parsed.nemWeeklyAmounts && typeof parsed.nemWeeklyAmounts === 'object') ? parsed.nemWeeklyAmounts : {},
+              flaggedNems: Array.isArray(parsed.flaggedNems) ? parsed.flaggedNems : state.flaggedNems,
               nemWeekKey: parsed.nemWeekKey || mondayKey,
               monthlyIncome: Number.isFinite(Number(parsed.monthlyIncome)) ? Number(parsed.monthlyIncome) : 1200,
               expenses: Array.isArray(parsed.expenses) ? parsed.expenses : state.expenses,
@@ -3877,14 +4780,14 @@
         pushTask(2, 'diaet_fasten', 'Protein-Fokus 2g/kg', '180 g Protein, 500 g Gemüse & 3,3L Wasser', 'Ganztags');
         pushTask(4, 'diaet_fasten', fastMethod, `${fastMethod} (letzte Mahlzeit 3h vor Schlaf)`, isSem ? '16:8 Fenster' : 'Ganztags');
 
-        pushTask(0, 'supplements', 'Morgen-Stack', 'Morgen-Stack: D3+K2, Omega-3 & 9 g Kreatin', '5 Min.');
-        pushTask(3, 'supplements', 'Abend-Regeneration', 'Abend-Stack: 400 mg Magnesiumbisglycinat', '5 Min.');
+        pushTask(0, 'supplements', 'Morgen-Stack (Nüchtern)', 'Morgens: 650 mg L-Tyrosin nüchtern (vor Lernen)', '5 Min.');
+        pushTask(3, 'supplements', 'Mittags-Stack (Mit Fett)', 'Mittags: Omega-3, B-Komplex, Selen & D3+K2', '5 Min.');
 
         pushTask(0, 'tageslicht', 'Morgensonne 15 Min', '15 Min. Morgensonne ohne Sonnenbrille', '15 Min.');
         pushTask(3, 'tageslicht', 'Mittagsspaziergang', 'Tageslicht-Walk nach dem Mittagessen', isSem ? '20 Min.' : '45 Min.');
 
         pushTask(1, 'schlaf', 'Schlafhygiene 22:30', '8 Std. Schlaf & 60 Min. Blaulicht-Pause', isSem ? '8 Std.' : '8,5 Std.');
-        pushTask(4, 'schlaf', 'Koffein-Stopp 10h vor Schlaf', 'Kein Koffein nach 13:00 Uhr & 18 °C Zimmer', isSem ? '8 Std.' : '8,5 Std.');
+        pushTask(4, 'schlaf', 'Koffein-Stopp 10h vor Schlaf', 'Kein Koffein nach 13:30 Uhr & 18 °C Zimmer', isSem ? '8 Std.' : '8,5 Std.');
 
         pushTask(1, 'lesen', 'Abend-Lektüre', '25 Seiten Buch lesen vor dem Schlafen', isSem ? '25 Min.' : '45 Min.');
         pushTask(5, 'lesen', 'Biografie / Mindset', 'Tiefenlesen ohne Smartphone', isSem ? '30 Min.' : '50 Min.');
@@ -4326,10 +5229,14 @@
         }).join('');
       }
 
-      // --- REITER 3: NEMS & VITAMINE ---
+      // --- REITER 3: NEMS & VOLLBILD-NEM-MODAL MIT LEBENSMITTEL-RECHNER ---
       function formatNumberDe(val) {
         const num = Number(val) || 0;
         return Number.isInteger(num) ? String(num) : num.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+      }
+
+      function getShortNemName(fullName) {
+        return String(fullName || '').replace(/\s*\([^)]*\)/g, '').trim();
       }
 
       function renderNems() {
@@ -4338,23 +5245,40 @@
         if (!list) return;
         list.innerHTML = '';
 
-        const takenSet = new Set(state.nemsTakenToday || []);
-        const expandedSet = new Set(state.expandedNems || []);
+        const flaggedSet = new Set(state.flaggedNems || []);
         const weeklyMap = state.nemWeeklyAmounts || {};
-        const pct = Math.round((takenSet.size / NEMS_DATA.length) * 100);
-        document.getElementById('nemTakenCounter').textContent = `${takenSet.size} / ${NEMS_DATA.length} heute`;
+        const completedWeekCount = NEMS_DATA.filter(item => (Number(weeklyMap[item.id]) || 0) >= (Number(item.weeklyTarget) || 1)).length;
+        const pct = Math.round((completedWeekCount / NEMS_DATA.length) * 100);
+        document.getElementById('nemTakenCounter').textContent = `${completedWeekCount} / ${NEMS_DATA.length} Woche`;
         document.getElementById('nemLinearFill').style.width = `${pct}%`;
+        const flagCountEl = document.getElementById('flaggedNemCount');
+        if (flagCountEl) flagCountEl.textContent = String(flaggedSet.size);
 
         document.querySelectorAll('[data-action="set-nem-filter"]').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.filter === state.nemFilter);
         });
 
-        const filtered = NEMS_DATA.filter(item => state.nemFilter === 'all' || item.group === state.nemFilter);
+        const dnaBanner = document.getElementById('dnaRoutineBanner');
+        if (dnaBanner) {
+          dnaBanner.classList.toggle('hidden', state.nemFilter !== 'dna');
+        }
+
+        const filtered = NEMS_DATA.filter(item => {
+          if (state.nemFilter === 'all') return true;
+          if (state.nemFilter === 'dna') return Boolean(item.isDna);
+          if (state.nemFilter === 'flagged') return flaggedSet.has(item.id);
+          return item.group === state.nemFilter;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="card" style="text-align:center; padding:18px; font-size:0.80rem; color:var(--text-muted);">Keine Supplements in diesem Filter vorhanden. Tippe auf das Fähnchen neben einem NEM, um es zu markieren.</div>`;
+          return;
+        }
+
         const circ = 113.1;
 
         filtered.forEach(nem => {
-          const isTaken = takenSet.has(nem.id);
-          const isOpen = expandedSet.has(nem.id);
+          const isFlagged = flaggedSet.has(nem.id);
           const takenWeek = Math.max(0, Number(weeklyMap[nem.id]) || 0);
           const targetWeek = Math.max(0.01, Number(nem.weeklyTarget) || 1);
           const rawRatio = takenWeek / targetWeek;
@@ -4364,78 +5288,35 @@
           const remainingWeek = Math.max(0, targetWeek - takenWeek);
           const isGoalMet = takenWeek >= targetWeek;
           const ringStroke = rawRatio > 1.25 ? '#F87171' : (isGoalMet ? '#10B981' : 'var(--md-primary)');
+          const shortTitle = getShortNemName(nem.name);
 
           const card = document.createElement('div');
-          card.className = 'nem-card';
+          card.className = `nem-card ${isFlagged ? 'flagged' : ''}`;
           card.innerHTML = `
-            <div class="nem-head">
-              <button type="button" class="task-round-check ${isTaken ? 'checked' : ''}" data-action="toggle-nem-taken" data-nem-id="${nem.id}" aria-label="Als genommen abhaken">
-                ${isTaken ? '✓' : ''}
-              </button>
-              <div class="nem-info-click" data-action="toggle-nem-expand" data-nem-id="${nem.id}">
-                <div class="nem-title-wrap">
-                  <div class="nem-name">
-                    <span>${escapeHtml(nem.name)}</span>
-                    <span class="method-tag">${nem.group === 'essential' ? 'Mikronährstoff' : 'Trend-NEM'}</span>
-                    ${isGoalMet ? `<span class="goal-badge">Wochenziel</span>` : ''}
-                  </div>
-                  <div class="nem-dose-badge">Empfehlung (90 kg): ${escapeHtml(nem.dose90kg)}</div>
-                  <div style="font-size:0.70rem; color:var(--text-soft); margin-top:2px;">
-                    Woche: <strong>${formatNumberDe(takenWeek)}</strong> / ${formatNumberDe(targetWeek)} ${escapeHtml(nem.unit)} • Noch offen: <strong>${formatNumberDe(remainingWeek)} ${escapeHtml(nem.unit)}</strong>
-                  </div>
-                </div>
-                <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
-                  <div class="nem-ring-wrap" title="Wochenfortschritt ${ringPct}%">
-                    <svg viewBox="0 0 44 44">
-                      <circle cx="22" cy="22" r="18" fill="none" stroke="var(--bg-surface-highest)" stroke-width="4.5"></circle>
-                      <circle cx="22" cy="22" r="18" fill="none" stroke="${ringStroke}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"></circle>
-                    </svg>
-                    <span class="nem-ring-label">${ringPct}%</span>
-                  </div>
-                  <span style="font-size:0.82rem; color:var(--text-muted); font-weight:800;">${isOpen ? '▲' : '▼'}</span>
-                </div>
+            <div class="nem-info-click" data-action="open-nem-detail" data-nem-id="${nem.id}">
+              <div class="nem-title-row">
+                <span class="nem-name">${escapeHtml(shortTitle)}</span>
+                ${nem.isDna ? `<span class="cat-tag" style="background-color:var(--md-primary-container); color:var(--md-on-primary-container);">🧬 DNA</span>` : ''}
+                ${isGoalMet ? `<span class="goal-badge">✓ Woche</span>` : ''}
               </div>
+              <div class="nem-sub-dose">Ziel/Tag: ${formatNumberDe(nem.dailyDose)} ${escapeHtml(nem.unit)} • Woche: ${formatNumberDe(takenWeek)} / ${formatNumberDe(targetWeek)} ${escapeHtml(nem.unit)}</div>
+              <div class="nem-sub-week">${nem.dnaTiming ? escapeHtml(nem.dnaTiming) : `Noch offen: ${formatNumberDe(remainingWeek)} ${escapeHtml(nem.unit)} • Antippen für Rechner`}</div>
             </div>
 
-            <div class="nem-body ${isOpen ? '' : 'hidden'}">
-              <div class="nem-week-panel">
-                <div class="nem-week-top">
-                  <div style="min-width:0; flex:1;">
-                    <div class="nem-box-title" style="margin-bottom:2px;">Wochenrhythmus (Reset jeden Montag 00:00 Uhr)</div>
-                    <div style="font-size:0.75rem; color:var(--text-soft); line-height:1.4;">
-                      Wochenziel: <strong>${formatNumberDe(targetWeek)} ${escapeHtml(nem.unit)}</strong> • Genommen: <strong>${formatNumberDe(takenWeek)} ${escapeHtml(nem.unit)}</strong> • Übrig: <strong>${formatNumberDe(remainingWeek)} ${escapeHtml(nem.unit)}</strong>
-                    </div>
-                  </div>
-                  <button type="button" class="mini-link-btn" style="color:#F87171;" data-action="reset-nem-week" data-nem-id="${nem.id}">Reset</button>
-                </div>
+            <div class="nem-right-controls">
+              <button type="button" class="flag-btn ${isFlagged ? 'flagged' : ''}" data-action="toggle-nem-flag" data-nem-id="${nem.id}" title="Mit Fähnchen markieren" aria-label="Fähnchen umschalten">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFlagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                  <line x1="4" y1="22" x2="4" y2="15"></line>
+                </svg>
+              </button>
 
-                <div class="nem-week-controls">
-                  <input type="number" step="any" min="0" class="form-control" data-nem-input="${nem.id}" style="width:110px; background-color:var(--bg-surface);" placeholder="Menge (${escapeHtml(nem.unit)})" />
-                  <button type="button" class="btn-primary-full" style="padding:8px 11px; font-size:0.74rem;" data-action="add-nem-weekly" data-nem-id="${nem.id}">+ Hinzufügen</button>
-                  <button type="button" class="btn-secondary-pill" style="padding:8px 10px; font-size:0.74rem;" data-action="add-nem-daily" data-nem-id="${nem.id}">+1 Tagesdosis (${formatNumberDe(nem.dailyDose)} ${escapeHtml(nem.unit)})</button>
-                  <button type="button" class="btn-secondary-pill" style="padding:8px 10px; font-size:0.74rem;" data-action="fill-nem-target" data-nem-id="${nem.id}">Woche füllen</button>
-                </div>
-              </div>
-
-              <div class="nem-grid-2">
-                <div class="nem-box good">
-                  <div class="nem-box-title">Wissenschaftlich belegte Vorteile</div>
-                  <div class="nem-box-text">${escapeHtml(nem.benefits)}</div>
-                </div>
-                <div class="nem-box">
-                  <div class="nem-box-title">Ernährungs-Abzug (Weniger nötig bei viel…)</div>
-                  <div class="nem-box-text">${escapeHtml(nem.foodAdjust)}</div>
-                </div>
-              </div>
-              <div class="nem-grid-2">
-                <div class="nem-box warn">
-                  <div class="nem-box-title">Wann ist es zu viel? (Obergrenze / UL)</div>
-                  <div class="nem-box-text">${escapeHtml(nem.upperLimit)}</div>
-                </div>
-                <div class="nem-box warn">
-                  <div class="nem-box-title">Negative Folgen bei Überdosierung</div>
-                  <div class="nem-box-text">${escapeHtml(nem.overdoseRisks)}</div>
-                </div>
+              <div class="nem-ring-wrap" data-action="open-nem-detail" data-nem-id="${nem.id}" title="Wochenfortschritt ${ringPct}%">
+                <svg viewBox="0 0 44 44">
+                  <circle cx="22" cy="22" r="18" fill="none" stroke="var(--bg-surface-highest)" stroke-width="4.5"></circle>
+                  <circle cx="22" cy="22" r="18" fill="none" stroke="${ringStroke}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"></circle>
+                </svg>
+                <span class="nem-ring-label">${ringPct}%</span>
               </div>
             </div>
           `;
@@ -4443,7 +5324,172 @@
         });
       }
 
-      // --- REITER 4: BUDGET ---
+      function renderNemDetailModalContent(nemId) {
+        const nem = NEMS_DATA.find(x => x.id === nemId);
+        if (!nem) return;
+        currentNemDetailId = nemId;
+        checkAndResetWeeklyNems();
+
+        const container = document.getElementById('nemDetailContent');
+        const isFlagged = (state.flaggedNems || []).includes(nem.id);
+        const takenWeek = Math.max(0, Number((state.nemWeeklyAmounts || {})[nem.id]) || 0);
+        const targetWeek = Math.max(0.01, Number(nem.weeklyTarget) || 1);
+        const rawRatio = takenWeek / targetWeek;
+        const ringRatio = Math.min(1, rawRatio);
+        const ringPct = Math.round(rawRatio * 100);
+        const circ = 226.19;
+        const dashOffset = circ - ringRatio * circ;
+        const remainingWeek = Math.max(0, targetWeek - takenWeek);
+        const isGoalMet = takenWeek >= targetWeek;
+        const ringStroke = rawRatio > 1.25 ? '#F87171' : (isGoalMet ? '#10B981' : 'var(--md-primary)');
+
+        const foods = nem.foods || [];
+        if (currentSelectedFoodIdx >= foods.length) currentSelectedFoodIdx = 0;
+        const selectedFood = foods[currentSelectedFoodIdx] || { name: 'Lebensmittel', per100g: 0 };
+
+        container.innerHTML = `
+          <div class="modal-head">
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="cat-tag" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container);">${nem.group === 'essential' ? 'Basis-Mikronährstoff' : 'Trend- & Spezial-NEM'}</span>
+                ${nem.isDna ? `<span class="cat-tag" style="background-color:var(--md-primary-container); color:var(--md-on-primary-container);">🧬 DNA-Plan</span>` : ''}
+              </div>
+              <h3 class="modal-title" style="margin-top:6px;">${escapeHtml(nem.name)}</h3>
+            </div>
+            <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
+              <button type="button" class="flag-btn ${isFlagged ? 'flagged' : ''}" style="width:34px; height:34px;" data-action="toggle-nem-flag" data-nem-id="${nem.id}" title="Fähnchen setzen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="${isFlagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                  <line x1="4" y1="22" x2="4" y2="15"></line>
+                </svg>
+              </button>
+              <button type="button" class="icon-btn" data-action="close-modal" data-modal="nemDetailModal">✕</button>
+            </div>
+          </div>
+
+          <!-- WOCHENRING & DIREKTE SUPPLEMENT-EINGABE -->
+          <div class="info-field-box" style="gap:11px;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="position:relative; width:84px; height:84px; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+                <svg viewBox="0 0 84 84" style="width:84px; height:84px; transform:rotate(-90deg);">
+                  <circle cx="42" cy="42" r="36" fill="none" stroke="var(--bg-surface-highest)" stroke-width="7"></circle>
+                  <circle cx="42" cy="42" r="36" fill="none" stroke="${ringStroke}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"></circle>
+                </svg>
+                <span style="position:absolute; font-size:0.92rem; font-weight:900; color:var(--text-main);">${ringPct}%</span>
+              </div>
+
+              <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;">
+                <span class="info-field-label">Wochenrhythmus (Reset Montag 00:00)</span>
+                <div style="font-size:0.95rem; font-weight:800;">${formatNumberDe(takenWeek)} / ${formatNumberDe(targetWeek)} ${escapeHtml(nem.unit)}</div>
+                <div style="font-size:0.75rem; color:var(--text-soft);">Noch offen für diese Woche: <strong>${formatNumberDe(remainingWeek)} ${escapeHtml(nem.unit)}</strong></div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:7px; align-items:center; flex-wrap:wrap;">
+              <input type="number" step="any" min="0" id="modalNemDirectInput" class="form-control" style="flex:1; min-width:110px;" placeholder="Menge in ${escapeHtml(nem.unit)}" />
+              <button type="button" class="btn-primary-full" style="padding:9px 13px; font-size:0.76rem;" data-action="modal-add-nem-direct" data-nem-id="${nem.id}">+ Eintragen</button>
+            </div>
+
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary-pill" style="padding:7px 11px; font-size:0.73rem;" data-action="add-nem-daily" data-nem-id="${nem.id}">+1 Tagesdosis (${formatNumberDe(nem.dailyDose)} ${escapeHtml(nem.unit)})</button>
+              <button type="button" class="btn-secondary-pill" style="padding:7px 11px; font-size:0.73rem;" data-action="fill-nem-target" data-nem-id="${nem.id}">Woche füllen</button>
+              <button type="button" class="mini-link-btn" style="color:#F87171; background-color:var(--bg-surface);" data-action="reset-nem-week" data-nem-id="${nem.id}">Reset</button>
+            </div>
+          </div>
+
+          <!-- LEBENSMITTEL-RECHNER ("WAS HAST DU GEGESSEN?") -->
+          <div class="nem-box good" style="display:flex; flex-direction:column; gap:9px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="nem-box-title" style="margin:0;">🍽️ Was hast du gegessen? (Top-10 Lebensmittel)</div>
+              <span style="font-size:0.68rem; font-weight:700; color:var(--text-soft);">Rechnet g automatisch um</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="nemFoodSelect">Lebensmittel auswählen (Gehalt pro 100 g)</label>
+              <select id="nemFoodSelect" class="form-control">
+                ${foods.map((f, idx) => `<option value="${idx}" ${idx === currentSelectedFoodIdx ? 'selected' : ''}>${escapeHtml(f.name)} (${formatNumberDe(f.per100g)} ${escapeHtml(nem.unit)} / 100 g)</option>`).join('')}
+              </select>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
+              <div class="form-group" style="width:115px;">
+                <label class="form-label" for="nemFoodGramsInput">Menge in Gramm (g)</label>
+                <input type="number" id="nemFoodGramsInput" class="form-control" min="1" step="1" value="150" />
+              </div>
+
+              <div style="flex:1; min-width:130px; background-color:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:14px; padding:8px 11px;">
+                <div style="font-size:0.64rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Enthaltene Menge</div>
+                <div id="nemFoodCalcPreview" style="font-size:0.92rem; font-weight:900; color:#34D399; margin-top:1px;">
+                  +${formatNumberDe(Number(((selectedFood.per100g * 150) / 100).toFixed(2)))} ${escapeHtml(nem.unit)}
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary-full" style="padding:10px 13px; font-size:0.78rem;" data-action="book-nem-from-food" data-nem-id="${nem.id}">
+              + Aus gegessenem Lebensmittel buchen
+            </button>
+          </div>
+
+          <!-- DETAIL-INFOS -->
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${nem.dnaTiming ? `
+              <div class="nem-box dna">
+                <div class="nem-box-title">🧬 DNA-Einnahmeplan &amp; Timing</div>
+                <div class="nem-box-text"><strong>${escapeHtml(nem.dnaTiming)}</strong> — ${escapeHtml(nem.dose90kg)}</div>
+              </div>
+            ` : `
+              <div class="info-field-box">
+                <span class="info-field-label">Richtmenge (Mann, 25 Jahre, 90 kg)</span>
+                <div class="info-base-text">${escapeHtml(nem.dose90kg)}</div>
+              </div>
+            `}
+
+            <div class="info-field-box">
+              <span class="info-field-label">Ernährungs-Abzug (Wann brauchst du weniger?)</span>
+              <div class="info-base-text">${escapeHtml(nem.foodAdjust)}</div>
+            </div>
+
+            <div class="nem-box good">
+              <div class="nem-box-title">Wissenschaftlich belegte Vorteile</div>
+              <div class="nem-box-text">${escapeHtml(nem.benefits)}</div>
+            </div>
+
+            <div class="nem-box warn">
+              <div class="nem-box-title">Wann ist es zu viel? (Obergrenze / UL)</div>
+              <div class="nem-box-text">${escapeHtml(nem.upperLimit)}</div>
+            </div>
+
+            <div class="nem-box warn">
+              <div class="nem-box-title">Negative Folgen bei Überdosierung</div>
+              <div class="nem-box-text">${escapeHtml(nem.overdoseRisks)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function updateNemFoodPreview() {
+        if (!currentNemDetailId) return;
+        const nem = NEMS_DATA.find(x => x.id === currentNemDetailId);
+        const foodSel = document.getElementById('nemFoodSelect');
+        const gramsInput = document.getElementById('nemFoodGramsInput');
+        const previewEl = document.getElementById('nemFoodCalcPreview');
+        if (!nem || !foodSel || !gramsInput || !previewEl) return;
+
+        const idx = parseInt(foodSel.value, 10) || 0;
+        currentSelectedFoodIdx = idx;
+        const food = (nem.foods || [])[idx] || { per100g: 0 };
+        const grams = Math.max(0, parseFloat(String(gramsInput.value).replace(',', '.')) || 0);
+        const calcAmount = Number(((food.per100g * grams) / 100).toFixed(2));
+        previewEl.textContent = `+${formatNumberDe(calcAmount)} ${nem.unit}`;
+      }
+
+      function openNemDetailModal(nemId) {
+        currentSelectedFoodIdx = 0;
+        renderNemDetailModalContent(nemId);
+        openModal('nemDetailModal');
+      }
+
+      // --- REITER 4: BUDGET (MIT DIREKT ÄNDERBAREN BETRÄGEN) ---
       function formatCompactEur(val) {
         const num = Number(val) || 0;
         const hasDecimals = Math.abs(num % 1) > 0.004;
@@ -4451,6 +5497,20 @@
           minimumFractionDigits: hasDecimals ? 2 : 0,
           maximumFractionDigits: hasDecimals ? 2 : 0
         }) + '\u00A0€';
+      }
+
+      function commitExpenseInlineEdit(expenseId, rawVal) {
+        const exp = (state.expenses || []).find(x => x.id === expenseId);
+        editingExpenseId = null;
+        if (exp) {
+          const parsed = parseFloat(String(rawVal).replace(',', '.'));
+          if (!isNaN(parsed) && parsed >= 0) {
+            exp.amount = Number(parsed.toFixed(2));
+            saveState();
+            showToast('Betrag aktualisiert');
+          }
+        }
+        renderBudget();
       }
 
       function renderBudget() {
@@ -4508,6 +5568,7 @@
 
         listEl.innerHTML = expenses.map(exp => {
           const isActive = exp.active !== false;
+          const isEditingThis = editingExpenseId === exp.id;
           return `
             <div class="expense-row-item ${isActive ? '' : 'inactive'}">
               <button type="button" class="task-round-check ${isActive ? 'checked' : ''}" data-action="toggle-expense" data-expense-id="${exp.id}" aria-label="Ausgabe einrechnen">
@@ -4517,11 +5578,22 @@
               <div style="flex:1; min-width:0;">
                 <div style="font-size:0.84rem; font-weight:800; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(exp.title)}</div>
               </div>
-              <div style="font-size:0.84rem; font-weight:800; color:#F87171; flex-shrink:0; white-space:nowrap;">-${formatCompactEur(exp.amount)}</div>
+              ${isEditingThis
+                ? `<input type="number" step="0.01" min="0" class="expense-inline-input" id="inlineExpenseInput_${exp.id}" data-inline-expense-id="${exp.id}" value="${Number(exp.amount)}" />`
+                : `<button type="button" class="expense-amount-pill" data-action="edit-expense-amount" data-expense-id="${exp.id}" title="Tippen zum Ändern">-${formatCompactEur(exp.amount)}</button>`
+              }
               <button type="button" class="mini-link-btn" style="color:var(--text-subtle); padding:5px 8px;" data-action="delete-expense" data-expense-id="${exp.id}" aria-label="Ausgabe löschen">✕</button>
             </div>
           `;
         }).join('');
+
+        if (editingExpenseId) {
+          const activeInp = document.getElementById(`inlineExpenseInput_${editingExpenseId}`);
+          if (activeInp) {
+            activeInp.focus();
+            activeInp.select();
+          }
+        }
       }
 
       // --- REITER 5: GUIDE ---
@@ -4943,35 +6015,38 @@
               showToast('Eintrag entfernt');
               break;
 
+            // --- NEMS ACTIONS ---
             case 'set-nem-filter':
               state.nemFilter = btn.dataset.filter;
               renderNems();
               break;
 
-            case 'toggle-nem-taken': {
+            case 'toggle-nem-flag': {
               const id = btn.dataset.nemId;
-              const idx = state.nemsTakenToday.indexOf(id);
-              if (idx >= 0) state.nemsTakenToday.splice(idx, 1);
-              else state.nemsTakenToday.push(id);
+              const idx = state.flaggedNems.indexOf(id);
+              if (idx >= 0) {
+                state.flaggedNems.splice(idx, 1);
+                showToast('Fähnchen entfernt');
+              } else {
+                state.flaggedNems.push(id);
+                showToast('Mit Fähnchen markiert 🚩');
+              }
               saveState();
               renderNems();
+              if (currentNemDetailId === id && document.getElementById('nemDetailModal').classList.contains('open')) {
+                renderNemDetailModalContent(id);
+              }
               break;
             }
 
-            case 'toggle-nem-expand': {
-              const id = btn.dataset.nemId;
-              const idx = state.expandedNems.indexOf(id);
-              if (idx >= 0) state.expandedNems.splice(idx, 1);
-              else state.expandedNems.push(id);
-              saveState();
-              renderNems();
+            case 'open-nem-detail':
+              openNemDetailModal(btn.dataset.nemId);
               break;
-            }
 
-            case 'add-nem-weekly': {
+            case 'modal-add-nem-direct': {
               checkAndResetWeeklyNems();
               const id = btn.dataset.nemId;
-              const input = document.querySelector(`[data-nem-input="${id}"]`);
+              const input = document.getElementById('modalNemDirectInput');
               const val = input ? parseFloat(String(input.value).replace(',', '.')) : NaN;
               if (isNaN(val) || val <= 0) {
                 showToast('Bitte eine gültige Menge eingeben');
@@ -4979,10 +6054,39 @@
               }
               const current = Math.max(0, Number(state.nemWeeklyAmounts[id]) || 0);
               state.nemWeeklyAmounts[id] = Number((current + val).toFixed(4));
-              if (input) input.value = '';
               saveState();
               renderNems();
+              renderNemDetailModalContent(id);
               showToast('Wochenmenge aktualisiert');
+              break;
+            }
+
+            case 'book-nem-from-food': {
+              checkAndResetWeeklyNems();
+              const id = btn.dataset.nemId;
+              const nem = NEMS_DATA.find(x => x.id === id);
+              const foodSel = document.getElementById('nemFoodSelect');
+              const gramsInput = document.getElementById('nemFoodGramsInput');
+              if (!nem || !foodSel || !gramsInput) return;
+
+              const idx = parseInt(foodSel.value, 10) || 0;
+              const food = (nem.foods || [])[idx];
+              const grams = parseFloat(String(gramsInput.value).replace(',', '.'));
+              if (!food || isNaN(grams) || grams <= 0) {
+                showToast('Bitte Grammzahl eingeben');
+                return;
+              }
+              const addedAmount = Number(((food.per100g * grams) / 100).toFixed(2));
+              if (addedAmount <= 0) {
+                showToast('Dieses Lebensmittel enthält 0 ' + nem.unit);
+                return;
+              }
+              const current = Math.max(0, Number(state.nemWeeklyAmounts[id]) || 0);
+              state.nemWeeklyAmounts[id] = Number((current + addedAmount).toFixed(4));
+              saveState();
+              renderNems();
+              renderNemDetailModalContent(id);
+              showToast(`+${formatNumberDe(addedAmount)} ${nem.unit} aus ${food.name} gebucht!`);
               break;
             }
 
@@ -4995,6 +6099,7 @@
                 state.nemWeeklyAmounts[id] = Number((current + nem.dailyDose).toFixed(4));
                 saveState();
                 renderNems();
+                if (currentNemDetailId === id) renderNemDetailModalContent(id);
                 showToast(`+${formatNumberDe(nem.dailyDose)} ${nem.unit} hinzugefügt`);
               }
               break;
@@ -5008,6 +6113,7 @@
                 state.nemWeeklyAmounts[id] = nem.weeklyTarget;
                 saveState();
                 renderNems();
+                if (currentNemDetailId === id) renderNemDetailModalContent(id);
                 showToast('Wochenziel erreicht ✓');
               }
               break;
@@ -5018,10 +6124,12 @@
               state.nemWeeklyAmounts[id] = 0;
               saveState();
               renderNems();
+              if (currentNemDetailId === id) renderNemDetailModalContent(id);
               showToast('Wochenmenge auf 0 gesetzt');
               break;
             }
 
+            // --- BUDGET ACTIONS ---
             case 'toggle-expense': {
               const exp = (state.expenses || []).find(x => x.id === btn.dataset.expenseId);
               if (exp) {
@@ -5032,6 +6140,12 @@
               break;
             }
 
+            case 'edit-expense-amount': {
+              editingExpenseId = btn.dataset.expenseId;
+              renderBudget();
+              break;
+            }
+
             case 'delete-expense': {
               state.expenses = (state.expenses || []).filter(x => x.id !== btn.dataset.expenseId);
               saveState();
@@ -5039,6 +6153,15 @@
               showToast('Ausgabe entfernt');
               break;
             }
+
+            // --- GUIDE & PDF MODALS ---
+            case 'open-dopamine-pdf-modal':
+              openModal('dopaminePdfModal');
+              break;
+
+            case 'open-dna-pdf-modal':
+              openModal('dnaPdfModal');
+              break;
 
             case 'open-guide-detail':
               openGuideDetailModal(btn.dataset.catId);
@@ -5117,6 +6240,39 @@
               store.remove(STORAGE_KEY);
               window.location.reload();
               break;
+          }
+        });
+
+        // Delegierte Events für Inline-Betragsänderung im Budget & Lebensmittel-Rechner im NEM-Modal
+        document.addEventListener('keydown', (e) => {
+          const inlineExp = e.target.closest('[data-inline-expense-id]');
+          if (inlineExp) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              commitExpenseInlineEdit(inlineExp.dataset.inlineExpenseId, inlineExp.value);
+            } else if (e.key === 'Escape') {
+              editingExpenseId = null;
+              renderBudget();
+            }
+          }
+        });
+
+        document.addEventListener('focusout', (e) => {
+          const inlineExp = e.target.closest('[data-inline-expense-id]');
+          if (inlineExp) {
+            commitExpenseInlineEdit(inlineExp.dataset.inlineExpenseId, inlineExp.value);
+          }
+        });
+
+        document.addEventListener('change', (e) => {
+          if (e.target && e.target.id === 'nemFoodSelect') {
+            updateNemFoodPreview();
+          }
+        });
+
+        document.addEventListener('input', (e) => {
+          if (e.target && e.target.id === 'nemFoodGramsInput') {
+            updateNemFoodPreview();
           }
         });
 
