@@ -19,8 +19,8 @@
       min-height: 100%;
       overflow-x: hidden;
       overflow-y: auto;
-      background-color: var(--bg-app);
-      color: var(--text-main);
+      background-color: #111318;
+      color: #F3F5FA;
     }
 
     body {
@@ -32,8 +32,8 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg-app);
-      color: var(--text-main);
+      background-color: var(--bg-app, #111318);
+      color: var(--text-main, #F3F5FA);
       -webkit-overflow-scrolling: touch;
       -webkit-font-smoothing: antialiased;
     }
@@ -58,6 +58,18 @@
       --radius-pill: 9999px;
       --transition-fast: 0.16s cubic-bezier(0.2, 0, 0, 1);
       --transition-spring: 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --bg-app: #111318;
+      --bg-surface: #1A1D24;
+      --bg-surface-high: #242832;
+      --bg-surface-highest: #2F3441;
+      --bg-nav: rgba(20, 23, 30, 0.96);
+      --text-main: #F3F5FA;
+      --text-soft: #A9B2C3;
+      --text-muted: #8E97A8;
+      --text-subtle: #7C8699;
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.30);
+      --shadow-elevated: 0 18px 44px rgba(0, 0, 0, 0.65);
     }
 
     html:not(.dark) {
@@ -389,6 +401,25 @@
       color: var(--md-on-secondary-container);
     }
 
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.65; }
+    }
+
+    .pulse-breath-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: rgba(239, 68, 68, 0.22);
+      color: #F87171;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      animation: pulseDot 1.9s ease-in-out infinite;
+    }
+
     .icon-btn {
       width: 34px;
       height: 34px;
@@ -435,14 +466,15 @@
       height: 100%;
       border-radius: var(--radius-pill);
       background-color: transparent;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       color: var(--text-muted);
       transition: color 0.2s ease;
+      white-space: nowrap;
     }
 
     .full-segmented-btn.active { color: var(--md-on-primary); }
@@ -1437,7 +1469,7 @@
 
     .water-btn:active { transform: scale(0.95); }
 
-    /* CLEAN: SOS, WARUM & SPAR-RECHNER */
+    /* CLEAN: SOS & SPAR-RECHNER */
     .sos-btn-banner {
       width: 100%;
       padding: 12px 14px;
@@ -1485,17 +1517,6 @@
       font-weight: 800;
       text-align: right;
       outline: none;
-    }
-
-    .sos-why-card {
-      background-color: var(--bg-surface-high);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--md-primary);
-      border-radius: 16px;
-      padding: 11px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
     }
 
     .sos-circle-stage {
@@ -1651,7 +1672,7 @@
       border-color: rgba(239, 68, 68, 0.28);
     }
 
-    /* WOCHEN-RÜCKBLICK (WRAPPED / STRAVA-STYLE) & HEATMAP */
+    /* WOCHEN-RÜCKBLICK (WRAPPED / STRAVA-STYLE) */
     .wrapped-card {
       position: relative;
       overflow: hidden;
@@ -2038,12 +2059,6 @@
 
     .spinning svg { animation: spinOnce 0.45s cubic-bezier(0.2, 0, 0, 1); }
 
-    .three-fields-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
     .info-field-box {
       background-color: var(--bg-surface-high);
       border-radius: 16px;
@@ -2272,11 +2287,11 @@
         </div>
       </div>
 
-      <!-- FULL-WIDTH SEMESTER / FERIEN REGLER (NUR IM REITER SETUP / EINSTELLUNGEN SICHTBAR) -->
-      <div class="full-segmented-pill hidden" id="headerPhaseBar" role="group" aria-label="Semester oder Ferien">
+      <!-- FULL-WIDTH ARBEIT / SEMESTER | URLAUB / FERIEN REGLER (NUR IM REITER SETUP SICHTBAR) -->
+      <div class="full-segmented-pill hidden" id="headerPhaseBar" role="group" aria-label="Arbeit / Semester oder Urlaub / Ferien">
         <div class="full-segmented-thumb" id="phaseThumb"></div>
-        <button type="button" class="full-segmented-btn active" id="btnModeSemester" data-action="set-mode" data-mode="semester">🎓 Semester</button>
-        <button type="button" class="full-segmented-btn" id="btnModeFerien" data-action="set-mode" data-mode="ferien">☀️ Ferien</button>
+        <button type="button" class="full-segmented-btn active" id="btnModeSemester" data-action="set-mode" data-mode="semester">💼 Arbeit / Semester</button>
+        <button type="button" class="full-segmented-btn" id="btnModeFerien" data-action="set-mode" data-mode="ferien">🌴 Urlaub / Ferien</button>
       </div>
     </div>
   </header>
@@ -2290,7 +2305,7 @@
 
       <div class="card progress-card" id="motivationBannerCard">
         <div class="progress-top">
-          <div style="min-width:0;">
+          <div style="min-width:0; flex:1;">
             <div class="progress-label">
               <span>Wochenfortschritt</span>
               <span class="goal-badge hidden" id="goalBadge">✓ Wochenziel erreicht</span>
@@ -2300,12 +2315,15 @@
               <span class="progress-sub" id="progressSub">0 von 0 erledigt • Ziel: 80%</span>
             </div>
           </div>
-          <div class="ring-box">
-            <svg viewBox="0 0 72 72">
-              <circle cx="36" cy="36" r="29" fill="none" stroke="var(--bg-surface-highest)" stroke-width="6.5"></circle>
-              <circle id="progressRingCircle" cx="36" cy="36" r="29" fill="none" stroke="var(--md-primary)" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="182.2"></circle>
-            </svg>
-            <span class="ring-level" id="levelText">LVL 1</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <button type="button" class="btn-secondary-pill" style="padding:7px 11px; font-size:0.73rem;" data-action="open-wrapped-modal" title="Wochen-Rückblick öffnen">✨ Rückblick</button>
+            <div class="ring-box">
+              <svg viewBox="0 0 72 72">
+                <circle cx="36" cy="36" r="29" fill="none" stroke="var(--bg-surface-highest)" stroke-width="6.5"></circle>
+                <circle id="progressRingCircle" cx="36" cy="36" r="29" fill="none" stroke="var(--md-primary)" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="182.2"></circle>
+              </svg>
+              <span class="ring-level" id="levelText">LVL 1</span>
+            </div>
           </div>
         </div>
 
@@ -2346,7 +2364,7 @@
 
         <div class="auto-body hidden" id="autoPlannerBody">
           <p class="auto-desc" id="autoModeHint">
-            Modus Semester aktiv: Schwerpunkt auf 5x Lernen (Spaced Repetition), 3x Deep Work, 3x Sport &amp; 2x Cardio.
+            Modus Arbeit / Semester aktiv: Schwerpunkt auf 5x Lernen (Spaced Repetition), 3x Deep Work, 3x Sport &amp; 2x Cardio.
           </p>
 
           <div class="auto-toolbar">
@@ -2371,7 +2389,6 @@
 
       <div class="planner-action-row">
         <div class="day-tabs" id="dayTabs" style="flex:1;"></div>
-        <button type="button" class="btn-secondary-pill" style="padding:8px 11px; font-size:0.75rem; flex-shrink:0;" data-action="open-wrapped-modal" title="Wochen-Rückblick öffnen">✨ Rückblick</button>
         <button type="button" class="btn-primary-full" style="padding:8px 13px; font-size:0.76rem; flex-shrink:0;" data-action="open-add-task" data-day="today">+ Aufgabe</button>
       </div>
 
@@ -2386,25 +2403,15 @@
          REITER 2: CLEAN (GEWOHNHEITEN-TRACKER)
          ====================================================================== -->
     <section id="view-habits" class="tab-section hidden">
-      <!-- PERSÖNLICHES WARUM & SOS-BUTTON -->
       <div class="card" style="display:flex; flex-direction:column; gap:11px;">
         <div>
           <h2 style="font-size:1.05rem; font-weight:800;">Clean-Counter &amp; Gewohnheiten</h2>
-          <p style="font-size:0.75rem; color:var(--text-soft); margin-top:2px;">Wähle dein persönliches „Warum“ – es begleitet dich im Notfall beim Durchatmen.</p>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="whyReasonSelect">🎯 Mein persönlicher „Warum“-Grund</label>
-          <select id="whyReasonSelect" class="form-control" style="background-color:var(--bg-surface-high);"></select>
-        </div>
-
-        <div class="form-group hidden" id="customWhyWrap">
-          <input type="text" id="customWhyInput" class="form-control" style="background-color:var(--bg-surface-high);" placeholder="Schreibe deinen eigenen „Warum“-Satz..." maxlength="140" />
+          <p style="font-size:0.75rem; color:var(--text-soft); margin-top:2px;">Behalte deine Serien und deine Ersparnis im Blick.</p>
         </div>
 
         <button type="button" class="sos-btn-banner" data-action="open-sos">
           <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-            <span style="font-size:1.45rem; flex-shrink:0;">🆘</span>
+            <span class="pulse-breath-icon">🆘</span>
             <div style="min-width:0;">
               <div style="font-size:0.86rem; font-weight:800; color:#F87171;">Suchtdruck? 3 Min. durchatmen</div>
               <div style="font-size:0.72rem; color:var(--text-soft);">4-4-4-4 Box Breathing, Vibration &amp; Ruhe-Ton</div>
@@ -2980,12 +2987,12 @@
 
       <div class="info-field-box">
         <div style="display:flex; flex-direction:column; gap:4px;">
-          <span class="info-field-label">Semester-Richtwert</span>
+          <span class="info-field-label">Arbeit / Semester-Richtwert</span>
           <div id="gdSemRec"></div>
         </div>
         <div class="grouped-divider"></div>
         <div style="display:flex; flex-direction:column; gap:4px;">
-          <span class="info-field-label">Ferien-Richtwert</span>
+          <span class="info-field-label">Urlaub / Ferien-Richtwert</span>
           <div id="gdFerRec"></div>
         </div>
         <div class="grouped-divider"></div>
@@ -3043,11 +3050,11 @@
 
         <div class="form-row-2">
           <div class="form-group">
-            <label class="form-label">Semester-Richtwert</label>
+            <label class="form-label">Arbeit / Semester-Richtwert</label>
             <input type="text" id="newCatSem" class="form-control" placeholder="4x/Woche • 20 Min." required />
           </div>
           <div class="form-group">
-            <label class="form-label">Ferien-Richtwert</label>
+            <label class="form-label">Urlaub / Ferien-Richtwert</label>
             <input type="text" id="newCatFer" class="form-control" placeholder="Täglich • 35 Min." required />
           </div>
         </div>
@@ -3141,7 +3148,6 @@
       </div>
 
       <form id="onboardingForm" style="display:flex; flex-direction:column; gap:14px; flex:1; justify-content:space-between;">
-        <!-- Schritt 1: Basisdaten -->
         <div id="onbStep1" style="display:flex; flex-direction:column; gap:11px;">
           <p style="font-size:0.79rem; color:var(--text-soft); line-height:1.48;">
             Alle Angaben werden <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert. Sie werden genutzt, um deine NEM-Tages- und Wochenziele sinnvoll zu berechnen.
@@ -3170,7 +3176,6 @@
           </div>
         </div>
 
-        <!-- Schritt 2: Beruf & Aktivität -->
         <div id="onbStep2" class="hidden" style="display:flex; flex-direction:column; gap:11px;">
           <p style="font-size:0.79rem; color:var(--text-soft); line-height:1.48;">
             Dein Alltag und dein Bewegungsumfang bestimmen, wie Plan4All deinen Fokus und deinen Bedarf an Mineralstoffen (z. B. Magnesium, Kreatin, Elektrolyte) einordnet.
@@ -3197,7 +3202,6 @@
           </div>
         </div>
 
-        <!-- Schritt 3: Ziel & Startphase -->
         <div id="onbStep3" class="hidden" style="display:flex; flex-direction:column; gap:11px;">
           <p style="font-size:0.79rem; color:var(--text-soft); line-height:1.48;">
             Wähle deinen aktuellen Schwerpunkt. Du kannst diese Einstellungen jederzeit im Reiter <strong>Setup</strong> anpassen.
@@ -3215,8 +3219,8 @@
           <div class="form-group">
             <label class="form-label" for="onbMode">Aktuelle Wochenphase</label>
             <select id="onbMode" class="form-control" required>
-              <option value="semester">Fokus-Phase (Semester / Arbeit)</option>
-              <option value="ferien">Erholungs-Phase (Ferien / Urlaub)</option>
+              <option value="semester">Fokus-Phase (Arbeit / Semester)</option>
+              <option value="ferien">Erholungs-Phase (Urlaub / Ferien)</option>
             </select>
           </div>
           <div class="nem-box good">
@@ -3266,20 +3270,15 @@
     </div>
   </div>
 
-  <!-- MODAL 9: SOS 4-4-4-4 BOX BREATHING BEI SUCHTDRUCK -->
+  <!-- MODAL 9: SOS 4-4-4-4 BOX BREATHING -->
   <div class="modal-backdrop" id="sosModal" data-backdrop="sosModal">
     <div class="modal-sheet">
       <div class="modal-head">
         <div>
-          <span class="cat-tag" style="background-color:rgba(239,68,68,0.16); color:#F87171;">SOS • Suchtdruck-Überbrückung</span>
+          <span class="cat-tag" id="sosModalBadge" style="background-color:rgba(239,68,68,0.16); color:#F87171;">Atemübung • 4-4-4-4</span>
           <h3 class="modal-title" style="margin-top:6px;">3 Minuten durchatmen (4-4-4-4)</h3>
         </div>
         <button type="button" class="icon-btn" data-action="close-sos" aria-label="Schließen">✕</button>
-      </div>
-
-      <div class="sos-why-card">
-        <span class="focus-impulse-badge">🎯 Dein persönliches Warum</span>
-        <span class="focus-impulse-text" id="sosWhyDisplay">Klarer Kopf, voller Fokus &amp; echte Freiheit</span>
       </div>
 
       <div class="sos-circle-stage">
@@ -3291,7 +3290,7 @@
         </div>
         <div style="text-align:center;">
           <div style="font-size:1.35rem; font-weight:900; font-variant-numeric:tabular-nums;" id="sosTimerDisplay">03:00</div>
-          <div style="font-size:0.72rem; color:var(--text-soft); margin-top:2px;">Eine akute Suchtwelle flaut nach ca. 3 Minuten deutlich ab.</div>
+          <div style="font-size:0.72rem; color:var(--text-soft); margin-top:2px;" id="sosModalSubtext">Ruhiges, gleichmäßiges Atmen senkt Puls und Anspannung spürbar.</div>
         </div>
       </div>
 
@@ -3418,6 +3417,17 @@
         </button>
       </div>
 
+      <button type="button" class="sos-btn-banner" data-action="open-breath-from-audio">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <span class="pulse-breath-icon">🫁</span>
+          <div style="min-width:0;">
+            <div style="font-size:0.86rem; font-weight:800; color:#F87171;">3 Min. durchatmen (4-4-4-4)</div>
+            <div style="font-size:0.72rem; color:var(--text-soft);">Ruhige Atemübung, Vibration &amp; Klang</div>
+          </div>
+        </div>
+        <span style="font-size:0.86rem; font-weight:900; color:#F87171; flex-shrink:0;">Start →</span>
+      </button>
+
       <div class="info-field-box" style="gap:10px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
           <label class="form-label" for="audioVolumeSlider" style="margin:0;">Lautstärke</label>
@@ -3438,7 +3448,7 @@
         </div>
       </div>
 
-      <button type="button" class="btn-secondary-pill" id="btnStopAudio" data-action="stop-audio" style="width:100%; padding:10px 14px; color:#F87171;">
+      <button type="button" class="btn-secondary-pill hidden" id="btnStopAudio" data-action="stop-audio" style="width:100%; padding:10px 14px; color:#F87171;">
         ⏹ Wiedergabe stoppen
       </button>
     </div>
@@ -3468,6 +3478,44 @@
   <script>
     (function () {
       'use strict';
+
+      const AI_PROMPT_TEXT = `Zähle mir für die genannte Zutat alle folgenden Inhaltsstoffe auf, die darin vorkommen – jeweils exakt pro 100 g.
+
+Gib nur die zutreffenden Werte als übersichtliche Liste aus (Werte, die 0 sind oder nicht vorkommen, bitte weglassen):
+
+BASIS-MIKRONÄHRSTOFFE:
+- Vitamin D3 + K2 (in IE)
+- Magnesium (in mg)
+- Zink (in mg)
+- Vitamin B12 (in µg)
+- Vitamin B-Komplex (in mg)
+- Vitamin C (in mg)
+- Eisen (in mg)
+- Jod (in µg)
+- Selen (in µg)
+- Kalium (in mg)
+- Calcium (in mg)
+- Vitamin A (in µg)
+- Vitamin E (in mg)
+
+TREND- & SPEZIAL-INHALTSSTOFFE:
+- L-Tyrosin (in mg)
+- L-Theanin (in mg)
+- Omega-3 EPA/DHA (in mg)
+- Coenzym Q10 (in mg)
+- Kreatin (in g)
+- Ashwagandha (in mg)
+- Berberin (in mg)
+- N-Acetyl-Cystein / NAC (in mg)
+- Tongkat Ali (in mg)
+- Lion’s Mane (in mg)
+- Rhodiola Rosea (in mg)
+- Kollagen (in g)
+- L-Citrullin (in g)
+- Alpha-GPC / Cholin (in mg)
+- Elektrolyte (in mg)
+
+Zutat: (hier die gewünschte Zutat eintragen)`;
 
       // ========================================================================
       // 1. SICHERER OFFLINE-SPEICHER
@@ -4975,15 +5023,6 @@
 
       const DEFAULT_HABITS = createDefaultHabits();
 
-      const WHY_PRESETS = [
-        'Klarer Kopf, voller Fokus & echte Freiheit',
-        'Meine Gesundheit, Lunge & maximale Energie',
-        'Selbstrespekt: Ich halte meine Versprechen mir selbst gegenüber',
-        'Mehr Geld auf dem Konto für echte Ziele statt Konsum',
-        'Für mein zukünftiges Ich & meine Liebsten',
-        '__custom__'
-      ];
-
       function createDefaultMeals() {
         return [
           {
@@ -5100,8 +5139,6 @@
         waterDate: new Date().toISOString().slice(0, 10),
         weekHistory: [],
         wrappedDismissedWeekKey: '',
-        whyReason: WHY_PRESETS[0],
-        customWhyText: '',
         sosVibrate: true,
         budgetDiscreet: false,
         monthlyIncome: 1500,
@@ -5205,8 +5242,6 @@
               waterDate: parsed.waterDate || todayStr,
               weekHistory: Array.isArray(parsed.weekHistory) ? parsed.weekHistory : [],
               wrappedDismissedWeekKey: typeof parsed.wrappedDismissedWeekKey === 'string' ? parsed.wrappedDismissedWeekKey : '',
-              whyReason: parsed.whyReason || WHY_PRESETS[0],
-              customWhyText: typeof parsed.customWhyText === 'string' ? parsed.customWhyText : '',
               sosVibrate: parsed.sosVibrate !== false,
               budgetDiscreet: Boolean(parsed.budgetDiscreet),
               monthlyIncome: Number.isFinite(Number(parsed.monthlyIncome)) ? Number(parsed.monthlyIncome) : 1500,
@@ -5291,11 +5326,12 @@
       }
 
       function renderAll() {
-        document.documentElement.classList.toggle('dark', state.theme === 'dark');
-        document.documentElement.classList.toggle('amoled', state.theme === 'dark' && state.amoledDark);
+        const isDark = state.theme !== 'light';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.classList.toggle('amoled', isDark && Boolean(state.amoledDark));
         document.body.classList.toggle('dim-completed', Boolean(state.dimCompleted));
         document.body.setAttribute('data-palette', state.palette || 'blue');
-        document.getElementById('metaThemeColor').setAttribute('content', state.theme === 'dark' ? (state.amoledDark ? '#000000' : '#111318') : '#F3F5FA');
+        document.getElementById('metaThemeColor').setAttribute('content', isDark ? (state.amoledDark ? '#000000' : '#111318') : '#F3F5FA');
 
         const isSem = state.mode === 'semester';
         document.getElementById('phaseThumb').style.transform = isSem ? 'translateX(0%)' : 'translateX(100%)';
@@ -5304,8 +5340,8 @@
         document.getElementById('streakBadge').textContent = `${state.streak}W`;
 
         document.getElementById('autoModeHint').textContent = isSem
-          ? 'Modus Semester aktiv: Schwerpunkt auf 5x Lernen (Spaced Repetition), 3x Sport, 2x Cardio & Routinen.'
-          : 'Modus Ferien aktiv: Mehr Raum für Erholung, 4x Sport, 3x Cardio, Projekte & Meal-Prep.';
+          ? 'Modus Arbeit / Semester aktiv: Schwerpunkt auf 5x Lernen (Spaced Repetition), 3x Sport, 2x Cardio & Routinen.'
+          : 'Modus Urlaub / Ferien aktiv: Mehr Raum für Erholung, 4x Sport, 3x Cardio, Projekte & Meal-Prep.';
 
         renderProgressAndQuote();
         renderWaterTracker();
@@ -5321,7 +5357,7 @@
       }
 
       // ========================================================================
-      // 7B. WOCHEN-RÜCKBLICK (WRAPPED / STRAVA-STYLE) & 8-WOCHEN-HEATMAP
+      // 7B. WOCHEN-RÜCKBLICK (WRAPPED / STRAVA-STYLE)
       // ========================================================================
       function isSundayEveningWrappedTime() {
         const now = new Date();
@@ -5834,32 +5870,6 @@
       }
 
       // --- REITER 2: CLEAN / GEWOHNHEITEN ---
-      function getActiveWhyText() {
-        if (state.whyReason === '__custom__') {
-          return (state.customWhyText || '').trim() || 'Ich bleibe heute stark für mein zukünftiges Ich.';
-        }
-        return state.whyReason || WHY_PRESETS[0];
-      }
-
-      function renderWhySelector() {
-        const sel = document.getElementById('whyReasonSelect');
-        const wrap = document.getElementById('customWhyWrap');
-        const inp = document.getElementById('customWhyInput');
-        if (!sel || !wrap || !inp) return;
-
-        if (sel.options.length === 0) {
-          sel.innerHTML = WHY_PRESETS.map(p =>
-            `<option value="${escapeHtml(p)}">${p === '__custom__' ? '✏️ Eigenen Grund schreiben...' : escapeHtml(p)}</option>`
-          ).join('');
-        }
-        sel.value = WHY_PRESETS.includes(state.whyReason) ? state.whyReason : WHY_PRESETS[0];
-        const isCustom = sel.value === '__custom__';
-        wrap.classList.toggle('hidden', !isCustom);
-        if (document.activeElement !== inp) {
-          inp.value = state.customWhyText || '';
-        }
-      }
-
       function commitHabitCostInlineEdit(habitId, rawVal) {
         const h = (state.habits || []).find(x => x.id === habitId);
         editingHabitCostId = null;
@@ -5875,7 +5885,6 @@
       }
 
       function renderHabits() {
-        renderWhySelector();
         const list = document.getElementById('habitsList');
         if (!list) return;
         list.innerHTML = '';
@@ -6008,7 +6017,9 @@
               return;
             }
             if (!this.ctx) this.ctx = new AudioCtx();
-            if (this.ctx.state === 'suspended') this.ctx.resume();
+            if (this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
 
             this.stopNodesOnly();
 
@@ -6032,7 +6043,6 @@
                   data[i] *= 2.4;
                 }
               } else {
-                // Sanfter Regen (Pink Noise)
                 let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
                 for (let i = 0; i < bufferSize; i++) {
                   const white = Math.random() * 2 - 1;
@@ -6056,7 +6066,6 @@
               filter.frequency.value = track === 'rain' ? 1150 : (track === 'ocean' ? 520 : 360);
 
               if (track === 'ocean') {
-                // Sanftes Wellen-Auf-und-Ab per LFO
                 const waveGain = ctx.createGain();
                 waveGain.gain.value = 0.65;
                 const lfo = ctx.createOscillator();
@@ -6186,16 +6195,18 @@
           btn.classList.toggle('active', mins === CalmingAudio.timerMins);
         });
 
+        const volSlider = document.getElementById('audioVolumeSlider');
         const volLbl = document.getElementById('audioVolumeLabel');
+        if (volSlider && document.activeElement !== volSlider) {
+          volSlider.value = String(Math.round(CalmingAudio.volume * 100));
+        }
         if (volLbl) volLbl.textContent = `${Math.round(CalmingAudio.volume * 100)} %`;
 
         const stopBtn = document.getElementById('btnStopAudio');
         if (stopBtn) stopBtn.classList.toggle('hidden', !CalmingAudio.currentTrack);
 
-        if (typeof SosBreathing !== 'undefined' && SosBreathing.updateUI) {
-          const sndBtn = document.getElementById('sosSoundBtn');
-          if (sndBtn) sndBtn.textContent = CalmingAudio.currentTrack ? '🔊 Ruhe-Ton: An' : '🔇 Ruhe-Ton: Aus';
-        }
+        const sndBtn = document.getElementById('sosSoundBtn');
+        if (sndBtn) sndBtn.textContent = CalmingAudio.currentTrack ? '🔊 Ruhe-Ton: An' : '🔇 Ruhe-Ton: Aus';
       }
 
       const SosAudio = {
@@ -6229,7 +6240,6 @@
           }
         },
         updateUI() {
-          const whyEl = document.getElementById('sosWhyDisplay');
           const circle = document.getElementById('sosBreathCircle');
           const lbl = document.getElementById('sosPhaseLabel');
           const cnt = document.getElementById('sosPhaseCount');
@@ -6238,7 +6248,6 @@
           const vibBtn = document.getElementById('sosVibBtn');
           const sndBtn = document.getElementById('sosSoundBtn');
 
-          if (whyEl) whyEl.textContent = getActiveWhyText();
           if (vibBtn) vibBtn.textContent = state.sosVibrate ? '📳 Vibration: An' : '📳 Vibration: Aus';
           if (sndBtn) sndBtn.textContent = SosAudio.active ? '🔊 Ruhe-Ton: An' : '🔇 Ruhe-Ton: Aus';
           if (startBtn) {
@@ -6351,7 +6360,6 @@
         return String(fullName || '').replace(/\s*\([^)]*\)/g, '').trim();
       }
 
-      // Dynamische NEM-Tages- & Wochenberechnung anhand des lokalen Profils (Geschlecht, Alter, Gewicht, Aktivität)
       function getPersonalizedNemTargets(nem) {
         const p = state.profile || DEFAULT_PROFILE;
         const gender = p.gender || 'male';
@@ -6373,11 +6381,7 @@
             weekly = daily * 7;
             break;
           case 'eisen':
-            if (gender === 'female') {
-              daily = age >= 51 ? 11 : 16;
-            } else {
-              daily = 11;
-            }
+            daily = gender === 'female' ? (age >= 51 ? 11 : 16) : 11;
             weekly = daily * 7;
             break;
           case 'vit_c':
@@ -6405,8 +6409,7 @@
             weekly = daily * 7;
             break;
           case 'omega3_trend':
-            daily = Math.round((weight * 18) / 100) * 100;
-            daily = Math.max(1000, Math.min(2500, daily));
+            daily = Math.max(1000, Math.min(2500, Math.round((weight * 18) / 100) * 100));
             weekly = daily * 7;
             break;
           case 'kreatin':
@@ -6775,7 +6778,6 @@
         let refGrams = parseFloat(String(refGramsInp.value).replace(',', '.'));
         let amount = parseFloat(String(amountInp.value).replace(',', '.'));
 
-        // Smart-Parser: Falls jemand z. B. "100g Hähnchen" in das Namensfeld schreibt
         const leadingGramsMatch = rawName.match(/^(\d+(?:[.,]\d+)?)\s*g\s+(.+)$/i);
         if (leadingGramsMatch) {
           const parsedG = parseFloat(leadingGramsMatch[1].replace(',', '.'));
@@ -6848,7 +6850,6 @@
       function getUnifiedFoodCatalog() {
         const map = new Map();
 
-        // Eigene Mahlzeiten-Zutaten (mit Nährwerten über alle 28 NEMs) zuerst einbinden
         const customMealIngs = Array.isArray(state.customMealIngredients) ? state.customMealIngredients : [];
         customMealIngs.forEach(ci => {
           const key = ci.key || ('custom_ing_' + normalizeFoodKey(ci.name));
@@ -7148,11 +7149,28 @@
 
         container.innerHTML = `
           <div class="modal-head">
-            <div>
+            <div style="min-width:0; flex:1;">
               <span class="cat-tag" style="background-color:rgba(52,211,153,0.16); color:#34D399;">Alle 28 NEMs • Mit Einheiten</span>
               <h3 class="modal-title" style="margin-top:6px;">+ Eigene Zutat anlegen</h3>
             </div>
-            <button type="button" class="icon-btn" data-action="close-modal" data-modal="customMealIngredientModal" aria-label="Schließen">✕</button>
+            <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
+              <button type="button" class="btn-secondary-pill" style="padding:7px 11px; font-size:0.73rem; color:var(--md-primary); border-color:var(--md-primary);" data-action="toggle-ai-prompt-box" title="KI-Prompt anzeigen">
+                ✨ KI Prompt
+              </button>
+              <button type="button" class="icon-btn" data-action="close-modal" data-modal="customMealIngredientModal" aria-label="Schließen">✕</button>
+            </div>
+          </div>
+
+          <div id="aiPromptBox" class="hidden info-field-box" style="gap:9px; border-color:var(--md-primary);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div style="font-size:0.75rem; font-weight:700; color:var(--text-main);">
+                Kopiere diesen Prompt, ergänze ganz unten die Zutat!
+              </div>
+              <button type="button" class="btn-primary-full" style="padding:7px 12px; font-size:0.73rem; flex-shrink:0;" data-action="copy-ai-prompt">
+                📋 Kopieren
+              </button>
+            </div>
+            <textarea id="aiPromptTextarea" class="form-control" readonly rows="12" style="font-size:0.72rem; line-height:1.45; resize:vertical; background-color:var(--bg-surface);">${escapeHtml(AI_PROMPT_TEXT)}</textarea>
           </div>
 
           <form id="customMealIngredientForm" style="display:flex; flex-direction:column; gap:12px;">
@@ -7336,7 +7354,6 @@
           remCard.style.backgroundColor = 'rgba(16, 185, 129, 0.08)';
         }
 
-        // Noch X € pro Tag übrig (für verbleibende Tage des laufenden Monats inkl. heute)
         const now = new Date();
         const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
         const remainingDays = Math.max(1, daysInMonth - now.getDate() + 1);
@@ -7636,6 +7653,25 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
       }
 
+      async function copyPromptToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {}
+        }
+        try {
+          const ta = document.getElementById('aiPromptTextarea');
+          if (ta) {
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, ta.value.length);
+            return document.execCommand('copy');
+          }
+        } catch (e) {}
+        return false;
+      }
+
       // ========================================================================
       // 9. EVENT-BINDING
       // ========================================================================
@@ -7657,6 +7693,31 @@
               updateAudioUI();
               openModal('audioModal');
               break;
+
+            case 'select-audio-track':
+              CalmingAudio.play(btn.dataset.track);
+              break;
+
+            case 'set-audio-timer':
+              CalmingAudio.setTimer(parseInt(btn.dataset.mins, 10) || 0);
+              break;
+
+            case 'stop-audio':
+              CalmingAudio.stop();
+              showToast('Wiedergabe gestoppt');
+              break;
+
+            case 'open-breath-from-audio': {
+              closeModal('audioModal');
+              const bdg = document.getElementById('sosModalBadge');
+              const sub = document.getElementById('sosModalSubtext');
+              if (bdg) bdg.textContent = 'Atemübung • 4-4-4-4';
+              if (sub) sub.textContent = 'Ruhiges, gleichmäßiges Atmen senkt Puls und Anspannung spürbar.';
+              SosBreathing.reset();
+              openModal('sosModal');
+              break;
+            }
+
             case 'open-wrapped-modal':
               openWrappedModal({ forNewWeek: false });
               break;
@@ -7717,10 +7778,15 @@
               showToast('Wasser heute auf 0 ml gesetzt');
               break;
 
-            case 'open-sos':
+            case 'open-sos': {
+              const bdg = document.getElementById('sosModalBadge');
+              const sub = document.getElementById('sosModalSubtext');
+              if (bdg) bdg.textContent = 'SOS • Suchtdruck-Überbrückung';
+              if (sub) sub.textContent = 'Eine akute Suchtwelle flaut nach ca. 3 Minuten deutlich ab.';
               SosBreathing.reset();
               openModal('sosModal');
               break;
+            }
 
             case 'close-sos':
               SosBreathing.stopAll();
@@ -7767,7 +7833,7 @@
               state.mode = btn.dataset.mode;
               saveState();
               renderAll();
-              showToast(state.mode === 'semester' ? 'Semester-Modus aktiv' : 'Ferien-Modus aktiv');
+              showToast(state.mode === 'semester' ? 'Arbeit / Semester-Modus aktiv' : 'Urlaub / Ferien-Modus aktiv');
               break;
 
             case 'toggle-theme':
@@ -7854,7 +7920,7 @@
               state.tasks = buildScientificWeek(state.mode, state.selectedAutoCats);
               saveState();
               renderAll();
-              showToast(`${state.mode === 'semester' ? 'Semester' : 'Ferien'}-Woche erstellt!`);
+              showToast(`${state.mode === 'semester' ? 'Arbeit / Semester' : 'Urlaub / Ferien'}-Woche erstellt!`);
               break;
 
             case 'clear-week':
@@ -8036,6 +8102,29 @@
             case 'open-custom-meal-ingredient':
               openCustomMealIngredientModal();
               break;
+
+            case 'toggle-ai-prompt-box': {
+              const box = document.getElementById('aiPromptBox');
+              if (box) box.classList.toggle('hidden');
+              break;
+            }
+
+            case 'copy-ai-prompt': {
+              const ta = document.getElementById('aiPromptTextarea');
+              const textToCopy = ta ? ta.value : AI_PROMPT_TEXT;
+              copyPromptToClipboard(textToCopy).then((ok) => {
+                if (ok) {
+                  btn.textContent = '✓ Kopiert';
+                  showToast('KI-Prompt kopiert! 📋');
+                  setTimeout(() => {
+                    if (btn.isConnected) btn.textContent = '📋 Kopieren';
+                  }, 1800);
+                } else {
+                  showToast('Bitte Prompt markieren & kopieren');
+                }
+              });
+              break;
+            }
 
             case 'delete-custom-meal-ingredient': {
               const idx = parseInt(btn.dataset.cmiIdx, 10);
@@ -8490,11 +8579,6 @@
           if (e.target && e.target.id === 'nemFoodSelect') {
             updateNemFoodPreview();
           }
-          if (e.target && e.target.id === 'whyReasonSelect') {
-            state.whyReason = e.target.value;
-            saveState();
-            renderWhySelector();
-          }
         });
 
         document.addEventListener('input', (e) => {
@@ -8504,10 +8588,6 @@
           }
           if (e.target && (e.target.id === 'customFoodNameInput' || e.target.id === 'customFoodRefGramsInput' || e.target.id === 'customFoodAmountInput')) {
             updateCustomFoodLivePreview();
-          }
-          if (e.target && e.target.id === 'customWhyInput') {
-            state.customWhyText = e.target.value;
-            saveState();
           }
           if (e.target && e.target.id === 'audioVolumeSlider') {
             CalmingAudio.setVolume((parseInt(e.target.value, 10) || 35) / 100);
